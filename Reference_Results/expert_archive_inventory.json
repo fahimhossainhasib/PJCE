@@ -1,0 +1,722 @@
+[
+  {
+    "seed": 1,
+    "dataset": "sentnob",
+    "expert": "banglabert",
+    "fold": 0,
+    "path": "/home/fahim/Projects/oof/1/sentnob/banglabert/banglabert_seed1_fold0_model.zip",
+    "size": 410748694,
+    "inode": 15947393,
+    "mtime_ns": 1793571831292729583
+  },
+  {
+    "seed": 1,
+    "dataset": "sentnob",
+    "expert": "banglabert",
+    "fold": 1,
+    "path": "/home/fahim/Projects/oof/1/sentnob/banglabert/banglabert_seed1_fold1_model.zip",
+    "size": 410748444,
+    "inode": 15947402,
+    "mtime_ns": 1793571864238438333
+  },
+  {
+    "seed": 1,
+    "dataset": "sentnob",
+    "expert": "banglabert",
+    "fold": 2,
+    "path": "/home/fahim/Projects/oof/1/sentnob/banglabert/banglabert_seed1_fold2_model.zip",
+    "size": 410749171,
+    "inode": 15946310,
+    "mtime_ns": 1793571867065499149
+  },
+  {
+    "seed": 1,
+    "dataset": "sentnob",
+    "expert": "indicbertv2",
+    "fold": 0,
+    "path": "/home/fahim/Projects/oof/1/sentnob/indicbertv2/indicbertv2_seed1_fold0_model.zip",
+    "size": 1034868075,
+    "inode": 15947958,
+    "mtime_ns": 1793574383306800983
+  },
+  {
+    "seed": 1,
+    "dataset": "sentnob",
+    "expert": "indicbertv2",
+    "fold": 1,
+    "path": "/home/fahim/Projects/oof/1/sentnob/indicbertv2/indicbertv2_seed1_fold1_model.zip",
+    "size": 1034866098,
+    "inode": 15947964,
+    "mtime_ns": 1793574412558433980
+  },
+  {
+    "seed": 1,
+    "dataset": "sentnob",
+    "expert": "indicbertv2",
+    "fold": 2,
+    "path": "/home/fahim/Projects/oof/1/sentnob/indicbertv2/indicbertv2_seed1_fold2_model.zip",
+    "size": 1034865757,
+    "inode": 15947969,
+    "mtime_ns": 1793574420466605089
+  },
+  {
+    "seed": 1,
+    "dataset": "sentnob",
+    "expert": "xlmr",
+    "fold": 0,
+    "path": "/home/fahim/Projects/oof/1/sentnob/xlmr/xlmr_seed1_fold0_model.zip",
+    "size": 830258209,
+    "inode": 15948921,
+    "mtime_ns": 1793577110162186097
+  },
+  {
+    "seed": 1,
+    "dataset": "sentnob",
+    "expert": "xlmr",
+    "fold": 1,
+    "path": "/home/fahim/Projects/oof/1/sentnob/xlmr/xlmr_seed1_fold1_model.zip",
+    "size": 830286821,
+    "inode": 15948655,
+    "mtime_ns": 1793577128600581472
+  },
+  {
+    "seed": 1,
+    "dataset": "sentnob",
+    "expert": "xlmr",
+    "fold": 2,
+    "path": "/home/fahim/Projects/oof/1/sentnob/xlmr/xlmr_seed1_fold2_model.zip",
+    "size": 830200927,
+    "inode": 15948934,
+    "mtime_ns": 1793577140175829692
+  },
+  {
+    "seed": 1,
+    "dataset": "sentnob",
+    "expert": "mbert",
+    "fold": 0,
+    "path": "/home/fahim/Projects/oof/1/sentnob/mbert/mbert_seed1_fold0_model.zip",
+    "size": 661148835,
+    "inode": 15949383,
+    "mtime_ns": 1793578808365817657
+  },
+  {
+    "seed": 1,
+    "dataset": "sentnob",
+    "expert": "mbert",
+    "fold": 1,
+    "path": "/home/fahim/Projects/oof/1/sentnob/mbert/mbert_seed1_fold1_model.zip",
+    "size": 661153252,
+    "inode": 15949396,
+    "mtime_ns": 1793578825472186207
+  },
+  {
+    "seed": 1,
+    "dataset": "sentnob",
+    "expert": "mbert",
+    "fold": 2,
+    "path": "/home/fahim/Projects/oof/1/sentnob/mbert/mbert_seed1_fold2_model.zip",
+    "size": 661150162,
+    "inode": 15949407,
+    "mtime_ns": 1793578828116243171
+  },
+  {
+    "seed": 1,
+    "dataset": "BSC",
+    "expert": "banglabert",
+    "fold": 0,
+    "path": "/home/fahim/Projects/oof/1/BSC/banglabert/banglabert_seed1_fold0_model.zip",
+    "size": 410748890,
+    "inode": 15972098,
+    "mtime_ns": 1793832959757646153
+  },
+  {
+    "seed": 1,
+    "dataset": "BSC",
+    "expert": "banglabert",
+    "fold": 1,
+    "path": "/home/fahim/Projects/oof/1/BSC/banglabert/banglabert_seed1_fold1_model.zip",
+    "size": 410748275,
+    "inode": 15972103,
+    "mtime_ns": 1793832977069087428
+  },
+  {
+    "seed": 1,
+    "dataset": "BSC",
+    "expert": "banglabert",
+    "fold": 2,
+    "path": "/home/fahim/Projects/oof/1/BSC/banglabert/banglabert_seed1_fold2_model.zip",
+    "size": 410748001,
+    "inode": 15972109,
+    "mtime_ns": 1793832979711154665
+  },
+  {
+    "seed": 1,
+    "dataset": "BSC",
+    "expert": "indicbertv2",
+    "fold": 0,
+    "path": "/home/fahim/Projects/oof/1/BSC/indicbertv2/indicbertv2_seed1_fold0_model.zip",
+    "size": 1034863353,
+    "inode": 15971486,
+    "mtime_ns": 1793829215855563192
+  },
+  {
+    "seed": 1,
+    "dataset": "BSC",
+    "expert": "indicbertv2",
+    "fold": 1,
+    "path": "/home/fahim/Projects/oof/1/BSC/indicbertv2/indicbertv2_seed1_fold1_model.zip",
+    "size": 1034864174,
+    "inode": 15971466,
+    "mtime_ns": 1793829243186102606
+  },
+  {
+    "seed": 1,
+    "dataset": "BSC",
+    "expert": "indicbertv2",
+    "fold": 2,
+    "path": "/home/fahim/Projects/oof/1/BSC/indicbertv2/indicbertv2_seed1_fold2_model.zip",
+    "size": 1034865372,
+    "inode": 15971490,
+    "mtime_ns": 1793829247666191091
+  },
+  {
+    "seed": 1,
+    "dataset": "BSC",
+    "expert": "xlmr",
+    "fold": 0,
+    "path": "/home/fahim/Projects/oof/1/BSC/xlmr/xlmr_seed1_fold0_model.zip",
+    "size": 834759424,
+    "inode": 15969362,
+    "mtime_ns": 1793786604040984167
+  },
+  {
+    "seed": 1,
+    "dataset": "BSC",
+    "expert": "xlmr",
+    "fold": 1,
+    "path": "/home/fahim/Projects/oof/1/BSC/xlmr/xlmr_seed1_fold1_model.zip",
+    "size": 834934861,
+    "inode": 15969377,
+    "mtime_ns": 1793786629568538464
+  },
+  {
+    "seed": 1,
+    "dataset": "BSC",
+    "expert": "xlmr",
+    "fold": 2,
+    "path": "/home/fahim/Projects/oof/1/BSC/xlmr/xlmr_seed1_fold2_model.zip",
+    "size": 834820409,
+    "inode": 15969374,
+    "mtime_ns": 1793786642666822860
+  },
+  {
+    "seed": 1,
+    "dataset": "BSC",
+    "expert": "mbert",
+    "fold": 0,
+    "path": "/home/fahim/Projects/oof/1/BSC/mbert/mbert_seed1_fold0_model.zip",
+    "size": 661155175,
+    "inode": 15927971,
+    "mtime_ns": 1793831387811190026
+  },
+  {
+    "seed": 1,
+    "dataset": "BSC",
+    "expert": "mbert",
+    "fold": 1,
+    "path": "/home/fahim/Projects/oof/1/BSC/mbert/mbert_seed1_fold1_model.zip",
+    "size": 661154196,
+    "inode": 15863764,
+    "mtime_ns": 1793831400871453703
+  },
+  {
+    "seed": 1,
+    "dataset": "BSC",
+    "expert": "mbert",
+    "fold": 2,
+    "path": "/home/fahim/Projects/oof/1/BSC/mbert/mbert_seed1_fold2_model.zip",
+    "size": 661152558,
+    "inode": 15927986,
+    "mtime_ns": 1793831227239948420
+  },
+  {
+    "seed": 42,
+    "dataset": "sentnob",
+    "expert": "banglabert",
+    "fold": 0,
+    "path": "/home/fahim/Projects/oof/42/sentnob/banglabert/banglabert_seed42_fold0_model.zip",
+    "size": 410747581,
+    "inode": 15899791,
+    "mtime_ns": 1793436934465807129
+  },
+  {
+    "seed": 42,
+    "dataset": "sentnob",
+    "expert": "banglabert",
+    "fold": 1,
+    "path": "/home/fahim/Projects/oof/42/sentnob/banglabert/banglabert_seed42_fold1_model.zip",
+    "size": 410751652,
+    "inode": 15900101,
+    "mtime_ns": 1793436964290493367
+  },
+  {
+    "seed": 42,
+    "dataset": "sentnob",
+    "expert": "banglabert",
+    "fold": 2,
+    "path": "/home/fahim/Projects/oof/42/sentnob/banglabert/banglabert_seed42_fold2_model.zip",
+    "size": 410751847,
+    "inode": 15900698,
+    "mtime_ns": 1793436993606166049
+  },
+  {
+    "seed": 42,
+    "dataset": "sentnob",
+    "expert": "indicbertv2",
+    "fold": 0,
+    "path": "/home/fahim/Projects/oof/42/sentnob/indicbertv2/indicbertv2_seed42_fold0_model.zip",
+    "size": 1034861562,
+    "inode": 15860669,
+    "mtime_ns": 1793431162943128156
+  },
+  {
+    "seed": 42,
+    "dataset": "sentnob",
+    "expert": "indicbertv2",
+    "fold": 1,
+    "path": "/home/fahim/Projects/oof/42/sentnob/indicbertv2/indicbertv2_seed42_fold1_model.zip",
+    "size": 1034865917,
+    "inode": 15860688,
+    "mtime_ns": 1793431169550273393
+  },
+  {
+    "seed": 42,
+    "dataset": "sentnob",
+    "expert": "indicbertv2",
+    "fold": 2,
+    "path": "/home/fahim/Projects/oof/42/sentnob/indicbertv2/indicbertv2_seed42_fold2_model.zip",
+    "size": 1034865895,
+    "inode": 15860750,
+    "mtime_ns": 1793430800129069762
+  },
+  {
+    "seed": 42,
+    "dataset": "sentnob",
+    "expert": "xlmr",
+    "fold": 0,
+    "path": "/home/fahim/Projects/oof/42/sentnob/xlmr/xlmr_seed42_fold0_model.zip",
+    "size": 830275938,
+    "inode": 15933914,
+    "mtime_ns": 1793439514438576672
+  },
+  {
+    "seed": 42,
+    "dataset": "sentnob",
+    "expert": "xlmr",
+    "fold": 1,
+    "path": "/home/fahim/Projects/oof/42/sentnob/xlmr/xlmr_seed42_fold1_model.zip",
+    "size": 830299987,
+    "inode": 15933922,
+    "mtime_ns": 1793439533737982284
+  },
+  {
+    "seed": 42,
+    "dataset": "sentnob",
+    "expert": "xlmr",
+    "fold": 2,
+    "path": "/home/fahim/Projects/oof/42/sentnob/xlmr/xlmr_seed42_fold2_model.zip",
+    "size": 830327346,
+    "inode": 15933929,
+    "mtime_ns": 1793439537110053184
+  },
+  {
+    "seed": 42,
+    "dataset": "sentnob",
+    "expert": "mbert",
+    "fold": 0,
+    "path": "/home/fahim/Projects/oof/42/sentnob/mbert/mbert_seed42_fold0_model.zip",
+    "size": 661152921,
+    "inode": 15934614,
+    "mtime_ns": 1793441667923011846
+  },
+  {
+    "seed": 42,
+    "dataset": "sentnob",
+    "expert": "mbert",
+    "fold": 1,
+    "path": "/home/fahim/Projects/oof/42/sentnob/mbert/mbert_seed42_fold1_model.zip",
+    "size": 661153104,
+    "inode": 15934647,
+    "mtime_ns": 1793441695872624527
+  },
+  {
+    "seed": 42,
+    "dataset": "sentnob",
+    "expert": "mbert",
+    "fold": 2,
+    "path": "/home/fahim/Projects/oof/42/sentnob/mbert/mbert_seed42_fold2_model.zip",
+    "size": 661154921,
+    "inode": 15934675,
+    "mtime_ns": 1793441698903690952
+  },
+  {
+    "seed": 42,
+    "dataset": "BSC",
+    "expert": "banglabert",
+    "fold": 0,
+    "path": "/home/fahim/Projects/oof/42/BSC/banglabert/banglabert_seed42_fold0_model.zip",
+    "size": 410744871,
+    "inode": 15967346,
+    "mtime_ns": 1793769614431656354
+  },
+  {
+    "seed": 42,
+    "dataset": "BSC",
+    "expert": "banglabert",
+    "fold": 1,
+    "path": "/home/fahim/Projects/oof/42/BSC/banglabert/banglabert_seed42_fold1_model.zip",
+    "size": 410751295,
+    "inode": 15967536,
+    "mtime_ns": 1793769627722929841
+  },
+  {
+    "seed": 42,
+    "dataset": "BSC",
+    "expert": "banglabert",
+    "fold": 2,
+    "path": "/home/fahim/Projects/oof/42/BSC/banglabert/banglabert_seed42_fold2_model.zip",
+    "size": 410750487,
+    "inode": 15967435,
+    "mtime_ns": 1793769629137958966
+  },
+  {
+    "seed": 42,
+    "dataset": "BSC",
+    "expert": "indicbertv2",
+    "fold": 0,
+    "path": "/home/fahim/Projects/oof/42/BSC/indicbertv2/indicbertv2_seed42_fold0_model.zip",
+    "size": 1034867983,
+    "inode": 15966454,
+    "mtime_ns": 1793764529060773015
+  },
+  {
+    "seed": 42,
+    "dataset": "BSC",
+    "expert": "indicbertv2",
+    "fold": 1,
+    "path": "/home/fahim/Projects/oof/42/BSC/indicbertv2/indicbertv2_seed42_fold1_model.zip",
+    "size": 1034865596,
+    "inode": 15966466,
+    "mtime_ns": 1793764708230753693
+  },
+  {
+    "seed": 42,
+    "dataset": "BSC",
+    "expert": "indicbertv2",
+    "fold": 2,
+    "path": "/home/fahim/Projects/oof/42/BSC/indicbertv2/indicbertv2_seed42_fold2_model.zip",
+    "size": 1034863560,
+    "inode": 15966468,
+    "mtime_ns": 1793764712597850347
+  },
+  {
+    "seed": 42,
+    "dataset": "BSC",
+    "expert": "xlmr",
+    "fold": 0,
+    "path": "/home/fahim/Projects/oof/42/BSC/xlmr/xlmr_seed42_fold0_model.zip",
+    "size": 834900840,
+    "inode": 15967163,
+    "mtime_ns": 1793768022004457890
+  },
+  {
+    "seed": 42,
+    "dataset": "BSC",
+    "expert": "xlmr",
+    "fold": 1,
+    "path": "/home/fahim/Projects/oof/42/BSC/xlmr/xlmr_seed42_fold1_model.zip",
+    "size": 835077407,
+    "inode": 15967173,
+    "mtime_ns": 1793768040896866195
+  },
+  {
+    "seed": 42,
+    "dataset": "BSC",
+    "expert": "xlmr",
+    "fold": 2,
+    "path": "/home/fahim/Projects/oof/42/BSC/xlmr/xlmr_seed42_fold2_model.zip",
+    "size": 834914089,
+    "inode": 15967175,
+    "mtime_ns": 1793768044309939961
+  },
+  {
+    "seed": 42,
+    "dataset": "BSC",
+    "expert": "mbert",
+    "fold": 0,
+    "path": "/home/fahim/Projects/oof/42/BSC/mbert/mbert_seed42_fold0_model.zip",
+    "size": 661155216,
+    "inode": 15947967,
+    "mtime_ns": 1793772395045807621
+  },
+  {
+    "seed": 42,
+    "dataset": "BSC",
+    "expert": "mbert",
+    "fold": 1,
+    "path": "/home/fahim/Projects/oof/42/BSC/mbert/mbert_seed42_fold1_model.zip",
+    "size": 661152628,
+    "inode": 15951356,
+    "mtime_ns": 1793772404909014630
+  },
+  {
+    "seed": 42,
+    "dataset": "BSC",
+    "expert": "mbert",
+    "fold": 2,
+    "path": "/home/fahim/Projects/oof/42/BSC/mbert/mbert_seed42_fold2_model.zip",
+    "size": 661149001,
+    "inode": 15955380,
+    "mtime_ns": 1793772405759032470
+  },
+  {
+    "seed": 2026,
+    "dataset": "sentnob",
+    "expert": "banglabert",
+    "fold": 0,
+    "path": "/home/fahim/Projects/oof/2026/sentnob/banglabert/banglabert_seed2026_fold0_model.zip",
+    "size": 410749988,
+    "inode": 15938060,
+    "mtime_ns": 1793449686720949585
+  },
+  {
+    "seed": 2026,
+    "dataset": "sentnob",
+    "expert": "banglabert",
+    "fold": 1,
+    "path": "/home/fahim/Projects/oof/2026/sentnob/banglabert/banglabert_seed2026_fold1_model.zip",
+    "size": 410750220,
+    "inode": 15938068,
+    "mtime_ns": 1793449711161447862
+  },
+  {
+    "seed": 2026,
+    "dataset": "sentnob",
+    "expert": "banglabert",
+    "fold": 2,
+    "path": "/home/fahim/Projects/oof/2026/sentnob/banglabert/banglabert_seed2026_fold2_model.zip",
+    "size": 410746952,
+    "inode": 15938075,
+    "mtime_ns": 1793449716528557383
+  },
+  {
+    "seed": 2026,
+    "dataset": "sentnob",
+    "expert": "indicbertv2",
+    "fold": 0,
+    "path": "/home/fahim/Projects/oof/2026/sentnob/indicbertv2/indicbertv2_seed2026_fold0_model.zip",
+    "size": 1034866938,
+    "inode": 15936681,
+    "mtime_ns": 1793445351151879078
+  },
+  {
+    "seed": 2026,
+    "dataset": "sentnob",
+    "expert": "indicbertv2",
+    "fold": 1,
+    "path": "/home/fahim/Projects/oof/2026/sentnob/indicbertv2/indicbertv2_seed2026_fold1_model.zip",
+    "size": 1034865034,
+    "inode": 15936695,
+    "mtime_ns": 1793445388313699756
+  },
+  {
+    "seed": 2026,
+    "dataset": "sentnob",
+    "expert": "indicbertv2",
+    "fold": 2,
+    "path": "/home/fahim/Projects/oof/2026/sentnob/indicbertv2/indicbertv2_seed2026_fold2_model.zip",
+    "size": 1034863356,
+    "inode": 15936704,
+    "mtime_ns": 1793445392060782455
+  },
+  {
+    "seed": 2026,
+    "dataset": "sentnob",
+    "expert": "xlmr",
+    "fold": 0,
+    "path": "/home/fahim/Projects/oof/2026/sentnob/xlmr/xlmr_seed2026_fold0_model.zip",
+    "size": 830287328,
+    "inode": 15937290,
+    "mtime_ns": 1793448213723100132
+  },
+  {
+    "seed": 2026,
+    "dataset": "sentnob",
+    "expert": "xlmr",
+    "fold": 1,
+    "path": "/home/fahim/Projects/oof/2026/sentnob/xlmr/xlmr_seed2026_fold1_model.zip",
+    "size": 830313272,
+    "inode": 15937300,
+    "mtime_ns": 1793447736033739252
+  },
+  {
+    "seed": 2026,
+    "dataset": "sentnob",
+    "expert": "xlmr",
+    "fold": 2,
+    "path": "/home/fahim/Projects/oof/2026/sentnob/xlmr/xlmr_seed2026_fold2_model.zip",
+    "size": 830232186,
+    "inode": 15937314,
+    "mtime_ns": 1793447741793864138
+  },
+  {
+    "seed": 2026,
+    "dataset": "sentnob",
+    "expert": "mbert",
+    "fold": 0,
+    "path": "/home/fahim/Projects/oof/2026/sentnob/mbert/mbert_seed2026_fold0_model.zip",
+    "size": 661152031,
+    "inode": 15939170,
+    "mtime_ns": 1793453116132662725
+  },
+  {
+    "seed": 2026,
+    "dataset": "sentnob",
+    "expert": "mbert",
+    "fold": 1,
+    "path": "/home/fahim/Projects/oof/2026/sentnob/mbert/mbert_seed2026_fold1_model.zip",
+    "size": 661153001,
+    "inode": 15939181,
+    "mtime_ns": 1793453133128016360
+  },
+  {
+    "seed": 2026,
+    "dataset": "sentnob",
+    "expert": "mbert",
+    "fold": 2,
+    "path": "/home/fahim/Projects/oof/2026/sentnob/mbert/mbert_seed2026_fold2_model.zip",
+    "size": 661153706,
+    "inode": 15939194,
+    "mtime_ns": 1793453135890073864
+  },
+  {
+    "seed": 2026,
+    "dataset": "BSC",
+    "expert": "banglabert",
+    "fold": 0,
+    "path": "/home/fahim/Projects/oof/2026/BSC/banglabert/banglabert_seed2026_fold0_model.zip",
+    "size": 410749035,
+    "inode": 15912027,
+    "mtime_ns": 1793776040481903729
+  },
+  {
+    "seed": 2026,
+    "dataset": "BSC",
+    "expert": "banglabert",
+    "fold": 1,
+    "path": "/home/fahim/Projects/oof/2026/BSC/banglabert/banglabert_seed2026_fold1_model.zip",
+    "size": 410748961,
+    "inode": 15912402,
+    "mtime_ns": 1793776052200166079
+  },
+  {
+    "seed": 2026,
+    "dataset": "BSC",
+    "expert": "banglabert",
+    "fold": 2,
+    "path": "/home/fahim/Projects/oof/2026/BSC/banglabert/banglabert_seed2026_fold2_model.zip",
+    "size": 410749374,
+    "inode": 15912534,
+    "mtime_ns": 1793776053468194468
+  },
+  {
+    "seed": 2026,
+    "dataset": "BSC",
+    "expert": "indicbertv2",
+    "fold": 0,
+    "path": "/home/fahim/Projects/oof/2026/BSC/indicbertv2/indicbertv2_seed2026_fold0_model.zip",
+    "size": 1034868038,
+    "inode": 15942399,
+    "mtime_ns": 1793778855864404821
+  },
+  {
+    "seed": 2026,
+    "dataset": "BSC",
+    "expert": "indicbertv2",
+    "fold": 1,
+    "path": "/home/fahim/Projects/oof/2026/BSC/indicbertv2/indicbertv2_seed2026_fold1_model.zip",
+    "size": 1034865790,
+    "inode": 15948520,
+    "mtime_ns": 1793779019614137842
+  },
+  {
+    "seed": 2026,
+    "dataset": "BSC",
+    "expert": "indicbertv2",
+    "fold": 2,
+    "path": "/home/fahim/Projects/oof/2026/BSC/indicbertv2/indicbertv2_seed2026_fold2_model.zip",
+    "size": 1034865811,
+    "inode": 15949014,
+    "mtime_ns": 1793779026919302804
+  },
+  {
+    "seed": 2026,
+    "dataset": "BSC",
+    "expert": "xlmr",
+    "fold": 0,
+    "path": "/home/fahim/Projects/oof/2026/BSC/xlmr/xlmr_seed2026_fold0_model.zip",
+    "size": 834784763,
+    "inode": 15963336,
+    "mtime_ns": 1793782218204028162
+  },
+  {
+    "seed": 2026,
+    "dataset": "BSC",
+    "expert": "xlmr",
+    "fold": 1,
+    "path": "/home/fahim/Projects/oof/2026/BSC/xlmr/xlmr_seed2026_fold1_model.zip",
+    "size": 835006727,
+    "inode": 15963592,
+    "mtime_ns": 1793782237646449225
+  },
+  {
+    "seed": 2026,
+    "dataset": "BSC",
+    "expert": "xlmr",
+    "fold": 2,
+    "path": "/home/fahim/Projects/oof/2026/BSC/xlmr/xlmr_seed2026_fold2_model.zip",
+    "size": 834874041,
+    "inode": 15963597,
+    "mtime_ns": 1793782239051479652
+  },
+  {
+    "seed": 2026,
+    "dataset": "BSC",
+    "expert": "mbert",
+    "fold": 0,
+    "path": "/home/fahim/Projects/oof/2026/BSC/mbert/mbert_seed2026_fold0_model.zip",
+    "size": 661152604,
+    "inode": 15904180,
+    "mtime_ns": 1793774383161716055
+  },
+  {
+    "seed": 2026,
+    "dataset": "BSC",
+    "expert": "mbert",
+    "fold": 1,
+    "path": "/home/fahim/Projects/oof/2026/BSC/mbert/mbert_seed2026_fold1_model.zip",
+    "size": 661153558,
+    "inode": 15904468,
+    "mtime_ns": 1793774424591651041
+  },
+  {
+    "seed": 2026,
+    "dataset": "BSC",
+    "expert": "mbert",
+    "fold": 2,
+    "path": "/home/fahim/Projects/oof/2026/BSC/mbert/mbert_seed2026_fold2_model.zip",
+    "size": 661154294,
+    "inode": 15904596,
+    "mtime_ns": 1793774425786678001
+  }
+]

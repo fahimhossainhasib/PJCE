@@ -1,0 +1,3282 @@
+Pairwise Joint-Correctness Estimation for Dynamic Ensemble
+       Weighting in Bangla Sentiment Classification
+
+                                 by
+
+
+             Mohammed Fahim Hossain Chowdhury
+
+
+
+
+                       A thesis submitted to the
+                   Department of Computer Science
+               in conformity with the requirements for
+                    the degree of Master of Science
+
+
+
+                        Bishop’s University
+                             Canada
+                          December 2026
+
+
+
+       Copyright © Mohammed Fahim Hossain Chowdhury, 2026
+                released under a CC BY-SA 4.0 License
+Abstract
+
+Combining Transformer classifiers for sentiment classification requires estimat-
+ing their competence for individual inputs. This thesis introduces Pairwise Joint-
+Correctness Estimation (PJCE), an incremental methodological contribution that
+learns four joint-correctness outcomes for each classifier pair from shared prediction
+outputs. Logical constraints remove incompatible outcomes, and marginal correct-
+ness probabilities are aggregated into dynamic weights for sentiment probability
+fusion. PJCE is evaluated on SentNoB and BSC against conventional fusion, neural
+stacking, and established dynamic ensemble methods. Across three expert-training
+seeds, PJCE achieves mean macro-F1 scores of 72.86% and 82.27%, respectively. Its
+advantages over the strongest baselines are small, and paired confidence intervals
+include zero on both datasets. Controlled ablations show a small benefit from
+logical masking on BSC and modest observed improvements from joint-outcome
+supervision, while pairwise decomposition alone does not consistently outper-
+form global correctness estimation. PJCE requires less post-expert processing time
+than the evaluated reference-based methods for nearly all tested batch sizes, but is
+slower than neural stacking and global correctness estimation. The findings estab-
+lish a specific joint-correctness weighting formulation and provide evidence about
+its benefits and limitations without demonstrating general predictive superiority.
+
+
+
+
+                                          i
+Acknowledgements
+
+I would like to extend my heartfelt gratitude to my supervisor, Professor Madjid
+Allili, and my co-supervisor, Professor Mohammed Ayoub Alaoui Mhamdi, for
+their invaluable guidance and support throughout this research journey. I am also
+grateful to the esteemed faculty members of the Department of Computer Science
+for their insightful guidance and support throughout my study.
+
+Additionally, I would like to express my deepest appreciation to my family and
+friends, who have stood by me with unwavering support. To my mother, whose
+encouragement has been a constant source of inspiration for me.
+
+
+
+
+                                       ii
+Contents
+
+1   Introduction                                                                        1
+    1.1 Research Context and Motivation . . . . . . . . . . . . . . . . . . . . .       1
+    1.2 Problem Statement . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     3
+    1.3 Research Gap and Motivation . . . . . . . . . . . . . . . . . . . . . . .       3
+    1.4 Research Questions . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    5
+    1.5 Research Contributions . . . . . . . . . . . . . . . . . . . . . . . . . . .    5
+    1.6 Thesis Organization . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   6
+
+2   Literature Review                                                                    7
+    2.1 Sentiment Analysis . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     7
+         2.1.1 Traditional Machine-Learning Approaches . . . . . . . . . . .             7
+         2.1.2 Deep Learning Approaches . . . . . . . . . . . . . . . . . . . .          8
+         2.1.3 Transformer-Based Classification . . . . . . . . . . . . . . . . .        9
+    2.2 Bangla Sentiment Analysis . . . . . . . . . . . . . . . . . . . . . . . . .      9
+         2.2.1 Comparative Studies of Bangla Sentiment Classification . . .              9
+         2.2.2 Bangla-Specific and Multilingual Pretrained Models . . . . . .           10
+         2.2.3 Bangla Sentiment Classification Datasets . . . . . . . . . . . .         11
+    2.3 Ensemble Learning and Classifier Combination . . . . . . . . . . . . .          11
+         2.3.1 Voting and Probability Fusion . . . . . . . . . . . . . . . . . . .      11
+         2.3.2 Stacked Generalization . . . . . . . . . . . . . . . . . . . . . . .     12
+    2.4 Dynamic Ensemble Selection and Weighting . . . . . . . . . . . . . .            12
+         2.4.1 Region-of-Competence-Based Methods . . . . . . . . . . . . .             12
+         2.4.2 Alternative Methods . . . . . . . . . . . . . . . . . . . . . . . .      14
+    2.5 Comparison of Related Methods . . . . . . . . . . . . . . . . . . . . .         15
+
+3   Methodology                                                                         17
+    3.1 Overview of the Experimental Procedure . . . . . . . . . . . . . . . .          17
+    3.2 Datasets and Text Grouping . . . . . . . . . . . . . . . . . . . . . . . .      19
+    3.3 Cross-Partition Duplicate Audit . . . . . . . . . . . . . . . . . . . . . .     19
+    3.4 Transformer Experts . . . . . . . . . . . . . . . . . . . . . . . . . . . .     21
+        3.4.1 Expert Identities and Training . . . . . . . . . . . . . . . . . . .      21
+        3.4.2 Out-of-Fold Predictions and Expert Sets . . . . . . . . . . . . .         21
+
+
+                                            iii
+    3.5  PJCE Inputs and Correctness Targets . . . . . . . . . . . . . . . . . . .        22
+         3.5.1 Twelve Expert Logits . . . . . . . . . . . . . . . . . . . . . . . .       22
+         3.5.2 Input Standardization . . . . . . . . . . . . . . . . . . . . . . .        23
+         3.5.3 Four Correctness Outcomes . . . . . . . . . . . . . . . . . . . .          23
+    3.6 PJCE Architecture and Training . . . . . . . . . . . . . . . . . . . . . .        24
+         3.6.1 Pair Network . . . . . . . . . . . . . . . . . . . . . . . . . . . .       25
+         3.6.2 Training Loss and Early Stopping . . . . . . . . . . . . . . . . .         25
+    3.7 Selecting the Architecture . . . . . . . . . . . . . . . . . . . . . . . . .      27
+    3.8 Logical Constraints During Prediction . . . . . . . . . . . . . . . . . .         27
+    3.9 Expert Weighting and Sentiment Prediction . . . . . . . . . . . . . . .           28
+         3.9.1 Combining Pair Predictions into Expert Scores . . . . . . . . .            28
+         3.9.2 Calculating Expert Weights . . . . . . . . . . . . . . . . . . . .         29
+         3.9.3 Combining Sentiment Probabilities . . . . . . . . . . . . . . .            30
+    3.10 Comparison Protocol . . . . . . . . . . . . . . . . . . . . . . . . . . . .      30
+         3.10.1 Shared Data Allocation . . . . . . . . . . . . . . . . . . . . . .        30
+         3.10.2 Leakage Verification . . . . . . . . . . . . . . . . . . . . . . . .      31
+         3.10.3 Input Representations . . . . . . . . . . . . . . . . . . . . . . .       31
+         3.10.4 Method Settings . . . . . . . . . . . . . . . . . . . . . . . . . .       31
+    3.11 Ablation Studies . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   34
+         3.11.1 A1: Removing Logical Constraints . . . . . . . . . . . . . . . .          34
+         3.11.2 A2: Replacing Joint Outcomes with Binary Correctness . . . .              35
+         3.11.3 A3: Parameter-Matched Global Correctness Estimation . . . .               35
+         3.11.4 A4: Controlled Comparison of Pairwise Decomposition . . .                 36
+    3.12 Evaluation Measures . . . . . . . . . . . . . . . . . . . . . . . . . . . .      36
+         3.12.1 Classification Metrics . . . . . . . . . . . . . . . . . . . . . . . .    36
+         3.12.2 Paired Significance Tests . . . . . . . . . . . . . . . . . . . . . .     37
+         3.12.3 Paired Confidence Intervals . . . . . . . . . . . . . . . . . . . .       37
+    3.13 Computational Evaluation . . . . . . . . . . . . . . . . . . . . . . . . .       37
+         3.13.1 Execution Environment . . . . . . . . . . . . . . . . . . . . . .         38
+         3.13.2 Timing Boundaries . . . . . . . . . . . . . . . . . . . . . . . . .       38
+         3.13.3 Texts and Batch Sizes . . . . . . . . . . . . . . . . . . . . . . . .     38
+         3.13.4 Repetitions and Timing Summaries . . . . . . . . . . . . . . .            39
+
+4   Results                                                                               40
+    4.1 Comparison with the Baselines . . . . . . . . . . . . . . . . . . . . . .         40
+        4.1.1 SentNoB . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       40
+        4.1.2 BSC . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     41
+        4.1.3 Seed-Level Results and Paired Uncertainty . . . . . . . . . . .             42
+    4.2 Performance Under Expert Disagreement . . . . . . . . . . . . . . . .             44
+        4.2.1 Agreement-Group Macro-F1 . . . . . . . . . . . . . . . . . . .              45
+        4.2.2 Decision Behavior Under Disagreement . . . . . . . . . . . . .              47
+    4.3 Class-Specific Errors . . . . . . . . . . . . . . . . . . . . . . . . . . . .     48
+
+
+                                             iv
+    4.4   Ablation Studies . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   50
+          4.4.1 A1: Removing Logical Constraints . . . . . . . . . . . . . . . .           50
+          4.4.2 A2: Replacing Joint-Correctness with Binary Correctness . . .              51
+          4.4.3 A3: Parameter-Matched Global Correctness Estimation . . . .                53
+          4.4.4 A4: Controlled Comparison of Pairwise Decomposition . . .                  54
+          4.4.5 Summary of Ablation Findings . . . . . . . . . . . . . . . . . .           55
+    4.5   Computational Analysis . . . . . . . . . . . . . . . . . . . . . . . . . .       55
+          4.5.1 Reference-Based Comparison: SentNoB . . . . . . . . . . . . .              55
+          4.5.2 Reference-Based Comparison: BSC . . . . . . . . . . . . . . . .            57
+          4.5.3 Comparison with Neural Alternatives . . . . . . . . . . . . . .            58
+    4.6   Chapter Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      60
+
+5   Conclusion                                                                             61
+    5.1 Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     61
+    5.2 Limitations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    62
+    5.3 Future Work . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      63
+
+Bibliography                                                                               64
+
+
+
+
+                                              v
+List of Figures
+
+ 3.1   Experimental data flow for expert training, prediction generation,
+       PJCE training, development-set selection, and testing. . . . . . . . . .         18
+ 3.2   PJCE architecture. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   24
+
+ 4.1   Mean final-prediction macro-F1 by agreement group. . . . . . . . . .             46
+ 4.2   Mean column-normalized test confusion matrices. Rows show true
+       labels; columns show predictions. . . . . . . . . . . . . . . . . . . . . .      49
+ 4.3   Mean processing time per batch for PJCE and the reference-based
+       methods. MP denotes mean pooling. . . . . . . . . . . . . . . . . . . .          58
+ 4.4   Mean processing time per batch for PJCE and the neural alternatives.             60
+
+
+
+
+                                          vi
+List of Tables
+
+ 2.1   Comparison of competence estimation methods and the proposed
+       PJCE framework. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      16
+
+ 3.1   Dataset sizes and the internal PJCE training/validation split. . . . . .         19
+ 3.2   Cross-partition overlap after text normalization. Shared texts are
+       distinct normalized forms; row counts include repeated occurrences.              20
+ 3.3   Training settings for each PJCE pair network. . . . . . . . . . . . . . .        26
+
+ 4.1  SentNoB test results averaged across three seeds. . . . . . . . . . . . .         41
+ 4.2  BSC test results averaged across three seeds. . . . . . . . . . . . . . .         42
+ 4.3  Test macro-F1 by seed and mean ± SD (%). ↑ indicates that PJCE gains
+      are statistically significant against the indicated baseline in that seed
+      under an individual paired test (𝑝 < 0.05). . . . . . . . . . . . . . . . .       43
+ 4.4 Mean macro-F1 differences and paired 95% confidence intervals. . .                 44
+ 4.5 SentNoB agreement-group macro-F1 by seed and mean ± SD (%). . .                    45
+ 4.6 BSC agreement-group macro-F1 by seed and mean ± SD (%). . . . . .                  46
+ 4.7 Final decision behavior in the 3–1 group (%). Higher precision and
+      recall and lower harmful override are favorable. . . . . . . . . . . . .          47
+ 4.8 Final conditional decision accuracy in the 2–2 and 2–1–1 groups (%).               48
+ 4.9 A1: test macro-F1 with and without constraints, by seed and mean
+      ± SD (%). . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   50
+ 4.10 A1: paired comparison of the mean macro-F1 difference. . . . . . . .              51
+ 4.11 Probability assigned to impossible outcomes before masking. Statis-
+      tics are averaged across seeds. . . . . . . . . . . . . . . . . . . . . . . .     51
+ 4.12 A2: test macro-F1 for joint and binary prediction without masking,
+      by seed and mean ± SD (%). . . . . . . . . . . . . . . . . . . . . . . . .        52
+ 4.13 A2: paired comparison of the mean macro-F1 difference. . . . . . . .              52
+ 4.14 A3: test macro-F1 for PJCE and the global correctness model, by seed
+      and mean ± SD (%). . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      53
+ 4.15 A3: paired comparison of the mean macro-F1 difference. . . . . . . .              53
+ 4.16 A4: test macro-F1 for binary pair networks and the global model, by
+      seed and mean ± SD (%). . . . . . . . . . . . . . . . . . . . . . . . . . .       54
+
+
+                                          vii
+LIST OF TABLES                                                                  viii
+
+  4.17 A4: paired comparison of the mean macro-F1 difference. . . . . . . .      54
+  4.18 SentNoB processing times by seed and mean ± session SD (ms). . . .        56
+  4.19 BSC processing times by seed and mean ± session SD (ms). . . . . . .      57
+  4.20 SentNoB neural processing times by seed and mean ± average within-
+       seed session SD (ms). Column headings indicate batch sizes. . . . . .     59
+  4.21 BSC neural processing times by seed and mean ± average within-seed
+       session SD (ms). Column headings indicate batch sizes. . . . . . . . .    59
+Chapter 1
+
+Introduction
+
+1.1    Research Context and Motivation
+Natural Language Processing (NLP) is a field of artificial intelligence concerned with
+developing computational methods for processing, understanding, and generating
+human language. One of its applications is sentiment analysis (SA), also known
+as opinion mining, which aims to identify and analyze opinions, attitudes, and
+sentiments expressed in textual content [1]. A common formulation is sentiment
+polarity classification, in which a piece of text is assigned a positive, negative, or
+neutral sentiment label.
+     Sentiment analysis has become increasingly relevant with the widespread avail-
+ability of user-generated content on digital platforms. Product reviews, online
+discussions, news comments, and social media contain large volumes of opinions
+that can inform consumer decisions, public feedback analysis, and organizational
+planning [1]. Automatically extracting sentiment from these sources is challeng-
+ing because the interpretation of an expression may depend on linguistic context,
+negation, implicit meaning, and the domain in which it appears.
+     The development of NLP resources and technologies has varied considerably
+across languages. Joshi et al. [2] documented substantial inequalities in the distri-
+bution of NLP research and resources across the world’s languages. Bangla, despite
+its large population of speakers, remains comparatively underrepresented in the
+development of language-processing resources and computational tools. Alam et
+al. [3] reviewed developments in Bangla NLP, identifying limitations in available
+datasets, linguistic resources, and systematic evaluation across different language-
+processing tasks.
+     These challenges are particularly evident in sentiment classification involving
+informal Bangla text. User-generated content frequently contains dialectal expres-
+sions, spelling variations, grammatical irregularities, and other forms of linguistic
+noise. Islam et al. [4] documented these characteristics in SentNoB, a sentiment
+classification dataset constructed from informal Bangla comments. Elahi et al. [5]
+
+                                          1
+CHAPTER 1. INTRODUCTION                                                            2
+
+subsequently investigated different categories of textual noise in Bangla sentiment
+data and examined the effectiveness of noise-reduction techniques. Their findings
+illustrate the difficulties associated with interpreting sentiment in informal Bangla
+expressions.
+    Transformer-based language models have substantially advanced computa-
+tional language understanding. Vaswani et al. [6] introduced the Transformer
+architecture, which uses attention mechanisms to model relationships among ele-
+ments of an input sequence. Devlin et al. [7] subsequently introduced Bidirectional
+Encoder Representations from Transformers (BERT), demonstrating how pretrained
+contextual representations can be adapted to downstream language-understanding
+tasks through fine-tuning. The development of multilingual and language-specific
+models, including XLM-RoBERTa, BanglaBERT, and IndicBERT v2, has expanded
+the range of pretrained representations available for Bangla language processing
+[8, 9, 10].
+    Although these models can be fine-tuned for the same sentiment classification
+task, their predictions may differ across individual input samples. Differences in
+pretraining data, language coverage, and learned representations can produce vari-
+ations in classification behavior. Consequently, combining multiple Transformer
+classifiers provides an opportunity to use information from different learned rep-
+resentations when making sentiment predictions.
+    Ensemble learning combines the predictions of multiple classifiers to produce
+a final decision [11]. Common strategies include majority voting, in which classi-
+fiers contribute equally to the final decision, and weighted voting, in which their
+contributions are determined by assigned weights [12]. When classifiers produce
+continuous class scores or probabilities, their outputs can also be combined through
+averaging or weighted probability fusion [13].
+    Dynamic ensemble methods extend this principle by adapting classifier se-
+lection or weighting to individual input samples. Instead of applying the same
+classifier contributions to every query, these methods estimate the competence of
+individual classifiers and use that information to guide the final decision [14]. The
+quality of these competence estimates is therefore an important factor in the effec-
+tiveness of dynamic ensemble combination.
+    The present research brings these directions together by investigating the dy-
+namic combination of heterogeneous Transformer classifiers for Bangla sentiment
+analysis. Its central focus is the estimation of classifier competence from the pre-
+diction outputs of the complete ensemble. In particular, the study investigates
+whether relationships between the correctness outcomes of different classifiers can
+be learned and used to determine their contributions to probability-based ensemble
+fusion.
+CHAPTER 1. INTRODUCTION                                                              3
+
+1.2    Problem Statement
+In Bangla sentiment classification, different Transformer classifiers may produce
+different predictions for the same text. Although combining these classifiers can
+improve overall performance, the effectiveness of an ensemble depends on how
+their predictions are combined [11]. Uniform averaging gives every classifier equal
+influence, while static weighting assigns the same relative weights across all inputs
+[15]. Neither approach accounts for changes in classifier correctness from one text
+to another [15].
+     Dynamic ensemble methods address this problem by estimating the competence
+of individual classifiers for each input and using these estimates to guide selection
+or weighting [14]. However, determining which classifiers are likely to be correct
+is difficult because the true sentiment label is unavailable during inference. An
+inaccurate competence estimate may increase the influence of an incorrect classifier
+or reduce the contribution of a correct one.
+     The problem becomes particularly important when classifiers disagree. In such
+cases, the prediction supported by most classifiers may be incorrect, while a dif-
+ferent prediction may be correct. A dynamic weighting method could potentially
+recover the correct decision by assigning greater weight to the appropriate classifier.
+However, such adjustments must also preserve correct decisions when the majority
+is right.
+     Estimating competence therefore requires information that helps distinguish
+correct and incorrect classifier predictions for individual inputs. The estimation
+procedure also introduces computational overhead beyond the inference cost of the
+base classifiers. The central problem investigated in this thesis is how to obtain
+reliable, query-dependent competence estimates for heterogeneous Transformer
+experts and use them to improve Bangla sentiment classification while keeping the
+additional computation manageable.
+
+
+1.3    Research Gap and Motivation
+Existing dynamic ensemble methods estimate classifier competence through dif-
+ferent representations and procedures. Region-of-Competence (RoC) methods use
+nearby reference samples to evaluate classifier behavior for a given query [14]. How-
+ever, the selected neighborhoods may contain noisy or unrepresentative samples,
+affecting the resulting estimates [16]. Retrieving neighboring samples also requires
+additional computation and access to stored reference data during inference.
+    FH-DES addresses some of these limitations by constructing fuzzy hyperboxes
+that represent regions of classifier competence or incompetence [17]. Although this
+approach avoids retrieving neighboring reference samples for each query, it requires
+constructing and maintaining hyperbox representations for individual classifiers.
+During inference, classifier competence is estimated by calculating the query’s
+CHAPTER 1. INTRODUCTION                                                             4
+
+membership in these hyperboxes. Consequently, its computational requirements
+depend on the number of hyperboxes and the dimensionality of the feature repre-
+sentation [17].
+    Stacked generalization provides a supervised approach to ensemble combina-
+tion. It trains a meta-learner using the predictions of base classifiers to learn how
+their outputs should be combined [18]. Stacking can learn relationships among clas-
+sifier predictions, but its conventional formulation predicts the final class directly
+without explicitly estimating the correctness of individual classifiers.
+    CHADE formulates dynamic classifier combination as a multi-label correctness
+prediction problem. It uses classifier chains to learn dependencies among the cor-
+rectness labels of ensemble members, allowing earlier correctness predictions to
+inform subsequent ones [19]. However, this sequential formulation makes cor-
+rectness predictions dependent on the order of classifiers in the chain and allows
+prediction errors to propagate to subsequent classifiers.
+    Pairwise relationships have also been investigated directly. Gomes et al. [20]
+proposed Pairwise Accuracy (PA), which weights classifier pairs using their esti-
+mated shared accuracy, and Pairwise Patterns (PP), which records paired prediction
+patterns and their associated class frequencies to guide voting. However, both meth-
+ods rely on accumulated statistics rather than trained predictive models. PA uses
+historical pairwise accuracy estimates, while PP uses discrete prediction patterns,
+limiting their ability to distinguish inputs that produce the same predictions but
+differ in the classifiers’ confidence.
+    The limitations of existing approaches motivate a closer examination of how
+classifier correctness is related across ensemble members. For example, two clas-
+sifiers with similar overall accuracy may make errors on different texts, allowing
+one to compensate for the other’s mistakes. In contrast, two equally accurate clas-
+sifiers may repeatedly make errors on the same texts, offering fewer opportunities
+for improvement through combination. Individual accuracy alone cannot distin-
+guish these relationships, while a model that considers their joint correctness can
+represent when both classifiers are correct, only one is correct, or both are incorrect.
+    This motivates the proposed Pairwise Joint-Correctness Estimation (PJCE) method,
+which learns four joint-correctness probabilities for each expert pair from the en-
+semble’s logits, removes outcomes incompatible with the experts’ predicted labels,
+and averages the resulting correctness estimates to obtain fusion weights. PJCE
+builds on existing competence estimation and pairwise combination methods. The
+experiments examine whether this formulation is useful and whether its benefits
+arise from joint-outcome supervision, logical masking, pairwise decomposition, or
+parameter capacity.
+CHAPTER 1. INTRODUCTION                                                          5
+
+1.4   Research Questions
+This thesis investigates whether learning the joint correctness of classifier pairs
+provides a useful approach to dynamic ensemble weighting for Bangla sentiment
+classification.
+    The research addresses four questions:
+
+  1. RQ1: How does PJCE compare with existing dynamic ensemble methods,
+     neural stacking, and fixed fusion rules in Bangla sentiment classification?
+
+  2. RQ2: How does PJCE influence classification decisions under different pat-
+     terns of expert agreement and disagreement, particularly when minority pre-
+     dictions are correct?
+
+  3. RQ3: To what extent do joint-correctness supervision, logical constraints, and
+     pairwise decomposition contribute to PJCE’s classification performance?
+
+  4. RQ4: How does PJCE’s processing time compare with region-based and
+     neural ensemble methods after expert predictions are available?
+
+
+1.5   Research Contributions
+The principal contributions are:
+
+  1. A pairwise joint-correctness formulation for dynamic expert weighting.
+     This thesis introduces PJCE, which learns four correctness outcomes for each
+     expert pair from the ensemble’s logits. Logical masking removes outcomes
+     incompatible with the pair’s predicted labels. Individual correctness proba-
+     bilities are then obtained from these distributions and averaged to calculate
+     fusion weights. This is an incremental contribution built on existing compe-
+     tence estimation, pairwise combination, and supervised ensemble learning.
+
+  2. A comparative evaluation with paired uncertainty analysis. PJCE is eval-
+     uated on SentNoB [4] and BSC [3, 21] across three expert-training seeds. Its
+     mean macro-F1 scores are 72.86% and 82.27%, respectively. These represent
+     small observed advantages over the strongest evaluated baselines. Paired
+     confidence intervals include zero on both datasets, so the comparisons do not
+     establish superiority.
+
+  3. Controlled evidence about the method’s components. The experiments dis-
+     tinguish logical masking, joint-outcome supervision, approximate parameter
+     capacity, and pairwise decomposition. Masking provides a small, statistically
+     significant mean improvement on BSC and almost no change on SentNoB.
+     Joint-outcome supervision produces modest observed mean improvements
+CHAPTER 1. INTRODUCTION                                                              6
+
+      on both datasets, although neither mean difference is statistically significant.
+      Pairwise decomposition alone shows mixed results and does not consistently
+      outperform global correctness estimation. The parameter-matched compar-
+      ison also does not establish a clear performance advantage for the complete
+      PJCE formulation.
+
+  4. A computational comparison with reference-based and neural methods.
+     PJCE records lower processing times than the evaluated META-DES and FH-
+     DES configurations at every tested batch size on SentNoB and at batch sizes
+     greater than one on BSC. A separate comparison shows that capacity-matched
+     stacking and global correctness estimation are faster than PJCE. These mea-
+     surements exclude Transformer execution and describe processing after ex-
+     pert outputs are available on selected disagreement texts.
+
+   The contribution therefore includes both the PJCE formulation and controlled
+evidence about its behavior. The findings identify where its components help,
+where their effects are small, and where a consistent benefit has not been established.
+
+
+1.6    Thesis Organization
+The remainder of this thesis is organized into four chapters.
+   Chapter 2 reviews the relevant literature on sentiment classification, Trans-
+former models, ensemble learning, and dynamic classifier competence estimation.
+   Chapter 3 presents the proposed PJCE framework, experimental methodology,
+comparison methods, and evaluation procedures.
+   Chapter 4 reports the experimental results, baseline comparisons, classification
+behavior under expert disagreement, ablation studies, and computational analysis.
+   Chapter 5 summarizes the main findings, discusses the limitations of the re-
+search, and outlines directions for future work.
+Chapter 2
+
+Literature Review
+
+This chapter examines research relevant to the development and evaluation of
+Pairwise Joint-Correctness Estimation (PJCE). The review begins with the devel-
+opment of sentiment classification methods, progressing from lexical and conven-
+tional machine-learning approaches to neural and pretrained Transformer models.
+It then examines Bangla sentiment classification and the datasets used to evaluate
+language-specific methods. The remaining sections address ensemble combina-
+tion, dynamic competence estimation, and approaches that model relationships
+among classifiers. The chapter concludes by comparing the closest methodological
+precedents and identifying the research questions motivating PJCE.
+
+
+2.1     Sentiment Analysis
+2.1.1   Traditional Machine-Learning Approaches
+Early computational approaches to sentiment classification investigated the rela-
+tionship between lexical features and the overall polarity of a document. Turney
+[22] developed an unsupervised method that estimated the semantic orientation of
+phrases containing adjectives or adverbs. The method classified reviews accord-
+ing to the average orientation of the extracted phrases and achieved an average
+accuracy of 74% on 410 reviews covering automobiles, banks, movies, and travel
+destinations. The study demonstrated how sentiment could be estimated from
+lexical associations without requiring sentiment-labeled training examples.
+    Pang et al. [23] investigated supervised sentiment classification using movie re-
+views. They evaluated Naive Bayes, maximum entropy classification, and Support
+Vector Machines (SVMs) with lexical representations of review text. Their exper-
+iments showed that the machine-learning methods outperformed the manually
+constructed baselines considered in the study. They also found that the evaluated
+methods performed less effectively on sentiment classification than on conventional
+topic classification. The result identified an important characteristic of sentiment
+
+
+                                         7
+CHAPTER 2. LITERATURE REVIEW                                                      8
+
+analysis: predicting evaluative orientation requires information that may not be
+adequately captured by the lexical evidence used in topic classification.
+   These studies established two influential directions in sentiment classification.
+Lexicon-based approaches estimate sentiment from the orientation of individual
+expressions, whereas supervised classifiers learn relationships between textual fea-
+tures and sentiment labels. Both approaches provide interpretable experimental
+baselines, and their results illustrate the importance of feature representation in
+sentiment prediction.
+   The development of subsequent sentiment-classification methods therefore in-
+volved learning richer text representations and examining how relationships be-
+tween words influence the polarity of complete expressions.
+
+2.1.2   Deep Learning Approaches
+Neural approaches to sentiment classification introduced learned representations of
+words, phrases, and sentences. Socher et al. [24] investigated sentiment composition
+using recursive neural models. Their research introduced the Stanford Sentiment
+Treebank, which provides sentiment annotations at different levels of syntactic
+structure, and developed a Recursive Neural Tensor Network to model interactions
+between sentence constituents.
+     On binary sentence-level classification, the proposed model achieved 85.4%
+accuracy in the reported evaluation [24]. The study demonstrated the usefulness
+of compositional representations for sentiment phenomena such as negation and
+context-dependent expressions. It also established the Stanford Sentiment Treebank
+as an important benchmark for subsequent sentiment classification research.
+     Kim [25] investigated Convolutional Neural Networks (CNNs) for sentence clas-
+sification. The proposed architecture applied convolutional filters to sequences of
+pretrained word embeddings and used max-over-time pooling to obtain sentence-
+level representations. The experiments covered seven classification tasks, including
+sentiment analysis, and reported improvements over previous results on four of
+those tasks.
+     The recursive and convolutional approaches provide different mechanisms for
+learning sentiment representations. Recursive models incorporate syntactic com-
+position, while convolutional models identify informative local patterns within
+word sequences. Their experimental findings supported the use of learned repre-
+sentations for sentence-level sentiment classification [25].
+     These developments provide historical context for the subsequent adoption of
+pretrained language models, which learn contextual representations from large text
+corpora before adaptation to sentiment-classification tasks.
+CHAPTER 2. LITERATURE REVIEW                                                      9
+
+2.1.3   Transformer-Based Classification
+The Transformer architecture introduced by Vaswani et al. [6] uses attention mecha-
+nisms to model relationships among elements of an input sequence. Its architecture
+became the foundation for several influential pretrained language models.
+    Devlin et al. [7] introduced Bidirectional Encoder Representations from Trans-
+formers (BERT). The model learns bidirectional contextual representations dur-
+ing pretraining and is subsequently fine-tuned for individual downstream tasks.
+The authors reported strong results across established language-understanding
+benchmarks, demonstrating the effectiveness of adapting pretrained representa-
+tions through task-specific supervision.
+    BERT’s fine-tuning procedure provides a general approach to sentiment classi-
+fication. A classification head is trained using labeled examples, producing scores
+or probabilities for the sentiment categories. These outputs also provide the basis
+for probability-based ensemble combination.
+    Devlin et al. [7] also released multilingual BERT (mBERT), a version pretrained
+on Wikipedia text from 104 languages, including Bangla. It uses a shared multi-
+lingual vocabulary and a common Transformer encoder to learn representations
+across languages. Its multilingual pretraining makes it applicable to Bangla senti-
+ment classification through task-specific fine-tuning.
+    Conneau et al. [8] introduced XLM-RoBERTa (XLM-R), a multilingual Trans-
+former pretrained on text from one hundred languages. Their experiments demon-
+strated the effectiveness of large-scale multilingual pretraining on cross-lingual
+understanding tasks.
+    The development of pretrained Transformers therefore expanded the range of
+representations available for sentiment classification. Models trained on different
+corpora and language collections can be fine-tuned for a common classification
+task. The extent to which their predictions provide complementary information is
+an empirical property of the resulting classifiers.
+    This observation provides a foundation for investigating the combination of
+heterogeneous Transformer experts, including the query-dependent estimation of
+their classification competence.
+
+
+2.2     Bangla Sentiment Analysis
+2.2.1   Comparative Studies of Bangla Sentiment Classification
+Research on Bangla sentiment classification has examined the performance of con-
+ventional machine-learning, neural, and Transformer-based approaches across dif-
+ferent datasets. These studies provide evidence about the effectiveness of different
+model families and the challenges associated with classifying Bangla textual con-
+tent.
+CHAPTER 2. LITERATURE REVIEW                                                      10
+
+     Hasan et al. [21] conducted a comparative evaluation of Bangla sentiment clas-
+sification using multiple publicly available datasets. Their experiments included
+Support Vector Machines (SVMs), Random Forests, Convolutional Neural Net-
+works (CNNs), FastText, and Transformer-based classifiers. The authors evaluated
+classification performance and computational requirements across these methods.
+Transformer-based models achieved the strongest average performance in their ex-
+periments, demonstrating the effectiveness of pretrained contextual representations
+for Bangla sentiment classification.
+     Islam et al. [4] introduced SentNoB, a sentiment classification dataset con-
+structed from informal Bangla comments collected from online news and video
+discussions. The dataset contains substantial linguistic variation, including dialec-
+tal expressions, grammatical irregularities, and noisy writing patterns. The authors
+evaluated lexical, neural, and pretrained language-model approaches to establish
+benchmark performance. Their best-performing configuration, a linear SVM using
+combined word and character n-gram features, achieved an F1 score of 64.61. The
+relatively limited performance of the evaluated systems illustrates the difficulty of
+sentiment classification on this dataset.
+     Together, these studies demonstrate that Bangla sentiment classification perfor-
+mance varies considerably across datasets and experimental settings. Hasan et al.
+[21] established the effectiveness of Transformer-based models across their evalu-
+ated benchmarks, while Islam et al. [4] documented the challenges presented by
+noisy, informal Bangla text. These findings motivate the use of multiple Bangla sen-
+timent benchmarks to evaluate the effectiveness and robustness of the classification
+methods investigated in this thesis.
+
+2.2.2   Bangla-Specific and Multilingual Pretrained Models
+Research on Bangla language understanding has expanded the availability of pre-
+trained models and evaluation resources. Bhattacharjee et al. [9] introduced a
+Bangla-specific pretrained Transformer, BanglaBERT. The authors collected 27.5
+GB of Bangla pretraining text, referred to as Bangla2B+, and introduced the Bangla
+Language Understanding Benchmark (BLUB). Their experiments reported improve-
+ments over the evaluated multilingual and language-specific baselines on BLUB.
+    Doddapaneni et al. [10] developed IndicBERT v2 as part of a broader effort to
+improve language-model resources for Indic languages. Their research introduced
+pretraining corpora, models, and evaluation resources covering multiple Indic lan-
+guages, including Bangla.
+    Multilingual BERT [7] and XLM-R [8] provide further pretrained model families
+that can be adapted to Bangla sentiment classification.
+    These developments provide the four Transformer families employed in this
+thesis: BanglaBERT, XLM-R, multilingual BERT, and IndicBERT v2. Their different
+pretraining backgrounds provide a basis for investigating heterogeneous classifier
+CHAPTER 2. LITERATURE REVIEW                                                          11
+
+ensembles.
+
+2.2.3   Bangla Sentiment Classification Datasets
+Several publicly available datasets have supported research on Bangla sentiment
+classification. Two relevant resources are SentNoB and the Bangla Sentiment Clas-
+sification (BSC) benchmark, which provide labeled texts for evaluating three-class
+sentiment classification.
+     Islam et al. [4] introduced SentNoB, a dataset of 15,728 informal Bangla com-
+ments collected from online news articles and YouTube videos across 13 topics. The
+comments are labeled as positive, negative, or neutral. SentNoB contains dialectal
+expressions, spelling variations, and grammatical irregularities, making it a useful
+benchmark for evaluating sentiment classification on noisy, user-generated Bangla
+text.
+     The BSC benchmark was compiled from several existing Bangla sentiment
+datasets and released with training, development, and test partitions [3, 21]. Its
+sources include social media comments, YouTube discussions, news-related text,
+and other Bangla textual content. The consolidated dataset brings together texts
+from different sources, providing an additional setting for evaluating sentiment
+classification methods.
+     SentNoB and BSC therefore offer two complementary evaluation settings. Sent-
+NoB focuses on informal, noisy comments collected across multiple topics, while
+BSC combines sentiment data from several sources. Using both datasets allows the
+proposed ensemble method to be evaluated under different data characteristics.
+Their experimental partitions and use in this thesis are described in Chapter 3.
+
+
+2.3     Ensemble Learning and Classifier Combination
+2.3.1   Voting and Probability Fusion
+Ensemble learning combines multiple classifiers into a final predictive system. Di-
+etterich [11] examined the principles and applications of ensemble methods, includ-
+ing the combination of individual classifier decisions. Majority voting combines
+hard class predictions, with each classifier contributing an equal vote. Weighted
+voting allows classifiers to contribute according to assigned weights [15].
+    Kittler et al. [13] investigated combination rules for continuous classifier outputs,
+including the sum and product rules. Their theoretical and experimental analysis
+examined the conditions under which different rules provide effective classifier
+combination. For probabilistic classifiers, uniform averaging combines their class
+distributions with equal weights. Weighted probability fusion assigns different
+contributions to individual classifiers.
+CHAPTER 2. LITERATURE REVIEW                                                       12
+
+    These methods provide useful reference points for evaluating dynamic fusion.
+Uniform averaging establishes the performance of equal expert contributions, while
+static weighting evaluates a fixed unequal combination. The central question mo-
+tivating dynamic weighting is whether adapting these contributions to individual
+queries provides additional predictive value.
+
+2.3.2   Stacked Generalization
+Wolpert [18] introduced stacked generalization, an ensemble learning approach
+in which the predictions of multiple base models are used to train a higher-level
+model. In classification tasks, this meta-learner learns relationships between the
+base classifiers’ outputs and the true class labels, allowing it to produce a final
+prediction from their combined information.
+    Neural stacking implements stacked generalization using a neural network as
+the meta-learner[26]. The network receives the predictions of the base classifiers
+and learns a nonlinear mapping to the target class. Neural stacking provides an
+important comparison for PJCE because both methods can use the same classifier
+outputs as input features. Neural stacking learns a direct mapping from those out-
+puts to the sentiment classes. PJCE learns pairwise joint-correctness distributions,
+derives individual competence estimates, and uses them to weight the original
+classifiers’ probability distributions.
+    The present study evaluates neural stacking as a supervised ensemble baseline
+to examine the predictive effectiveness of PJCE’s structured competence-learning
+and dynamic weighting mechanism.
+
+
+2.4     Dynamic Ensemble Selection and Weighting
+Dynamic ensemble methods adapt the selection or weighting of base classifiers
+to individual input samples [14]. Their underlying objective is to identify classi-
+fiers that are likely to produce reliable predictions for a given query. Cruz et al.
+[14] reviewed Dynamic Classifier Selection (DCS) and Dynamic Ensemble Selection
+(DES), identifying classifier competence estimation as a central component of these
+approaches. The literature has developed several methods for estimating compe-
+tence, including local neighborhood analysis, probabilistic modeling, supervised
+competence prediction, and the modeling of relationships among classifiers.
+
+2.4.1   Region-of-Competence-Based Methods
+Region-of-Competence (RoC) methods estimate classifier competence using refer-
+ence samples located near the current query. The selected neighborhood represents
+the local classification problem, and the performance of individual classifiers within
+CHAPTER 2. LITERATURE REVIEW                                                         13
+
+this region provides evidence of their competence [14]. Different dynamic ensem-
+ble selection methods have developed distinct criteria for constructing reference
+regions, evaluating local correctness, and combining the resulting classifier deci-
+sions.
+    Ko et al. [27] introduced K-Nearest Oracles (KNORA), a dynamic ensemble
+selection framework that uses the correctness of base classifiers on neighboring
+validation samples. The authors proposed KNORA-Eliminate (KNORA-E), which
+selects classifiers that correctly classify all samples within the query’s neighborhood,
+and KNORA-Union (KNORA-U), which selects classifiers that correctly classify at
+least one neighboring sample. In KNORA-U, classifier voting contributions depend
+on the number of neighboring samples classified correctly. Their experiments on
+handwritten character recognition demonstrated improvements over the evaluated
+static ensemble selection approaches.
+    The performance of neighborhood-based competence estimation depends on
+the construction and quality of the reference region. Cruz et al. [16] investigated fil-
+tering procedures and adaptive distance measures to improve RoC construction. In
+a subsequent study, Cruz et al. [28] evaluated six prototype-selection techniques for
+removing noisy and redundant reference observations. Their experiments demon-
+strated that refining the validation set could improve classification performance
+while reducing the computational cost of dynamic selection.
+    Cruz et al. [29] introduced META-DES, a meta-learning framework that com-
+bines multiple criteria for estimating classifier competence. The method employs
+five groups of meta-features describing classifier behavior, including local accuracy,
+posterior probabilities, output profiles, and prediction confidence. These features
+are extracted from the query and its associated reference information and pro-
+vided to a meta-classifier trained to predict the competence of each base classifier.
+The authors reported improvements over established dynamic selection techniques,
+demonstrating the effectiveness of integrating multiple competence criteria through
+supervised meta-learning.
+    The framework was subsequently extended through META-DES.H [30], which
+investigated three strategies for combining classifier decisions using meta-learned
+competence. Dynamic selection retains classifiers considered competent for the
+query, while dynamic weighting adjusts the contributions of all classifiers accord-
+ing to their estimated competence. The hybrid strategy first selects competent
+classifiers and then applies competence-based weighting to their decisions. Exper-
+iments across 30 classification datasets demonstrated improvements in recognition
+accuracy for several datasets, establishing the applicability of meta-learned compe-
+tence to both classifier selection and weighting.
+    Despite the development of increasingly sophisticated competence measures,
+neighborhood-based approaches introduce computational requirements associated
+with reference-data storage, neighborhood retrieval, and the extraction of local
+competence information. These requirements become particularly relevant when
+CHAPTER 2. LITERATURE REVIEW                                                            14
+
+reference sets are large or when competence must be estimated repeatedly during
+inference.
+    Davtalab et al. [17] addressed these scalability concerns through Fuzzy Hy-
+perbox Dynamic Ensemble Selection (FH-DES). The method constructs fuzzy hy-
+perboxes representing regions associated with classifier competence and incompe-
+tence. Each hyperbox defines a geometric region with a membership function that
+estimates how strongly a query belongs to that region. Classifier competence is de-
+termined from these membership values, enabling competence estimation through
+a compact representation of the reference data.
+    FH-DES also incorporates hyperbox reduction procedures and expansion and
+contraction strategies to support incremental learning. The authors evaluated the
+framework on large-scale classification tasks and reported competitive classification
+performance with reduced computational requirements compared with the evalu-
+ated dynamic selection techniques [17]. The study demonstrated the effectiveness
+of representing competence regions geometrically to improve the scalability of dy-
+namic ensemble selection.
+    The development from KNORA to META-DES and FH-DES illustrates two cen-
+tral research directions in competence estimation: improving the quality of query-
+dependent reliability estimates and reducing the computational cost of obtaining
+them. These considerations are relevant to the evaluation of dynamic ensemble
+methods, particularly when comparing classification performance and inference
+efficiency under a common experimental protocol.
+
+2.4.2   Alternative Methods
+Several dynamic ensemble methods estimate classifier competence without search-
+ing for nearby reference samples. Some predict whether individual classifiers will
+be correct, while others use relationships between classifiers to guide their deci-
+sions.
+    Pinto et al. [19] introduced CHADE, which uses classifier chains to learn depen-
+dencies among base classifiers. The method treats the correctness of each classifier
+as a binary label and predicts these labels in sequence. Each prediction uses the in-
+put features and the correctness labels of preceding classifiers in the chain. During
+inference, these earlier labels are themselves predicted, so an incorrect prediction
+can affect subsequent predictions. The predicted labels are then used to select
+classifiers for majority voting. The authors evaluated CHADE and its ensemble
+variant, E-CHADE, on 42 datasets using ensembles of 100 decision stumps. Both
+methods achieved competitive results against existing dynamic selection methods,
+including META-DES [19]. Although CHADE learns relationships among classifier
+correctness labels, it does not directly predict the joint correctness of classifier pairs.
+Furthermore, its sequential structure makes the predictions dependent on the order
+of classifiers, which the authors identified as an area for further research.
+CHAPTER 2. LITERATURE REVIEW                                                             15
+
+    Elmi et al. [31] introduced DES-ML, which treats classifier selection as a multi-
+label classification problem. The method first trains a pool of base classifiers. It then
+creates a training dataset for competence prediction, where each sample is assigned
+a binary label for every base classifier: 1 if the classifier predicts the correct class and
+0 otherwise. A multi-label model learns to predict these correctness labels from the
+original input features. For a new sample, the model predicts which classifiers are
+likely to be correct, selects them, and combines their predictions through majority
+voting. The authors evaluated DES-ML on 34 datasets using ensembles of 100
+single-layer perceptrons and reported competitive results against existing dynamic
+selection methods [31]. However, DES-ML does not explicitly model dependencies
+among classifiers or predict their joint correctness outcomes. Its experiments also
+focused on homogeneous ensembles, leaving its performance with heterogeneous
+classifiers unexplored.
+    Gomes et al. [20] introduced two pairwise voting methods, Pairwise Accuracy
+(PA) and Pairwise Patterns (PP), to improve ensemble predictions using relation-
+ships between classifiers. PA estimates how often two classifiers are correct or
+incorrect together using recent training samples. It then uses these estimates to
+adjust voting weights based on whether the classifiers agree or disagree. PP takes
+a different approach by recording pairs of predicted class labels and counting how
+often each pattern occurs with each true class. These counts are used to determine
+the final vote. The authors evaluated both methods on real and synthetic data
+streams, including cases with concept drift. PP improved classification accuracy on
+several datasets, particularly real-world datasets, while PA was more useful when
+classifiers had different accuracy levels [20]. However, both methods rely on counts
+or accuracy estimates from previous samples. They do not train models to pre-
+dict the joint correctness of classifier pairs for individual inputs using continuous
+prediction scores.
+    These studies show different ways to use classifier correctness and relationships
+in ensemble learning. CHADE learns dependencies through classifier chains, DES-
+ML predicts correctness labels directly, and PA/PP use pairwise information to
+adjust voting. They also leave room to study methods that directly predict joint
+correctness from classifier outputs and use those estimates to determine how much
+weight each classifier receives.
+
+
+2.5    Comparison of Related Methods
+Table 2.1 compares the discussed dynamic ensemble methods with PJCE. The com-
+parison considers four properties: the use of reference-based competence regions,
+the use of a trained competence model, pairwise modeling, and direct prediction
+of joint-correctness probabilities.
+CHAPTER 2. LITERATURE REVIEW                                                      16
+
+
+Table 2.1: Comparison of competence estimation methods and the proposed PJCE
+framework.
+                                           Trained
+                        Reference-based  competence Pairwise Joint-correctness
+Method                competence regions    model   modeling    prediction
+
+KNORA-E /                     Yes              No          No             No
+KNORA-U [27]
+
+META-DES /                    Yes              Yes         No             No
+META-DES.H
+[29, 30]
+
+FH-DES [17]                   Yes              Yes         No             No
+
+CHADE [19]                    No               Yes         No             No
+
+DES-ML [31]                   No               Yes         No             No
+
+PA / PP [20]                  No               No          Yes            No
+
+PJCE (proposed)               No               Yes         Yes            Yes
+
+
+    As shown in Table 2.1, KNORA, META-DES, and FH-DES use reference-based
+competence regions. KNORA and META-DES retrieve neighboring reference sam-
+ples for each query, while FH-DES constructs fuzzy hyperboxes representing geo-
+metric competence regions. META-DES uses a trained meta-classifier to estimate
+competence, whereas FH-DES constructs competence models through hyperbox
+learning.
+    CHADE and DES-ML use supervised models to predict classifier correctness
+without constructing reference-based competence regions. Pairwise Accuracy (PA)
+and Pairwise Patterns (PP) explicitly consider classifier pairs, but estimate their
+relationships using historical accuracy statistics or prediction patterns rather than
+trained predictive models. PJCE also models classifier pairs, using neural networks
+to predict joint-correctness probabilities for individual inputs. These probabilities
+are used to derive individual competence estimates and calculate dynamic weights
+for probability fusion.
+    PJCE’s incremental contribution is the integration of query-conditioned joint-
+correctness prediction, logical masking, marginal competence aggregation, and
+dynamic probability fusion. Controlled ablations evaluate joint-outcome supervi-
+sion, logical masking, pairwise decomposition, and model capacity. The results
+identify a small benefit from masking on BSC, modest observed improvements
+from joint-outcome supervision, and mixed results for pairwise decomposition
+compared with global correctness estimation.
+Chapter 3
+
+Methodology
+
+This chapter describes Pairwise Joint-Correctness Estimation (PJCE) and its eval-
+uation for Bangla sentiment classification. PJCE learns whether two Transformer
+experts are both correct, only one is correct, or both are wrong. It uses these
+predictions to assign a weight to each expert before combining their sentiment
+probabilities.
+    The selected configuration receives twelve expert logits and contains six pair
+networks. Each network has two hidden layers with 250 units each. During predic-
+tion, PJCE removes impossible correctness outcomes. It then calculates each expert’s
+correctness probability from each of its three pairs and averages these estimates.
+The four averaged scores are normalized into weights for combining the experts’
+sentiment probabilities. The Transformer experts remain frozen throughout this
+process.
+
+
+3.1    Overview of the Experimental Procedure
+Figure 3.1 presents the experimental procedure. Transformer training and PJCE
+training are separate stages. The Transformers first generate predictions for the
+training, development, and test texts. PJCE then learns from their saved training
+predictions.
+    The first three stages in Figure 3.1 create the expert predictions. Training texts
+receive predictions from experts trained without their fold. Development and test
+texts receive predictions from all three fold-specific expert sets.
+    PJCE is trained using 90% of the official training examples, represented by their
+out-of-fold expert predictions. The remaining 10% controls early stopping. The
+official development sets are used to select the depth and width of the architecture,
+and the test sets are used to report classification performance.
+    Each run contains three expert sets. Each set consists of four Transformers
+
+
+
+                                         17
+CHAPTER 3. METHODOLOGY                                                                          18
+
+
+                              1. Split the training texts into three folds
+                           Keep texts with the same normalized form in the same fold.
+
+
+
+
+                                2. Train the four Transformer experts
+                                 Train on two folds and leave the third fold out.
+                                 Repeat until each fold has been left out once.
+                                     Save the models at the end of training.
+                                  This gives three sets of four trained experts.
+
+
+
+
+                              3. Generate and save expert predictions
+                       For each training text, use the four experts trained without its fold.
+                             For each development and test text, obtain predictions
+                                            from all three expert sets.
+                     Use the same saved predictions for PJCE and the comparison methods.
+
+
+
+
+                                                4. Train PJCE
+                          Train the six pair models using 90% of the training examples.
+                                    Use the remaining 10% for early stopping.
+                               Keep texts with the same normalized form together
+                                          in either training or validation.
+
+
+
+
+                                    5. Select the PJCE architecture
+                          Select the architecture using official development macro-F1.
+                    Average scores across both datasets and the three expert-training seeds.
+                                Use the selected architecture for both datasets.
+
+
+
+
+                                    6. Evaluate PJCE on the test set
+                          For each seed, apply PJCE separately to the three expert sets.
+                       Average their sentiment probabilities to obtain the final prediction.
+                             Measure classification performance and processing time.
+                     Report the average metrics across expert-training seeds 1, 42 and 2026.
+
+
+
+
+Figure 3.1: Experimental data flow for expert training, prediction generation, PJCE
+training, development-set selection, and testing.
+
+
+trained with a different fold excluded. For a development or test text, PJCE com-
+bines the four experts’ sentiment probabilities separately within each set. It then
+averages the three resulting distributions and selects the sentiment with the highest
+probability.
+    The experiment is repeated using expert-training seeds 1, 42, and 2026. Classi-
+fication metrics are calculated separately for each run and then averaged across the
+CHAPTER 3. METHODOLOGY                                                               19
+
+three runs.
+
+
+3.2    Datasets and Text Grouping
+SentNoB and BSC are evaluated as three-class sentiment classification tasks with
+negative, neutral, and positive labels. Their official training, development, and test
+partitions are preserved.
+   Table 3.1 reports the partition sizes and the internal split used to train PJCE.
+
+
+      Table 3.1: Dataset sizes and the internal PJCE training/validation split.
+Dataset                               Official partitions         PJCE internal split
+                                                                 Training Validation
+                                Training Development        Test  (90%)      (10%)
+
+SentNoB                           12,575           1,567 1,586     11,322         1,253
+
+BSC                               16,213           3,476 3,741     14,584         1,629
+
+    As Table 3.1 shows, the internal validation examples are separate from the
+official development set. Internal validation determines when training stops and
+which saved version of each pair network is retained. The official development sets
+determine the architecture used for both datasets.
+    Text groups are identified using Unicode NFKC normalization followed by
+whitespace normalization. Consecutive whitespace is collapsed, and leading and
+trailing whitespace is removed. Texts with the same resulting form receive the same
+group identifier.
+    These groups are kept together when constructing the three expert folds and
+the internal PJCE training/validation split. Texts with the same normalized form
+therefore cannot appear on both sides of either split.
+    This procedure identifies exact equality after normalization. It does not detect
+paraphrases or all forms of similar text. It also does not change the official dataset
+partitions.
+
+
+3.3    Cross-Partition Duplicate Audit
+A duplicate audit was conducted to identify texts appearing in more than one
+official dataset partition. Texts were normalized using Unicode NFKC, followed
+by whitespace collapse and removal of leading and trailing whitespace. Two texts
+were considered duplicates when their normalized forms were identical.
+    Table 3.2 reports the overlap between the training, development, and test parti-
+tions of SentNoB and BSC. The number of shared texts counts distinct normalized
+forms occurring in both partitions. The row counts indicate how many examples
+CHAPTER 3. METHODOLOGY                                                             20
+
+in each partition contain those shared texts. These counts can exceed the number
+of shared texts because the same normalized text may occur multiple times within
+a partition.
+
+
+Table 3.2: Cross-partition overlap after text normalization. Shared texts are distinct
+normalized forms; row counts include repeated occurrences.
+                                              Shared Rows in first Rows in second
+Dataset                Partitions              texts  partition      partition
+
+SentNoB                Train–development          351           365              351
+
+SentNoB                Train–test                 361           371              362
+
+SentNoB                Development–test            54            54               54
+
+BSC                    Train–development          889          1136              912
+
+BSC                    Train–test                1388          1598             1594
+
+BSC                    Development–test           287           291              311
+
+
+    For example, SentNoB contains 361 distinct normalized texts shared between its
+training and test partitions. These texts account for 371 training rows and 362 test
+rows because some occur more than once. BSC contains 1,388 distinct normalized
+texts shared between training and test, corresponding to 1,598 training rows and
+1,594 test rows.
+    The overlap counts are identical across the three expert-training seeds because
+the official dataset partitions remain unchanged. Some texts may occur in all three
+partitions. Consequently, the pairwise overlap counts cannot be added together to
+obtain the total number of distinct duplicated texts.
+    All overlapping examples were retained in their original partitions to preserve
+the official benchmark assignments. During expert training, grouping ensured
+that examples with identical normalized texts remained in the same out-of-fold
+partition. The same grouping principle was applied to the internal 90/10 split used
+for reliability-model training and validation. These safeguards prevent identical
+normalized texts from crossing the corresponding internal split boundaries.
+    However, internal grouping does not eliminate duplicates between the official
+training, development, and test partitions. A test example may therefore contain
+the same normalized text as an example used for model training. Such overlap can
+affect the interpretation of test performance because the evaluation does not consist
+entirely of previously unseen normalized texts. The reported results consequently
+represent performance under the original benchmark partitions, including their
+existing duplication.
+    The audit identifies exact matches after the specified normalization procedure.
+It does not detect paraphrases, alternative spellings, all punctuation variations, or
+CHAPTER 3. METHODOLOGY                                                                21
+
+other semantically equivalent texts. Conversely, normalization can merge texts that
+differ only in formatting. The reported counts therefore describe exact-normalized
+overlap rather than the full extent of textual similarity across the dataset partitions.
+
+
+3.4     Transformer Experts
+3.4.1   Expert Identities and Training
+The ensemble contains four Transformer experts:
+
+   • Expert A: BanglaBERT, using csebuetnlp/banglabert.
+
+   • Expert B: IndicBERT v2, using ai4bharat/IndicBERTv2-MLM-only.
+
+   • Expert C: XLM-R, using FacebookAI/xlm-roberta-base.
+
+   • Expert D: multilingual BERT, using bert-base-multilingual-cased.
+
+    The four Transformer experts were selected to represent different pretraining
+backgrounds and language coverage. BanglaBERT is pretrained specifically for
+Bangla, IndicBERT v2 covers Indic languages, while XLM-R and multilingual BERT
+are trained on multilingual corpora. This diversity provides a heterogeneous en-
+semble for investigating classifier complementarity and pairwise joint correctness.
+    Each expert uses its own tokenizer and is fine-tuned to predict negative, neutral,
+or positive sentiment. For each dataset and expert-training seed, the official training
+texts are divided into three folds. Each expert is trained on two folds while the third
+fold is excluded. This is repeated until every fold has been excluded once.
+    Each Transformer is fine-tuned for five epochs using a maximum sequence
+length of 128 tokens, batch size 8, learning rate 2 × 10−5 , and weight decay 0.01.
+Training uses fused AdamW, and a linear learning-rate schedule. Gradient accu-
+mulation is set to one.
+    The model saved at the end of the fifth epoch is retained. Development and
+test scores are not used to choose an earlier expert checkpoint. After training, the
+experts are frozen. Training PJCE or a comparison method does not update their
+parameters.
+
+3.4.2   Out-of-Fold Predictions and Expert Sets
+Let 𝒟tr denote the official training partition. It is divided into three folds, 𝐹0 , 𝐹1 ,
+and 𝐹2 :
+
+                  𝒟tr = 𝐹0 ∪ 𝐹1 ∪ 𝐹2 ,      𝐹 𝑓 ∩ 𝐹𝑔 = ∅   for 𝑓 ≠ 𝑔.               (3.1)
+   Texts with the same normalized form remain in the same fold.
+CHAPTER 3. METHODOLOGY                                                                   22
+
+    Let 𝐸 𝑖, 𝑓 denote expert 𝑖 trained with fold 𝑓 excluded. Its training data are all
+official training examples except those in 𝐹 𝑓 :
+
+                   𝐸 𝑖, 𝑓 = Train𝑖 𝒟tr \ 𝐹 𝑓 ,               𝑖 ∈ {𝐴, 𝐵, 𝐶, 𝐷}.
+                                                  
+                                                                                       (3.2)
+    Here, \𝐹 𝑓 means that the examples in fold 𝐹 𝑓 are removed. Repeating the
+training procedure produces three expert sets:
+
+                   ℰ 𝑓 = {𝐸𝐴, 𝑓 , 𝐸𝐵, 𝑓 , 𝐸𝐶, 𝑓 , 𝐸𝐷, 𝑓 },        𝑓 ∈ {0, 1, 2}.       (3.3)
+    For a training text 𝑥 ∈ 𝐹 𝑓 , only the experts in ℰ 𝑓 generate the predictions used
+to train PJCE. These are out-of-fold (OOF) predictions because those experts were
+trained without the text’s fold.
+    Predicting the training texts provides the examples needed to train PJCE. Each
+text supplies four expert outputs and a known sentiment label. Comparing each
+expert’s prediction with that label determines whether the expert was correct.
+    Each development or test text receives predictions from all three expert sets.
+These predictions are combined separately within each set before averaging the
+three resulting sentiment distributions.
+
+
+3.5     PJCE Inputs and Correctness Targets
+3.5.1   Twelve Expert Logits
+Let 𝒴 contain the three sentiment classes. For text 𝑥, expert 𝑖 in expert set 𝑓
+produces three logits, collected in the vector ℓ 𝑖, 𝑓 (𝑥).
+   For sentiment class 𝑐, the corresponding probability is calculated using softmax:
+
+                                                  exp(ℓ 𝑖, 𝑓 ,𝑐 (𝑥))
+                            𝑝 𝑖, 𝑓 (𝑐 | 𝑥) = Í                            .            (3.4)
+                                                 𝑢∈𝒴 exp(ℓ 𝑖, 𝑓 ,𝑢 (𝑥))
+
+    The denominator adds the exponentiated logits for all three classes; 𝑢 is the
+class being summed over. The expert’s predicted sentiment is
+
+                               𝑦ˆ 𝑖, 𝑓 (𝑥) = arg max 𝑝 𝑖, 𝑓 (𝑐 | 𝑥).                   (3.5)
+                                                  𝑐∈𝒴
+
+   PJCE concatenates the four experts’ logit vectors:
+
+                  𝝓 𝑓 (𝑥) = [ℓ 𝐴, 𝑓 (𝑥); ℓ 𝐵, 𝑓 (𝑥); ℓ 𝐶, 𝑓 (𝑥); ℓ 𝐷, 𝑓 (𝑥)] ∈ R12 .   (3.6)
+   Every pair network receives these same twelve inputs. No additional confi-
+dence, entropy, margin, or agreement features are added. Agreement is calculated
+separately when applying the logical constraints.
+   The experts’ sentiment probabilities are retained for the final weighted average.
+CHAPTER 3. METHODOLOGY                                                                23
+
+3.5.2   Input Standardization
+The logit coordinates can have different numerical scales. Each coordinate is there-
+fore standardized before entering the pair networks.
+    For coordinate 𝑘, let 𝜇 𝑘 and 𝜎 𝑘 denote its mean and standard deviation among
+the examples used to train PJCE. The standardized value is
+
+                                                    𝜙 𝑘 (𝑥) − 𝜇 𝑘
+                                   𝜙
+                                   e𝑘 (𝑥) =                       .                 (3.7)
+                                                          𝜎𝑘
+    These statistics are calculated using only the 90% training portion. The same
+statistics are then applied to internal validation, development, and test inputs. If a
+coordinate is constant in the training portion, its scale is set to one to avoid division
+by zero.
+    Standardization puts the neural-network inputs on comparable scales. It does
+not alter the original expert probabilities used for sentiment fusion.
+
+3.5.3   Four Correctness Outcomes
+The six ordered expert pairs are
+
+                  𝒫 = {(𝐴, 𝐵), (𝐴, 𝐶), (𝐴, 𝐷), (𝐵, 𝐶), (𝐵, 𝐷), (𝐶, 𝐷)}.             (3.8)
+   The order determines which expert is meant by “first” and “second.”
+   For a training text 𝑥 with gold sentiment 𝑦(𝑥), define expert 𝑖’s correctness as
+                                           (
+                                               1,     𝑦ˆ 𝑖 (𝑥) = 𝑦(𝑥),
+                               𝑎 𝑖 (𝑥) =                                            (3.9)
+                                               0,     𝑦ˆ 𝑖 (𝑥) ≠ 𝑦(𝑥).
+   The target for pair (𝑖, 𝑗) is
+
+                        𝑡 𝑖𝑗 (𝑥) = (𝑎 𝑖 (𝑥), 𝑎 𝑗 (𝑥)) ∈ {11, 10, 01, 00}.          (3.10)
+   The four outcomes mean:
+
+   • 11: both experts are correct;
+
+   • 10: only the first expert is correct;
+
+   • 01: only the second expert is correct;
+
+   • 00: both experts are wrong.
+
+   Gold sentiment labels are used to construct these targets during training and to
+evaluate predictions.
+CHAPTER 3. METHODOLOGY                                                                                 24
+
+3.6   PJCE Architecture and Training
+Figure 3.2 shows PJCE below the frozen Transformer experts. The procedure in-
+cludes input standardization, six pair networks, logical constraints, expert weight-
+ing, and sentiment prediction.
+
+
+                  Frozen Transformer experts: A BanglaBERT · B IndicBERT v2 · C XLM-R · D mBERT
+                            Four fine-tuned experts trained with the same fold excluded
+
+
+                         PJCE — Pairwise Joint-Correctness Estimation
+
+                                  Concatenate 3 logits per expert → 12 inputs
+                     Save each expert’s sentiment probabilities for the final weighted average
+
+
+
+                                Standardize the 12 logits using training-set means
+                                             and standard deviations
+
+
+                                  Six pairwise joint-correctness models
+                         Each model: 12 inputs → 250 units → 250 units → 4 softmax outputs
+                            11 both correct · 10 first only · 01 second only · 00 both wrong
+
+
+
+
+            AB             AC                  AD                   BC                   BD       CD
+
+
+
+
+                             Apply agreement constraints and normalize each pair
+                        Same class: keep 11 and 00 · Different classes: keep 10, 01 and 00
+
+
+
+
+                                       Calculate each expert’s competence
+                               For each pair: both correct + only this expert correct
+                       Average each expert’s three estimates; normalize into expert weights
+
+
+
+
+                       Calculate a weighted average of the experts’ sentiment probabilities
+                                 Obtain sentiment probabilities for this expert set
+
+
+
+
+                        Repeat for all three expert sets using the same six pairwise models
+                                        Average the three class distributions
+
+
+
+
+                                Highest final probability → sentiment label
+
+
+
+
+                                 Figure 3.2: PJCE architecture.
+
+   The pair networks in Figure 3.2 receive the same input features but have separate
+parameters. For example, AB and AC learn different targets and can learn different
+CHAPTER 3. METHODOLOGY                                                                 25
+
+correctness patterns despite receiving the same twelve logits.
+
+3.6.1   Pair Network
+Each pair network contains two hidden layers with 250 units each, followed by four
+output units.
+         (𝑟)     (𝑟)
+   Let 𝑊𝑖𝑗 and 𝒃 𝑖𝑗 denote the weights and biases of layer 𝑟 for pair (𝑖, 𝑗). Let 𝐷0.1
+denote dropout with probability 0.1. The network computes
+
+                                                                    
+                       (1)                          (1)         (1)
+                      𝒉 𝑖𝑗 (𝑥) = 𝐷0.1 SiLU 𝑊𝑖𝑗 𝝓(𝑥)
+                                               e +𝒃
+                                                    𝑖𝑗
+                                                                           ,        (3.11)
+                                                                         
+                       (2)                          (2) (1)          (2)
+                      𝒉 𝑖𝑗 (𝑥) = 𝐷0.1 SiLU 𝑊𝑖𝑗 𝒉 𝑖𝑗 (𝑥) + 𝒃 𝑖𝑗                  ,   (3.12)
+                                    (3) (2)         (3)
+                       𝒛 𝑖𝑗 (𝑥) = 𝑊𝑖𝑗 𝒉 𝑖𝑗 (𝑥) + 𝒃 𝑖𝑗 ,                             (3.13)
+                       𝝅 𝑖𝑗 (𝑥) = softmax 𝒛 𝑖𝑗 (𝑥) .
+                                                     
+                                                                                    (3.14)
+
+   The activation function is SiLU(𝑣) = 𝑣 sigmoid(𝑣). Dropout is applied after each
+hidden-layer activation during training and disabled during prediction.
+   The output probabilities follow the order (11, 10, 01, 00). Each pair network
+contains
+
+            (12 × 250 + 250) + (250 × 250 + 250) + (250 × 4 + 4) = 67, 004          (3.15)
+   trainable parameters. The six networks therefore contain
+
+                                  6 × 67, 004 = 402, 024                            (3.16)
+   parameters in total, excluding the frozen Transformer experts.
+
+3.6.2   Training Loss and Early Stopping
+Let 𝒯 contain the 90% of examples used to update PJCE. For pair (𝑖, 𝑗), 𝜋 𝑖𝑗,𝑡 𝑖𝑗 (𝑥) (𝑥)
+denotes the probability assigned to the correct pair outcome for text 𝑥.
+   Each network minimizes unweighted four-class cross-entropy:
+
+                                        1 Õ
+                             ℒ𝑖𝑗 = −        log 𝜋 𝑖𝑗,𝑡 𝑖𝑗 (𝑥) (𝑥).                  (3.17)
+                                       |𝒯 |
+                                              𝑥∈𝒯
+
+   The loss penalizes assigning a low probability to the observed correctness out-
+come. All four outputs participate in training; logical constraints are applied only
+during prediction.
+   Table 3.3 lists the settings used for the pair networks.
+CHAPTER 3. METHODOLOGY                                                            26
+
+
+                Table 3.3: Training settings for each PJCE pair network.
+Setting                                     Value
+
+Input features                              12 standardized expert logits
+
+Hidden layers                               2
+
+Units per hidden layer                      250
+
+Activation function                         SiLU
+
+Dropout after each hidden layer             0.1
+
+Output layer                                4 units with softmax
+
+Loss                                        Unweighted four-class cross-entropy
+
+Optimizer                                   AdamW
+
+Learning rate                               3 × 10−4
+
+Weight decay                                10−4
+
+Batch size                                  512
+
+Maximum epochs                              50
+
+Early-stopping patience                     10 epochs
+
+Required validation-loss decrease           Greater than 10−5
+
+Early-stopping criterion                    Internal-validation cross-entropy
+
+Initialization and shuffling seed           42
+
+
+    After each epoch, the network predicts outcomes for the reserved 10% of training
+examples. Its validation cross-entropy is calculated without updating its parame-
+ters. When the loss improves by more than 10−5 , the current network is saved as
+the best version.
+    Training stops after ten consecutive epochs without sufficient improvement or
+after fifty epochs. Each pair network retains its own best saved version.
+    The reserved examples do not update network parameters or contribute to
+input-standardization statistics. They are not added back for further training after
+early stopping. The official development sets remain separate and are used for
+architecture selection.
+    Seed 42 controls network initialization and the order in which training examples
+are shuffled. PJCE is trained separately using the predictions produced under
+expert-training seeds 1, 42, and 2026.
+CHAPTER 3. METHODOLOGY                                                                    27
+
+3.7    Selecting the Architecture
+The candidate depth and width of the architecture considers one, two, or three
+hidden layers, with 50, 100, 150, 200, 250, or 300 units in every hidden layer. This
+gives 18 candidate architectures.
+    All candidates use the same twelve inputs, training and validation examples,
+optimizer settings, activation function, dropout rate, logical constraints, and expert-
+weighting rule.
+    Each candidate is trained on 90% of the training examples. The remaining 10% is
+used for early stopping: after each epoch, we calculate each pair network’s internal
+validation cross-entropy and save the network when this loss improves. Training
+stops after ten epochs without sufficient improvement, or after fifty epochs. The
+saved version with the lowest validation loss is retained.
+    The official development sets select the architecture using final sentiment macro-
+F1. Let 𝐿 denote the number of hidden layers and ℎ the number of units per hidden
+layer. Let 𝐹𝑑,𝑠
+              dev
+                  (𝐿, ℎ) denote development macro-F1 for dataset 𝑑 under expert-
+training seed 𝑠.
+    The architecture-selection score is
+                                                                         
+                          1           Õ       1    Õ                     
+                𝑆(𝐿, ℎ) =                                    𝐹 dev
+                                                                𝑑,𝑠
+                                                                    (𝐿, ℎ).           (3.18)
+                          2                   3                          
+                              𝑑∈{SentNoB,BSC} 
+                                               𝑠∈{1,42,2026}
+                                                                          
+                                                                          
+    This first averages scores across the three seeds within each dataset, then gives
+the two datasets equal weight. The candidate with the highest score is used for
+both datasets.
+    This rule selects two hidden layers with 250 units each. The internal validation
+set therefore controls early stopping, while the official development sets select depth
+and width.
+
+
+3.8    Logical Constraints During Prediction
+The experts’ predicted sentiments restrict which correctness outcomes are possible.
+When two experts predict the same sentiment, they must either both be correct
+or both be wrong. When they predict different sentiments, they cannot both be
+correct.
+   Let 𝒪 = {11, 10, 01, 00} denote the four outcomes in their fixed output order.
+For pair (𝑖, 𝑗) in expert set 𝑓 , define a mask with entry 1 for an allowed outcome
+and 0 for an impossible outcome:
+                                      (
+                                          (1, 0, 0, 1),   𝑦ˆ 𝑖, 𝑓 (𝑥) = 𝑦ˆ 𝑗, 𝑓 (𝑥),
+                      𝒎 𝑖𝑗, 𝑓 (𝑥) =                                                    (3.19)
+                                          (0, 1, 1, 1),   𝑦ˆ 𝑖, 𝑓 (𝑥) ≠ 𝑦ˆ 𝑗, 𝑓 (𝑥).
+CHAPTER 3. METHODOLOGY                                                                         28
+
+     For outcome 𝑟 ∈ 𝒪, let 𝜋 𝑖𝑗, 𝑓 ,𝑟 (𝑥) denote the network’s original probability and
+𝑚 𝑖𝑗, 𝑓 ,𝑟 (𝑥) the corresponding mask entry. The total probability assigned to allowed
+outcomes is
+                                            Õ
+                            𝑍 𝑖𝑗, 𝑓 (𝑥) =         𝑚 𝑖𝑗, 𝑓 ,𝑟 (𝑥)𝜋 𝑖𝑗, 𝑓 ,𝑟 (𝑥).             (3.20)
+                                            𝑟∈𝒪
+    Impossible outcomes are set to zero. If 𝑍 𝑖𝑗, 𝑓 (𝑥) > 0, the remaining probabilities
+are divided by this total:
+
+                                                𝑚 𝑖𝑗, 𝑓 ,𝑟 (𝑥)𝜋 𝑖𝑗, 𝑓 ,𝑟 (𝑥)
+                             𝑞 𝑖𝑗, 𝑓 ,𝑟 (𝑥) =                                  .            (3.21)
+                                                        𝑍 𝑖𝑗, 𝑓 (𝑥)
+    The resulting probabilities sum to one. If the total is numerically zero, the
+allowed outcomes receive equal probabilities: 1/2 each when the experts agree and
+1/3 each when they disagree.
+    For example, suppose two agreeing experts receive probabilities (0.40, 0.20, 0.10,
+0.30). Outcomes 10 and 01 are impossible. Removing them leaves total probability
+0.70, giving
+                                                               
+                                  0.40         0.30
+                                       , 0, 0,      .                            (3.22)
+                                  0.70         0.70
+   These rules use predicted sentiments rather than the unknown gold label. They
+ensure valid outcomes within each pair, but different pair networks can still disagree
+about the correctness of a shared expert.
+
+
+3.9     Expert Weighting and Sentiment Prediction
+3.9.1   Combining Pair Predictions into Expert Scores
+Each expert belongs to three pairs. Expert A, for example, appears in AB, AC, and
+AD. Each pair provides a correctness estimate for A by adding the probability that
+both experts are correct and the probability that only A is correct.
+   For pair AB, this estimate is
+                         𝑐 𝐴|𝐴𝐵, 𝑓 (𝑥) = 𝑞 𝐴𝐵, 𝑓 ,11 (𝑥) + 𝑞 𝐴𝐵, 𝑓 ,10 (𝑥).                 (3.23)
+   Here, 𝑓 identifies the expert set, and 𝑞 denotes the probabilities after logical
+constraints. The two terms represent mutually exclusive outcomes in which A is
+correct.
+   PJCE averages A’s correctness estimates from its three pairs:
+                                     1
+                      𝐶 𝐴, 𝑓 (𝑥) =      𝑞 𝐴𝐵, 𝑓 ,11 (𝑥) + 𝑞 𝐴𝐵, 𝑓 ,10 (𝑥)
+                                                                          
+                                     3
+                                      + 𝑞 𝐴𝐶, 𝑓 ,11 (𝑥) + 𝑞 𝐴𝐶, 𝑓 ,10 (𝑥)
+                                                                                           (3.24)
+
+                                      + 𝑞 𝐴𝐷, 𝑓 ,11 (𝑥) + 𝑞 𝐴𝐷, 𝑓 ,10 (𝑥)               .
+                                                                                   
+CHAPTER 3. METHODOLOGY                                                                  29
+
+    The same calculation is performed for B, C, and D. When an expert is the second
+member of a pair, its correctness estimate uses outcomes 11 and 01. For example,
+B’s correctness estimate from AB is
+                         𝑐 𝐵|𝐴𝐵, 𝑓 (𝑥) = 𝑞 𝐴𝐵, 𝑓 ,11 (𝑥) + 𝑞 𝐴𝐵, 𝑓 ,01 (𝑥).          (3.25)
+   For a general expression, let ℐ = {𝐴, 𝐵, 𝐶, 𝐷} denote the experts. Let 𝑒 𝑖|{𝑖,𝑗}, 𝑓 (𝑥)
+denote the probability that only expert 𝑖 is correct in its pair with 𝑗. This is outcome
+10 when 𝑖 is the first member and outcome 01 when it is the second.
+   The correctness estimate for expert 𝑖 from that pair is
+                         𝑐 𝑖|{𝑖,𝑗}, 𝑓 (𝑥) = 𝑞 {𝑖,𝑗}, 𝑓 ,11 (𝑥) + 𝑒 𝑖|{𝑖,𝑗}, 𝑓 (𝑥).   (3.26)
+   Its averaged competence score is
+                                              1 Õ
+                               𝐶 𝑖, 𝑓 (𝑥) =       𝑐 𝑖|{𝑖,𝑗}, 𝑓 (𝑥).                  (3.27)
+                                              3
+                                                 𝑗∈ℐ \{𝑖}
+
+    The notation {𝑖, 𝑗} refers to the corresponding pair in its fixed first/second order.
+Equation 3.27 averages three correctness estimates for each expert.
+    For example, suppose A agrees with B and C but disagrees with D. If 𝑞 𝐴𝐵, 𝑓 ,11 =
+0.70, 𝑞 𝐴𝐶, 𝑓 ,11 = 0.60, and 𝑞 𝐴𝐷, 𝑓 ,10 = 0.40, then the relevant impossible outcomes are
+zero after masking, giving
+                                        0.70 + 0.60 + 0.40
+                        𝐶 𝐴, 𝑓 (𝑥) =                       = 0.5667.                 (3.28)
+                                                3
+    Each expert’s score is calculated separately, so the four scores do not necessarily
+sum to one. They are normalized into fusion weights in the following subsec-
+tion. Averaging the pair estimates does not guarantee that the resulting scores are
+calibrated correctness probabilities.
+
+3.9.2   Calculating Expert Weights
+The four scores within expert set 𝑓 are normalized. Let their total be
+                                                  Õ
+                                      𝑇𝑓 (𝑥) =           𝐶 𝑘, 𝑓 (𝑥).                 (3.29)
+                                                   𝑘∈ℐ
+   Expert 𝑖 receives weight
+
+                                           𝐶 𝑖, 𝑓 (𝑥)
+                                                      , 𝑇𝑓 (𝑥) > 0,
+                                         
+                                         
+                             𝑤 𝑖, 𝑓 (𝑥) = 𝑇𝑓 (𝑥)
+                                         
+                                         
+                                         
+                                                                                     (3.30)
+                                           1
+                                          ,            𝑇𝑓 (𝑥) = 0.
+                                         
+                                         
+                                         4
+    The weights are nonnegative and sum to one. If all scores are zero, equal weights
+are used.
+CHAPTER 3. METHODOLOGY                                                             30
+
+3.9.3    Combining Sentiment Probabilities
+Let 𝑝 𝑖, 𝑓 (𝑐 | 𝑥) denote expert 𝑖’s original probability for sentiment class 𝑐. The
+prediction within expert set 𝑓 is
+                                            Õ
+                            𝑃 𝑓 (𝑐 | 𝑥) =         𝑤 𝑖, 𝑓 (𝑥)𝑝 𝑖, 𝑓 (𝑐 | 𝑥).     (3.31)
+                                            𝑖∈ℐ
+
+    An expert with a higher weight contributes more to the final sentiment proba-
+bilities. PJCE uses continuous weights without a hard selection threshold.
+    The three expert-set distributions are averaged:
+                                                     2
+                                           1Õ
+                                𝑃(𝑐 | 𝑥) =    𝑃 𝑓 (𝑐 | 𝑥).                      (3.32)
+                                           3
+                                                   𝑓 =0
+
+   The final sentiment is
+
+                                 𝑦(𝑥)
+                                 ˆ    = arg max 𝑃(𝑐 | 𝑥).                       (3.33)
+                                                  𝑐∈𝒴
+
+    If classes have exactly equal highest probabilities, the class with the lowest nu-
+merical label is selected. The same six pair networks and standardization statistics
+are used for all three expert sets. Their predicted weights can differ because the
+sets produce different logits for the same text.
+
+
+3.10     Comparison Protocol
+PJCE is compared with META-DES [29], FH-DES-M and FH-DES-C [17], CHADE
+and E-CHADE [19], Pairwise Accuracy (PA) and Pairwise Patterns (PP) [20], neural
+stacking, static weighted fusion, and uniform soft fusion. All methods use the same
+frozen Transformer predictions, evaluation texts, and three fold-specific expert sets.
+Results are calculated separately for expert-training seeds 1, 42, and 2026.
+
+3.10.1    Shared Data Allocation
+Methods requiring training examples use the same 90% allocation of the official
+training data. Each fold-specific expert set uses its corresponding OOF examples.
+PJCE, CHADE, and E-CHADE learn expert correctness, while neural stacking learns
+sentiment labels directly. META-DES constructs reference banks and trains its
+competence network. FH-DES constructs hyperboxes. PA and PP calculate pairwise
+statistics from the training examples.
+    The remaining 10% is excluded from parameter updates, reference banks, hy-
+perbox construction, and the counts used by PA and PP. It is also excluded when
+calculating logit means and standard deviations, fitting the TF-IDF vocabulary, and
+CHAPTER 3. METHODOLOGY                                                             31
+
+fitting feature scaling. PJCE, stacking, and META-DES use this 10% for early stop-
+ping: training monitors validation loss and retains the network with the lowest
+loss. FH-DES uses it to select 𝜃 and 𝜇. CHADE, E-CHADE, PA, and PP do not
+use early stopping. Models and reference boxes are not rebuilt using the reserved
+examples. Static weighted fusion uses official development scores to calculate its
+weights. Uniform fusion requires no fitting.
+
+3.10.2   Leakage Verification
+An automated audit examined the experimental files for both datasets across all
+three expert-training seeds. The checks covered OOF prediction alignment, fold
+assignments, training-only calculation of logit standardization statistics, TF-IDF vo-
+cabulary and weights, and hidden-vector statistics. The audit also examined model
+checkpoints, reference data used by comparison methods, and model-selection pro-
+cedures. Test-set results were used only for final evaluation and did not influence
+architecture selection, hyperparameter tuning, or other research decisions.
+    The audit could not independently verify every training update of the origi-
+nal Transformer experts. Furthermore, the internal reliability validation split was
+created after expert OOF training and was therefore not fully independent of ex-
+pert fitting. The audit supports the recorded data assignments and experimental
+procedures, but does not establish that the entire experiment was free from data
+leakage.
+
+3.10.3   Input Representations
+PJCE, neural stacking, CHADE, and E-CHADE receive the same twelve standard-
+ized expert logits. PA and PP use the experts’ predicted class labels.
+   META-DES and FH-DES are evaluated with two text representations:
+
+   • TF-IDF: Up to 1,000 word features. This vocabulary limit is our implementa-
+     tion choice.
+
+   • Mean-pooled Transformer vectors: Four 768-dimensional expert represen-
+     tations are concatenated, producing 3,072 features. These vectors come from
+     the existing experts; no additional encoder is trained.
+
+   META-DES uses these representations to find nearby examples. FH-DES uses
+them to construct hyperboxes and calculate how closely a new text matches those
+boxes.
+
+3.10.4   Method Settings
+   • META-DES. We use seven input-space neighbors, five output-profile neigh-
+     bors, and ten hidden units, following the published settings [29].
+CHAPTER 3. METHODOLOGY                                                                32
+
+    For each expert, the method calculates correctness on the seven input-space
+    neighbors, probabilities assigned to their true labels, accuracy across those
+    neighbors, correctness on the five nearest output profiles, and confidence in
+    the current prediction. These provide 7 + 7 + 1 + 5 + 1 = 21 inputs to a 21–10–1
+    competence network.
+    Confidence is the expert’s highest predicted sentiment probability, following
+    DESlib [32]. This replaces the decision-boundary distance described in the
+    original framework. The shared 90/10 allocation is our adaptation.
+
+  • FH-DES. Both variants are adapted from the authors’ implementation [33].
+    FH-DES-M builds hyperboxes from examples each expert classified incor-
+    rectly; FH-DES-C uses correctly classified examples.
+    The expansion limit 𝜃 requires every side of an expanded box to remain
+    shorter than 𝜃. When an example cannot be included under the construction
+    rules, a new box is created. The selection parameter 𝜇 retains experts whose
+    competence is at least 𝜇 times the highest competence for the text.
+    Hyperboxes are built using the shared 90% training allocation. The reserved
+    10% selects 𝜃 from (0.10, 0.25, 0.50, 0.75, 1.00) and 𝜇 from (0.80, 0.90, 0.95, 0.99,
+    1.00). This grid is our experimental choice. For each dataset, representation,
+    and variant, we select the combination with the highest internal-validation
+    macro-F1 averaged across seeds 1, 42, and 2026. Exact ties favor smaller 𝜃,
+    then smaller 𝜇. Official development and test results are not used for selection.
+    The selected settings are used for both classification and timing. Our adap-
+    tations support saved Transformer predictions and the two text representa-
+    tions. We improved computational efficiency by reusing distance calculations
+    during hyperbox construction and avoiding repeated calculations over zero-
+    valued TF-IDF features.
+
+  • CHADE. Following the published classifier-chain procedure, four decision
+    trees predict whether the four experts are correct. Each tree receives the
+    twelve logits and the correctness labels of experts appearing earlier in the
+    chain. Training uses their true correctness labels; prediction uses the earlier
+    trees’ outputs.
+    The paper does not specify the exact tree settings used here. We use scikit-
+    learn decision trees with Gini splitting, no depth limit, and no pruning. The
+    random seed is 42. One randomly generated chain order is retained through-
+    out: mBERT, XLM-R, IndicBERTv2, and BanglaBERT.
+    Experts predicted to be correct vote for their sentiment labels. The paper
+    does not specify what to do when no expert is selected. In that case, our
+    implementation lets all four experts vote.
+CHAPTER 3. METHODOLOGY                                                            33
+
+  • E-CHADE. Following the paper’s ensemble procedure, E-CHADE uses ten
+    classifier chains with random expert orders and bootstrap samples of the
+    training examples. A bootstrap sample contains the same number of examples
+    as the training allocation, sampled with replacement. The trees use the same
+    settings as CHADE.
+    Our selection rule retains an expert when at least five of the ten chains predict
+    it is correct. The ten orders and sampling procedure use a fixed random seed
+    of 42. Selected experts vote for their sentiment labels; if none is selected,
+    all four vote. The five-vote threshold and fallback are our implementation
+    choices.
+
+  • Pairwise Accuracy (PA). PA estimates each expert’s accuracy and each pair’s
+    both-correct and both-incorrect rates from the training examples. These statis-
+    tics determine class voting scores according to the published procedure.
+    Our adaptation calculates separate statistics for each fold-specific expert set
+    using its OOF examples. The statistics remain fixed during development and
+    test evaluation; the method does not update or replace experts as new texts
+    arrive.
+
+  • Pairwise Patterns (PP). PP counts how often each pair of predicted labels
+    occurs with each true sentiment in the training examples. For a new text, each
+    expert pair contributes the class counts associated with its prediction pattern.
+    We retain the published use of raw counts rather than converting each pat-
+    tern’s counts into probabilities. As with PA, counts are calculated separately
+    for each expert set and remain fixed during evaluation. An unseen pattern
+    contributes zero.
+
+  • Neural stacking. The stacker receives the same twelve logits as PJCE and pre-
+    dicts the three sentiment classes directly using cross-entropy. Its architecture
+    is 12–625–625–3, containing 401,253 parameters. This approximately matches
+    PJCE’s 402,024 parameters.
+    Stacking uses the same training/validation allocation, AdamW settings, SiLU
+    activation, dropout, batch size, maximum epoch count, and early-stopping
+    rule as PJCE. These settings apply to each network: stacking trains one net-
+    work, whereas PJCE trains six pair networks.
+
+  • Static weighted fusion. Each expert receives a fixed weight proportional to
+    its official-development macro-F1. The four weights are normalized within
+    each expert set and remain unchanged across texts.
+
+  • Uniform soft fusion. Each expert receives weight 1/4. The four sentiment
+    probability distributions are averaged without additional training.
+CHAPTER 3. METHODOLOGY                                                             34
+
+    Every method first produces class scores within each expert set. The three sets’
+scores are then averaged, and the class with the highest average receives the final
+prediction. PJCE and the probability-fusion methods combine the original expert
+distributions. Stacking predicts its own distribution. CHADE and E-CHADE use
+class vote fractions. PA and PP use class voting scores, which are not treated as
+probabilities. For PA and PP, each set’s scores are divided by its number of reference
+examples and six expert pairs before averaging across sets. Exact final ties use the
+first class in the aligned dataset class order. Static fusion’s development score is
+calculated on the same labels used to determine its weights. It is therefore not an
+independent validation result. Test labels are not used to estimate these weights.
+
+
+3.11     Ablation Studies
+The ablations examine logical masking, joint-correctness supervision, parameter
+count, and pairwise decomposition. All configurations use the same twelve expert
+logits, frozen Transformer predictions, grouped 90/10 training/validation split,
+and three fold-specific expert sets. The trained controls use PJCE’s activation func-
+tion, dropout, optimizer settings, batch size, maximum epochs, and early-stopping
+patience. Early stopping uses internal-validation loss, and the saved network with
+the lowest loss is retained. Joint-outcome networks use cross-entropy; binary cor-
+rectness networks use binary cross-entropy. Each comparison reports macro-F1 for
+seeds 1, 42, and 2026, together with the mean and standard deviation. Paired signif-
+icance tests and confidence intervals follow the procedure described in Section 3.12.
+
+3.11.1   A1: Removing Logical Constraints
+This experiment reuses the trained PJCE networks without applying logical mask-
+ing. The four predicted probabilities are kept unchanged, including any probability
+assigned to impossible outcomes. For each pair, an expert’s correctness probabil-
+ity is calculated by adding the two outcomes in which it is correct. Each expert’s
+three estimates are then averaged and converted into fusion weights as in PJCE. The
+trained parameters, correctness averaging, weight normalization, and sentiment fu-
+sion remain unchanged. Comparing these two configurations therefore measures
+the effect of logical masking without retraining.
+    The raw predictions are also examined to determine how much probability
+the networks assign to impossible outcomes. For agreeing experts, the impossible
+probability is
+                           𝑟 𝑖𝑗, 𝑓 (𝑥) = 𝜋 𝑖𝑗, 𝑓 ,10 (𝑥) + 𝜋 𝑖𝑗, 𝑓 ,01 (𝑥).   (3.34)
+For disagreeing experts, it is
+
+                                 𝑟 𝑖𝑗, 𝑓 (𝑥) = 𝜋 𝑖𝑗, 𝑓 ,11 (𝑥).                 (3.35)
+CHAPTER 3. METHODOLOGY                                                                 35
+
+    The analysis reports the mean and median of this probability and the percentage
+of pair predictions in which an impossible outcome receives the highest individual
+probability. Statistics are calculated separately for each expert-training seed and
+then averaged.
+
+3.11.2   A2: Replacing Joint Outcomes with Binary Correctness
+This control retains the six pair networks, each receiving twelve inputs and using
+two hidden layers of 250 units. It changes the correctness targets, output layer, and
+training loss.
+     For a pair such as AB, PJCE predicts the probabilities of both correct, only A
+correct, only B correct, and both wrong. The control instead predicts two probabil-
+ities directly: the probability that A is correct and the probability that B is correct.
+Its two sigmoid outputs are trained using binary cross-entropy.
+     Let 𝑏 𝑖|{𝑖,𝑗}, 𝑓 (𝑥) denote the correctness probability predicted for expert 𝑖 by its
+network with expert 𝑗 in expert set 𝑓 . For the expert index set ℐ = {𝐴, 𝐵, 𝐶, 𝐷}, its
+competence score is
+                                                 1 Õ
+                                  𝐶 𝑖,bin𝑓 (𝑥) =     𝑏 𝑖|{𝑖,𝑗}, 𝑓 (𝑥).              (3.36)
+                                                 3
+                                          𝑗∈ℐ \{𝑖}
+
+   The four competence scores are normalized into expert weights and used in
+the same sentiment-fusion procedure as PJCE. No four-outcome distribution is
+constructed, and no logical masking is applied. The six binary networks contain
+399,012 parameters, compared with 402,024 for PJCE.
+   To examine joint-outcome supervision separately from masking, the binary
+networks are compared with PJCE without masking. Both configurations therefore
+average three correctness estimates per expert and use identical final fusion. The
+comparison changes how correctness is learned and represented.
+
+3.11.3   A3: Parameter-Matched Global Correctness Estimation
+This control replaces the six pair networks with one global network. It receives the
+same twelve expert logits and predicts one correctness probability for each expert:
+A, B, C, and D. Its four sigmoid outputs are trained using binary cross-entropy.
+    The global architecture is 12–625–625–4. It retains two hidden layers and con-
+tains 401,879 parameters, closely matching PJCE’s 402,024 parameters.
+    The four predicted correctness scores are normalized into expert weights. The
+original sentiment probabilities are then combined using the same fusion procedure
+and averaging across the three expert sets. The global model does not construct
+pair distributions or apply logical masking.
+    This comparison evaluates full PJCE against a global alternative with compara-
+ble depth and parameter count. It changes network sharing, correctness supervi-
+sion, and masking together, rather than isolating pairwise decomposition alone.
+CHAPTER 3. METHODOLOGY                                                            36
+
+3.11.4   A4: Controlled Comparison of Pairwise Decomposition
+This experiment compares the binary pair networks with a global binary correctness
+model. Both configurations use binary cross-entropy, omit logical masking, and
+retain the same training procedure, weight normalization, and sentiment fusion.
+    The pair networks average the three correctness predictions available for each
+expert. The global network produces one correctness prediction per expert directly.
+    For this experiment, the global architecture is 12–623–623–4. Its 399,347 param-
+eters closely match the binary pair networks’ 399,012 parameters. Both configura-
+tions have two hidden layers. This comparison examines separate pair networks
+versus one global network while retaining binary correctness targets and approxi-
+mately matching parameter count.
+
+
+3.12     Evaluation Measures
+Final sentiment predictions are evaluated using accuracy, macro-precision, macro-
+recall, macro-F1, and weighted-F1. Macro-F1 is the primary measure because it
+gives equal weight to all three sentiment classes.
+
+3.12.1   Classification Metrics
+For sentiment class 𝑐, 𝑇𝑃𝑐 counts correct predictions of that class, 𝐹𝑃𝑐 counts other
+classes incorrectly predicted as 𝑐, and 𝐹𝑁𝑐 counts examples of class 𝑐 predicted as
+another sentiment. Precision and recall are
+                                 𝑇𝑃𝑐                            𝑇𝑃𝑐
+                Precision𝑐 =             ,     Recall𝑐 =               .       (3.37)
+                               𝑇𝑃𝑐 + 𝐹𝑃𝑐                     𝑇𝑃𝑐 + 𝐹𝑁𝑐
+   Class F1 combines precision and recall:
+
+                                    2 Precision𝑐 Recall𝑐
+                            𝐹1𝑐 =                        .                     (3.38)
+                                    Precision𝑐 + Recall𝑐
+    A score with a zero denominator is assigned zero. Macro-precision, macro-
+recall, and macro-F1 average the corresponding class scores across all three senti-
+ments. Weighted-F1 weights each class F1 by its number of true examples. Accuracy
+is the proportion of final predictions that are correct.
+    Metrics are calculated separately for expert-training seeds 1, 42, and 2026. We
+report their mean and, for the seed-level macro-F1 comparisons, standard deviation.
+Scores are percentages, while differences between scores are percentage points.
+The three seeds use the same test texts. They therefore represent different trained
+models evaluated on a shared test population, rather than three independent test
+populations.
+CHAPTER 3. METHODOLOGY                                                            37
+
+3.12.2   Paired Significance Tests
+PJCE and each baseline are compared separately for each dataset and seed using
+a two-sided paired randomization test with 10,000 random exchanges. Texts with
+the same normalized form are kept together. In each exchange, the two methods’
+predictions are swapped for randomly selected text groups, and the macro-F1
+difference is recalculated.
+    The 𝑝-value is calculated as
+                                         𝑏+1
+                                  𝑝=              ,                            (3.39)
+                                       10,000 + 1
+where 𝑏 is the number of exchanges producing an absolute difference at least as
+large as the observed absolute difference. A difference is considered statistically
+significant when 𝑝 < 0.05.
+    The ablations use the same procedure for their two configurations. Tests of mean
+differences across seeds exchange the same text groups in all three seeds, calculate
+the difference separately for each seed, and then average those differences.
+
+3.12.3   Paired Confidence Intervals
+Paired 95% confidence intervals are calculated for the principal baseline compar-
+isons and each ablation comparison using 5,000 bootstrap samples. Each sample
+draws normalized-text groups with replacement, keeping all examples within each
+selected group together. The same sampled groups are used for both methods
+and all three seeds. The macro-F1 difference is calculated separately for each seed
+and then averaged. The 2.5th and 97.5th percentiles of these differences form the
+interval. The randomization test supplies the 𝑝-value used to assess statistical sig-
+nificance; the bootstrap supplies the confidence interval for the score difference.
+The intervals describe uncertainty from the test examples for the fitted models,
+rather than variation from retraining new models. When an interval includes zero,
+it does not establish a clear advantage for either method.
+
+
+3.13     Computational Evaluation
+The computational evaluation measures processing time after the Transformer out-
+puts are available. The main comparison includes PJCE, META-DES, FH-DES-M,
+and FH-DES-C. The reference-based methods are evaluated with both TF-IDF and
+mean-pooled Transformer features.
+    A separate comparison includes PJCE, neural stacking, and global correctness
+estimation. The stacker uses a 12–625–625–3 network, while the global correctness
+model uses 12–625–625–4. PJCE is measured alongside these models to provide a
+reference within the same timing runs. These measurements are reported separately
+from the reference-based comparison.
+CHAPTER 3. METHODOLOGY                                                             38
+
+3.13.1   Execution Environment
+Measurements use an Intel Core i5-11400H processor at 2.70 GHz and approx-
+imately 7.5 GiB of system RAM. All methods run on the CPU with one com-
+putational thread; GPU execution is disabled. The software environment uses
+Linux 6.8, Python 3.12.3, NumPy 2.3.4, SciPy 1.16.2, scikit-learn 1.7.2, and PyTorch
+2.9.0+cu128. Although the PyTorch installation supports CUDA, the measurements
+use CPU execution only. The processes use a CPU quota equivalent to one core,
+a memory limit of 2,300 MiB, a memory-pressure threshold of 1,800 MiB, a swap
+limit of 512 MiB, and process priority nice=15. The neural comparison uses the
+same hardware, software release versions, and resource settings.
+
+3.13.2   Timing Boundaries
+Timing begins with the available expert outputs and ends with the final sentiment
+label after combining all three expert sets. Transformer execution, hidden-vector
+extraction, model loading, training, reference-bank and hyperbox construction, and
+code compilation are excluded. These steps are completed before timing begins.
+    PJCE timing includes standardizing the twelve logits, running its six 12–250–
+250–4 networks, applying logical masking, averaging correctness estimates, nor-
+malizing weights, and combining sentiment probabilities. Stacking timing includes
+logit standardization, the sentiment network, conversion to class probabilities, and
+averaging across expert sets. Global correctness timing includes logit standardiza-
+tion, the correctness network, weight normalization, sentiment fusion, and aver-
+aging across expert sets. TF-IDF timing includes converting the query texts into
+TF-IDF vectors. For mean-pooled features, hidden vectors are calculated before
+timing begins; the subsequent feature processing and ensemble calculations are
+included.
+
+3.13.3   Texts and Batch Sizes
+For each dataset and expert-training seed, 128 test texts are selected on which the
+experts disagree in at least one of the three expert sets. Selection uses expert
+predictions without consulting true sentiment labels. Disagreement texts are used
+because some reference-based methods can skip competence estimation when all
+experts agree. The measurements therefore describe the work required on these
+selected texts, rather than the full test population. All methods receive the same
+selected texts. Batch sizes are 1, 2, 4, 8, 16, 32, 64, and 128. Each batch contains
+the corresponding prefix of the selected texts, so larger batches include all texts in
+smaller batches.
+CHAPTER 3. METHODOLOGY                                                          39
+
+3.13.4   Repetitions and Timing Summaries
+For each setting, ten untimed calls precede 100 timed repetitions. The procedure is
+repeated in three sessions for each expert-training seed: 1, 42, and 2026. Method
+order is randomized within each timed repetition. The reference-based methods
+are measured in groups containing PJCE and one comparison method to limit mem-
+ory use. The neural comparison measures PJCE, stacking, and global correctness
+together. Each session contributes the median of its 100 measurements. The three
+session medians are averaged within each seed, and the three seed results are then
+averaged. In the reference-based comparison, PJCE measurements across methods
+and representations are averaged within each seed before averaging seeds. The
+results concern the evaluated implementations, hardware, batch sizes, and selected
+disagreement texts. They do not measure complete text-to-sentiment processing
+time.
+Chapter 4
+
+Results
+
+This chapter compares PJCE with the selected baselines, examines its decisions
+under different expert-agreement patterns, and investigates its components through
+ablations. It also compares processing times after the Transformer experts have
+produced their outputs.
+    PJCE receives twelve expert logits and contains six pair networks, each with two
+hidden layers of 250 units. During prediction, logical constraints remove impossible
+correctness outcomes. Each expert’s three correctness estimates are averaged and
+normalized into weights for combining the original sentiment probabilities.
+    Classification scores are reported as percentages. Differences between scores are
+expressed in percentage points. Metrics are calculated from the final predictions
+after combining the three fold-specific expert sets. The experiment is evaluated
+separately under expert-training seeds 1, 42, and 2026, and the resulting metrics are
+averaged.
+
+
+4.1     Comparison with the Baselines
+PJCE is compared with META-DES, FH-DES-M, FH-DES-C, CHADE, E-CHADE,
+Pairwise Accuracy (PA), Pairwise Patterns (PP), neural stacking, static weighted
+fusion, and uniform soft fusion. META-DES and FH-DES are evaluated with both
+TF-IDF and mean-pooled features.
+    All methods use the same datasets, partitions, frozen expert predictions, and
+evaluation metrics, following the protocol described in Chapter 3.
+
+4.1.1   SentNoB
+Table 4.1 reports the mean test scores. PJCE has the highest mean accuracy, macro-
+precision, macro-F1, and weighted-F1. Neural stacking has the highest macro-recall
+and is the strongest baseline by mean macro-F1.
+
+
+
+                                         40
+CHAPTER 4. RESULTS                                                             41
+
+
+           Table 4.1: SentNoB test results averaged across three seeds.
+                                                  Macro Macro Macro Weighted
+Method                                     Acc.   Prec. Rec.   F1      F1
+
+PJCE                                      76.36    73.68   72.66   72.86    75.72
+
+Neural stacking                           76.31    73.63   72.69   72.84    75.69
+
+CHADE                                     74.74    71.81   71.20   71.33    74.24
+
+E-CHADE                                   75.75    72.94   72.05   72.21    75.12
+
+Pairwise Accuracy (PA)                    75.77    72.81   72.19   72.32    75.26
+
+Pairwise Patterns (PP)                    74.99    73.01   69.46   69.27    73.03
+
+Static weighted fusion                    75.98    73.15   72.40   72.57    75.45
+
+Uniform soft fusion                       76.02    73.17   72.36   72.54    75.45
+
+META-DES: TF-IDF                          75.62    72.72   71.83   71.98    74.96
+
+META-DES: Mean pooling                    75.96    73.23   71.97   72.14    75.15
+
+FH-DES-M: TF-IDF                          75.58    72.70   71.75   71.93    74.92
+
+FH-DES-M: Mean pooling                    75.79    72.91   71.99   72.17    75.15
+
+FH-DES-C: TF-IDF                          75.79    72.91   72.06   72.24    75.19
+
+FH-DES-C: Mean pooling                    75.56    72.62   71.77   71.93    74.93
+
+
+    The mean macro-F1 difference between PJCE and stacking is only 0.02 per-
+centage points. The two approaches produce very similar mean scores despite
+learning different targets: PJCE learns expert-correctness outcomes, while stack-
+ing learns sentiment labels directly. Static weighted fusion and uniform fusion
+also remain competitive. E-CHADE improves mean macro-F1 over single-chain
+CHADE, showing a benefit from combining multiple chains in this evaluation. PA
+performs better than both chain-based methods on average. PP has the lowest
+mean macro-F1, with particularly low macro-recall. Among the reference-based
+methods, FH-DES-C with TF-IDF has the highest mean macro-F1. However, all
+reference-based configurations have lower mean macro-F1 than stacking and the
+two fixed fusion methods.
+
+4.1.2   BSC
+Table 4.2 reports the corresponding results on BSC. PJCE has the highest mean
+accuracy, macro-recall, macro-F1, and weighted-F1. Neural stacking has the highest
+macro-precision.
+CHAPTER 4. RESULTS                                                                42
+
+
+              Table 4.2: BSC test results averaged across three seeds.
+                                                    Macro Macro Macro Weighted
+Method                                      Acc.    Prec. Rec.   F1      F1
+
+PJCE                                        83.04    82.24   82.43   82.27     83.04
+
+Neural stacking                             83.00    82.35   82.03   82.14     82.96
+
+CHADE                                       81.81    80.93   80.95   80.90     81.80
+
+E-CHADE                                     82.66    81.91   81.88   81.85     82.65
+
+Pairwise Accuracy (PA)                      82.53    81.66   81.96   81.72     82.53
+
+Pairwise Patterns (PP)                      82.61    81.97   81.56   81.70     82.55
+
+Static weighted fusion                      82.71    81.87   82.19   81.94     82.71
+
+Uniform soft fusion                         82.69    81.85   82.18   81.92     82.70
+
+META-DES: TF-IDF                            82.98    82.15   82.22   82.15     82.98
+
+META-DES: Mean pooling                      82.61    81.74   81.94   81.80     82.61
+
+FH-DES-M: TF-IDF                            82.54    81.68   82.08   81.78     82.55
+
+FH-DES-M: Mean pooling                      82.65    81.78   82.12   81.87     82.66
+
+FH-DES-C: TF-IDF                            82.62    81.77   82.12   81.85     82.63
+
+FH-DES-C: Mean pooling                      82.60    81.74   82.02   81.80     82.60
+
+
+    META-DES with TF-IDF is the strongest baseline by mean macro-F1, followed
+closely by neural stacking. PJCE’s observed mean advantage is 0.12 percentage
+points over META-DES and 0.13 percentage points over stacking. E-CHADE again
+improves over single-chain CHADE. Unlike SentNoB, it also achieves higher mean
+macro-F1 than PA and PP. Its score is close to those of the selected FH-DES config-
+urations, although it remains below static and uniform fusion. PA and PP produce
+similar mean macro-F1 on BSC. PP therefore performs more competitively here
+than on SentNoB, illustrating that the relative performance of these pairwise voting
+methods depends on the dataset. CHADE has the lowest mean macro-F1 among
+the evaluated methods.
+
+4.1.3   Seed-Level Results and Paired Uncertainty
+Table 4.3 reports test macro-F1 for each expert-training seed, together with the mean
+and standard deviation (SD). Bold values indicate the highest score in each seed
+column and the highest mean for each dataset. An upward arrow beside a baseline
+score indicates that PJCE achieves significantly higher macro-F1 for that dataset
+CHAPTER 4. RESULTS                                                                                            43
+
+and seed under an individual paired test at 𝑝 < 0.05. All three seeds share the same
+test texts.
+
+Table 4.3: Test macro-F1 by seed and mean ± SD (%). ↑ indicates that PJCE gains
+are statistically significant against the indicated baseline in that seed under an
+individual paired test (𝑝 < 0.05).
+                                   SentNoB                                              BSC
+
+Method              1        42        2026        Mean ± SD             1        42      2026      Mean ± SD
+
+PJCE          73.2564   72.6623     72.6558 72.8582 ± 0.3449      82.4007    82.1089    82.3015 82.2704 ± 0.1484
+
+Neural        72.8781   73.0766     72.5535 72.8360 ± 0.2641      82.1444    82.1857    82.0776 82.1359 ± 0.0545
+stacking
+
+CHADE        70.4230↑   71.9225     71.6436 71.3297 ± 0.7975 81.4601↑ 80.4259↑ 80.8181↑ 80.9014 ± 0.5221
+
+E-CHADE       72.5329   72.5968     71.5074 72.2124 ± 0.6113 81.7325↑        81.6295    82.1994 81.8538 ± 0.3037
+
+PA            73.1484   71.6379↑    72.1859 72.3240 ± 0.7647      81.7896↑   81.4155↑   81.9585 81.7212 ± 0.2779
+
+PP           68.4596↑   69.4823↑    69.8611↑   69.2677 ± 0.7250   81.6688↑   81.4687↑   81.9615 81.6997 ± 0.2478
+
+Static        72.9251   72.1735     72.6244 72.5743 ± 0.3783      81.9343↑   82.0208 81.8618↑ 81.9390 ± 0.0796
+weighted
+fusion
+
+Uniform soft 72.5537↑   72.4468     72.6244 72.5416 ± 0.0894 81.9058↑        82.0031 81.8618↑ 81.9236 ± 0.0723
+fusion
+
+META-DES:     72.4382   72.1393 71.3713↑ 71.9829 ± 0.5504         82.1284    82.0641    82.2692 82.1539 ± 0.1049
+TF-IDF
+
+META-DES:     72.5305 71.6336↑      72.2487 72.1376 ± 0.4586 81.7586↑        81.7066    81.9277 81.7976 ± 0.1156
+Mean
+pooling
+
+FH-DES-M:     72.7090 71.0891↑      71.9960 71.9314 ± 0.8119 81.7349↑ 81.4873↑          82.1287 81.7836 ± 0.3234
+TF-IDF
+
+FH-DES-M:     72.8383 71.5518↑      72.1250 72.1717 ± 0.6445 81.7294↑        81.7302    82.1357 81.8651 ± 0.2343
+Mean
+pooling
+
+FH-DES-C:     72.5120   71.8619     72.3388 72.2376 ± 0.3367      81.9850    81.6674    81.8996 81.8507 ± 0.1644
+TF-IDF
+
+FH-DES-C:    72.3114↑ 71.5787↑      71.8891 71.9264 ± 0.3677 81.6908↑ 81.6017↑          82.1188 81.8038 ± 0.2765
+Mean
+pooling
+
+
+    The paired tests compare PJCE with each baseline separately for each dataset and
+seed. Statistical significance is determined using a two-sided paired randomization
+test with 10,000 random exchanges of the methods’ predictions. Texts with the
+same normalized form are kept together during each exchange. An arrow indicates
+a difference in PJCE’s favor with 𝑝 < 0.05. No baseline achieves a statistically
+significant advantage over PJCE in these per-seed comparisons.
+    PJCE achieves higher macro-F1 than neural stacking for seeds 1 and 2026 on
+CHAPTER 4. RESULTS                                                                44
+
+both datasets, while stacking performs better for seed 42. None of these per-seed
+stacking comparisons reaches the 0.05 significance level. PJCE also exceeds META-
+DES with TF-IDF in all three BSC seeds, but none of those differences reaches that
+level. The results against other baselines vary across seeds. PJCE significantly
+exceeds PP in all three SentNoB seeds and CHADE in all three BSC seeds. Against
+E-CHADE, the difference reaches the 0.05 level only for BSC seed 1.
+    Table 4.4 compares PJCE with the strongest baseline by mean test macro-F1 on
+each dataset. Differences are calculated as PJCE minus the baseline and expressed
+in percentage points. Statistical significance uses the same two-sided paired ran-
+domization test with 10,000 exchanges and the same 𝑝 < 0.05 threshold, applied
+to the mean difference across the three seeds. Separately, 5,000 paired bootstrap
+samples of normalized-text groups provide the 95% confidence intervals. Each
+sample uses the same texts for both methods and all three seeds.
+
+
+      Table 4.4: Mean macro-F1 differences and paired 95% confidence intervals.
+Dataset     Strongest baseline                   Difference (pp)       95% CI (pp)
+
+SentNoB Neural stacking                                  +0.0221 [−0.5255, +0.5759]
+
+BSC         META-DES: TF-IDF                             +0.1165 [−0.2208, +0.4617]
+
+    PJCE has a small observed mean advantage over the strongest baseline on each
+dataset. However, both confidence intervals, which describe uncertainty from the
+test examples for the fitted models, include zero. These comparisons therefore do
+not establish PJCE’s superiority over those baselines.
+
+
+4.2     Performance Under Expert Disagreement
+This section compares PJCE with the strongest overall baseline on each dataset: neu-
+ral stacking on SentNoB and META-DES with TF-IDF on BSC. It examines whether
+the methods recover correct minority predictions or preserve correct agreement.
+    For each text, each expert’s sentiment probabilities are first averaged across
+its three fold-specific versions. The highest-probability sentiment becomes that
+expert’s prediction. The resulting four predictions determine the agreement group:
+
+   • 4–0: all four experts predict the same sentiment.
+
+   • 3–1: three experts predict one sentiment and the fourth predicts another.
+
+   • 2–2: two experts predict one sentiment and two predict another.
+
+   • 2–1–1: two experts agree, while the other two each predict a different senti-
+     ment.
+CHAPTER 4. RESULTS                                                              45
+
+    Both methods are evaluated within the same groups, using their final predic-
+tions after combining the three expert sets. Each text is counted once per seed.
+Group metrics are calculated separately for each seed and then averaged. True
+sentiment labels are used for evaluation, but not for assigning groups.
+    Agreement among the four averaged expert predictions does not necessarily
+mean that the experts agree within every individual expert set. The methods can
+therefore produce different final predictions even in the 4–0 group.
+
+4.2.1   Agreement-Group Macro-F1
+Tables 4.5 and 4.6 report macro-F1 for each expert-training seed within the four
+agreement groups. PJCE is compared with the strongest overall baseline on each
+dataset: neural stacking on SentNoB and META-DES with TF-IDF on BSC. Bold
+values identify the higher score within each group and seed, and the higher mean.
+
+
+   Table 4.5: SentNoB agreement-group macro-F1 by seed and mean ± SD (%).
+Group Method                                   1      42     2026      Mean ± SD
+
+4–0      PJCE                            80.0943 80.5180 80.7181 80.4435 ± 0.3185
+
+4–0      Neural stacking                 80.0006 80.5180 80.7139 80.4108 ± 0.3685
+
+3–1      PJCE                            61.4301 64.0093 57.8776 61.1057 ± 3.0787
+
+3–1      Neural stacking                 60.8298 64.6439 58.0750 61.1829 ± 3.2987
+
+2–2      PJCE                            67.0219 50.6679 58.0742 58.5880 ± 8.1891
+
+2–2      Neural stacking                 62.8602 52.7436 57.7822 57.7953 ± 5.0583
+
+2–1–1    PJCE                            42.0846 39.3139 47.2222 42.8736 ± 4.0127
+
+2–1–1    Neural stacking                 44.4669 40.8583 40.8018 42.0423 ± 2.0999
+
+    Figure 4.1 summarizes the mean scores. Within each agreement group, the
+two methods occupy separate vertical positions so that close scores remain visible.
+Horizontal position represents macro-F1.
+    In the 4–0 group, the methods produce nearly identical mean macro-F1. The
+differences are approximately 0.03 percentage points on SentNoB and 0.05 on BSC.
+Strong agreement among the averaged expert predictions therefore leaves little
+difference between the methods in these experiments.
+    Differences remain possible because group assignment and ensemble prediction
+combine information in different orders. Group assignment averages the three
+versions of each expert before examining agreement. The ensemble methods first
+combine experts within each set and then average the three resulting outputs.
+CHAPTER 4. RESULTS                                                                                                                   46
+
+
+                    Table 4.6: BSC agreement-group macro-F1 by seed and mean ± SD (%).
+  Group Method                                                                       1           42        2026          Mean ± SD
+
+  4–0                  PJCE                                     88.7618 89.7244 89.5703 89.3522 ± 0.5171
+
+  4–0                  META-DES: TF-IDF                         88.6627 89.6780 89.5703 89.3037 ± 0.5577
+
+  3–1                  PJCE                                     67.1437 63.8554 63.7876 64.9289 ± 1.9184
+
+  3–1                  META-DES: TF-IDF                         65.3859 64.0694 63.0290 64.1614 ± 1.1811
+
+  2–2                  PJCE                                     58.1242 52.6655 56.4422 55.7440 ± 2.7955
+
+  2–2                  META-DES: TF-IDF                         56.0790 51.6293 57.0579 54.9221 ± 2.8933
+
+  2–1–1                PJCE                                     44.4478 47.7633 40.0271 44.0794 ± 3.8813
+
+  2–1–1                META-DES: TF-IDF                         42.5473 46.2477 41.8495 43.5482 ± 2.3637
+
+
+                                       SentNoB                                                                    BSC
+                                     Baseline: stacking                                               Baseline: META-DES (TF-IDF)
+
+
+
+                    4–0                                                              4–0
+Expert agreement
+
+
+
+
+                                                                 Expert agreement
+
+
+
+
+                    3–1                                                              3–1
+
+
+                    2–2                                                              2–2
+
+
+                   2–1–1                                                            2–1–1
+
+                           40   50     60      70     80   90                               40        50     60     70     80       90
+                           Final-prediction macro-F1 (%)                                    Final-prediction macro-F1 (%)
+                                                    PJCE          Strongest baseline
+
+
+
+                       Figure 4.1: Mean final-prediction macro-F1 by agreement group.
+
+
+    On SentNoB, PJCE has higher mean macro-F1 in 2–2 and 2–1–1, with observed
+advantages of approximately 0.79 and 0.83 percentage points. The seed-level results
+show different patterns: PJCE leads in two seeds for 2–2, whereas its 2–1–1 mean
+advantage comes from a larger improvement in seed 2026 despite lower scores
+in the other two seeds. Stacking performs slightly better on average in 3–1, by
+CHAPTER 4. RESULTS                                                                 47
+
+approximately 0.08 percentage points.
+    On BSC, PJCE has higher mean macro-F1 in all three disagreement groups. Its
+observed advantages are approximately 0.77, 0.82, and 0.53 percentage points for
+3–1, 2–2, and 2–1–1, respectively. Each advantage is favorable in two of the three
+seeds.
+    These results use the same final predictions as the overall comparison tables,
+with each text counted once per seed. The larger mean differences occur under
+expert disagreement, but their direction and size vary across seeds. Group macro-
+F1 scores cannot be averaged to reconstruct overall macro-F1 because F1 depends
+on the distribution of predictions and errors across classes.
+
+4.2.2   Decision Behavior Under Disagreement
+In 3–1 cases, following the lone dissenter can correct a wrong majority or overturn a
+correct one. Table 4.7 measures both outcomes using the final predictions. Dissenter
+precision is the percentage of final predictions following the lone dissenter that are
+correct. Correct-dissenter recall is the percentage of cases with a correct dissenter
+that the method classifies correctly. Harmful override is the percentage of correct-
+majority cases that the method turns into errors.
+
+
+Table 4.7: Final decision behavior in the 3–1 group (%). Higher precision and recall
+and lower harmful override are favorable.
+                                              Dissenter Correct-dissenter Harmful
+Dataset    Method                             precision      recall       override
+
+SentNoB PJCE                                      52.38               4.16       0.77
+
+SentNoB Neural stacking                           47.95               8.34       2.54
+
+BSC        PJCE                                   47.18               3.44       1.04
+
+BSC        META-DES: TF-IDF                       45.57              15.65       6.15
+
+    On both datasets, PJCE recovers fewer correct dissenters than the comparison
+method, but its dissenter precision is higher. It also makes fewer harmful changes
+when the three-expert majority is correct. On SentNoB, stacking recovers more
+correct dissenters but also overturns more correct majorities. Its slightly higher 3–1
+macro-F1 shows that the overall balance within this group differs from the precision
+and harmful-override ordering. On BSC, META-DES recovers substantially more
+correct dissenters but makes more harmful overrides. PJCE’s higher 3–1 macro-F1
+accompanies stronger protection of correct-majority decisions. The results show a
+trade-off between recovering minority predictions and avoiding changes to correct
+agreement.
+    Table 4.8 examines the remaining disagreement groups. For 2–2, the calculation
+includes only cases where one pair predicts the true sentiment. For 2–1–1, cases are
+CHAPTER 4. RESULTS                                                                 48
+
+separated according to whether the agreeing pair or a singleton predicts the true
+sentiment.
+
+  Table 4.8: Final conditional decision accuracy in the 2–2 and 2–1–1 groups (%).
+                                              2–2:       2–1–1:          2–1–1:
+Dataset    Method                         correct pair correct pair correct singleton
+
+SentNoB PJCE                                    64.55        81.06              16.94
+
+SentNoB Neural stacking                         63.45        73.25              21.39
+
+BSC        PJCE                                 63.36        83.35              18.73
+
+BSC        META-DES: TF-IDF                     63.03        74.68              24.50
+
+
+    On SentNoB, PJCE chooses the correct side of 2–2 conflicts more often than
+stacking. In 2–1–1, it preserves correct-pair decisions more often, while stacking
+recovers more correct singleton predictions. PJCE’s higher mean macro-F1 in these
+two groups accompanies better correct-pair accuracy, rather than more frequent
+recovery of singletons. On BSC, PJCE also has a slight advantage in resolving 2–2
+conflicts and preserves substantially more correct-pair decisions in 2–1–1. META-
+DES recovers more correct singletons. Together with the 3–1 results, this shows that
+PJCE more often protects correct agreement while making fewer departures from
+it.
+    Across both datasets, PJCE’s final decisions are more conservative about fol-
+lowing minority predictions than those of the comparison methods. This reduces
+harmful overrides and preserves more correct-pair decisions, but also leaves some
+correct minority predictions unrecovered. The observed benefits are clearest in 2–2
+and 2–1–1 on SentNoB and across the disagreement groups on BSC. Differences in
+4–0 remain small on both datasets.
+
+
+4.3   Class-Specific Errors
+Figure 4.2 compares PJCE with the strongest baseline on each dataset: neural stack-
+ing on SentNoB and META-DES with TF-IDF on BSC. The matrices use final test
+predictions after combining the three expert sets. Classes are displayed in negative,
+neutral, and positive order. Each column represents one predicted sentiment and
+sums to approximately 100%. Its diagonal value shows precision: the percentage
+of predictions for that sentiment that are correct. The remaining cells show the true
+sentiments of its incorrect predictions. The percentages are calculated for each seed
+and then averaged across the three seeds.
+    On SentNoB, PJCE has higher negative precision than stacking, increasing from
+77.29% to 78.28%. Neutral precision also increases slightly, from 62.03% to 62.20%.
+Positive precision decreases from 81.58% to 80.55%. The recall results show the
+CHAPTER 4. RESULTS                                                                                                                                49
+
+                                             SentNoB — PJCE                                                 SentNoB — Neural stacking
+
+
+
+                     Negative    78.3%            17.4%          5.5%                       Negative    77.3%            16.2%          5.0%
+    True sentiment
+
+
+
+
+                                                                           True sentiment
+                      Neutral    14.2%            62.2%          14.0%                       Neutral    14.8%            62.0%          13.4%
+
+
+
+
+                      Positive    7.5%            20.4%          80.5%                       Positive    7.9%            21.7%          81.6%
+
+
+
+                                 Negative         Neutral       Positive                                Negative         Neutral       Positive
+                                            Predicted sentiment                                                    Predicted sentiment
+                                               BSC — PJCE                                                    BSC — META-DES: TF-IDF
+
+
+
+                     Negative    87.3%            12.5%          12.3%                      Negative    86.3%            12.2%          11.5%
+    True sentiment
+
+
+
+
+                                                                           True sentiment
+
+                      Neutral     7.2%            77.2%          5.5%                        Neutral     7.5%            77.3%          5.6%
+
+
+
+
+                      Positive    5.5%            10.2%          82.2%                       Positive    6.2%            10.5%          82.9%
+
+
+
+                                 Negative         Neutral       Positive                                Negative         Neutral       Positive
+                                            Predicted sentiment                                                    Predicted sentiment
+
+
+
+
+Figure 4.2: Mean column-normalized test confusion matrices. Rows show true
+labels; columns show predictions.
+
+
+other side of these changes. PJCE recovers more positive texts, increasing posi-
+tive recall from 82.77% to 84.00%, while negative recall decreases from 85.99% to
+84.76%. Neutral recall remains close, at 49.22% for PJCE and 49.31% for stacking.
+Together, these changes raise positive F1 from 82.17% to 82.23%. Neutral F1 is
+almost unchanged, increasing from 54.94% to 54.95%, while negative F1 decreases
+slightly from 81.40% to 81.39%. The positive-class improvement therefore provides
+the main contribution to PJCE’s small overall macro-F1 advantage on SentNoB.
+    On BSC, PJCE increases negative precision from 86.28% to 87.29%, maintains
+similar neutral precision, and has lower positive precision than META-DES. Its
+negative predictions contain a smaller proportion of errors, but it recovers fewer
+true negative texts. For neutral and positive sentiment, PJCE recovers more true
+examples. Neutral recall increases from 77.02% to 77.82%, and positive recall
+increases from 86.85% to 87.92%. These changes raise neutral F1 from 77.14%
+to 77.52% and positive F1 from 84.83% to 84.97%. Negative F1 decreases from
+84.49% to 84.32%.
+CHAPTER 4. RESULTS                                                                                 50
+
+    The class results show how changes in precision and recall contribute to the
+overall scores. On SentNoB, the main improvement concerns positive sentiment,
+while on BSC the gains come from neutral and positive sentiment. Neutral remains
+the least precise class for both methods on both datasets.
+
+
+4.4     Ablation Studies
+The ablations examine logical constraints, joint-correctness supervision, parame-
+ter capacity, and pairwise decomposition. All comparisons use the same expert
+predictions, twelve input features, and training/validation allocation.
+    Each subsection compares two configurations. The seed tables report test macro-
+F1 and mean ± SD for both datasets, with the higher scores highlighted in bold.
+Arrows beside the second configuration indicate a significant per-seed difference:
+↑ favors the first configuration, while ↓ favors the second.
+    Statistical significance is determined using two-sided paired randomization tests
+with 10,000 exchanges and an individual, unadjusted threshold of 𝑝 < 0.05. The
+separate significance tables test the mean difference across the three seeds. Differ-
+ences are calculated as the first configuration minus the second. The 95% confidence
+intervals use 5,000 paired bootstrap samples of normalized-text groups. The same
+test texts are used across the three seeds.
+
+4.4.1    A1: Removing Logical Constraints
+This experiment compares PJCE with and without logical masking during predic-
+tion. Both configurations use the same trained networks, correctness averaging, and
+sentiment-fusion procedure. The only difference is whether impossible outcomes
+are removed and the remaining probabilities normalized.
+
+
+Table 4.9: A1: test macro-F1 with and without constraints, by seed and mean ± SD
+(%).
+                                  SentNoB                                    BSC
+
+Configuration        1       42      2026    Mean ± SD         1       42      2026      Mean ± SD
+
+PJCE            73.2564 72.6623 72.6558 72.8582 ± 0.3449 82.4007   82.1089   82.3015 82.2704 ± 0.1484
+
+Without         73.1609 72.6587 72.7633 72.8610 ± 0.2649 82.3099 81.9849↑ 82.1354↑ 82.1434 ± 0.1627
+constraints
+
+
+    On SentNoB, masking has almost no effect on mean macro-F1, and the paired
+test does not establish a difference. Although masking improves two seed scores, the
+third decreases slightly. On BSC, masking improves macro-F1 in all three seeds. The
+per-seed differences are significant for seeds 42 and 2026. The mean improvement
+of approximately 0.1270 percentage points is also statistically significant. Masking
+CHAPTER 4. RESULTS                                                                    51
+
+
+        Table 4.10: A1: paired comparison of the mean macro-F1 difference.
+Dataset    Difference (pp) 95% CI (pp)                                  𝑝 Significant?
+
+SentNoB            −0.0028 [−0.1120, +0.1102]                       0.9927     No
+
+BSC                +0.1270 [+0.0604, +0.2008]                     < 0.0001    Yes
+
+
+therefore provides a small classification benefit on BSC, while its effect on SentNoB
+is negligible.
+    Table 4.11 examines the impossible probabilities before masking. For agreeing
+experts, the impossible outcomes are those in which only one expert is correct. For
+disagreeing experts, the impossible outcome is that both are correct.
+
+
+Table 4.11: Probability assigned to impossible outcomes before masking. Statistics
+are averaged across seeds.
+                                                                   Impossible outcome
+Dataset    Pair predictions              Mean (%) Median (%)         ranked first (%)
+
+SentNoB Agree                                   4.36       0.07                     0.72
+
+SentNoB Disagree                                8.17       4.12                     2.88
+
+BSC        Agree                                2.41       0.02                     0.64
+
+BSC        Disagree                             7.48       2.95                     2.79
+
+   The mean and median describe the total probability assigned to impossible
+outcomes. The final column reports the percentage of pair predictions that assigned
+highest-probability to an impossible outcome. The low medians for agreeing pairs
+show that the networks often assign very little probability to impossible outcomes
+without explicit enforcement. The higher means show that some examples receive
+substantially more probability. Impossible outcomes also receive more probability
+when experts disagree.
+   Training therefore teaches the networks many of the restrictions imposed by
+expert agreement, but does not enforce them completely. Masking guarantees valid
+outcomes within each pair, including cases where its effect on final classification is
+small.
+
+4.4.2   A2: Replacing Joint-Correctness with Binary Correctness
+This experiment compares learning the joint correctness of two experts with pre-
+dicting their correctness separately. Both configurations use six pair networks: AB,
+AC, AD, BC, BD, and CD. Every network receives the same twelve expert logits and
+CHAPTER 4. RESULTS                                                                                   52
+
+has two hidden layers of 250 units. The training examples, 90/10 split, optimizer,
+activation function, dropout, and early-stopping procedure are unchanged.
+    The configurations differ in their targets and outputs:
+
+   • Joint prediction: Each pair network predicts four probabilities: both experts
+     are correct, only the first is correct, only the second is correct, and both are
+     wrong. These are learned using categorical cross-entropy. Each expert’s
+     correctness probability is obtained by adding the two outcomes in which that
+     expert is correct.
+
+   • Binary prediction: Each pair network directly predicts two probabilities, one
+     for the correctness of each expert. These are learned using binary cross-
+     entropy, without constructing a four-outcome distribution.
+
+    The joint networks contain 402,024 parameters, while the binary networks con-
+tain 399,012. Neither configuration uses logical masking. Both average each ex-
+pert’s three pair-derived correctness estimates, normalize the resulting scores into
+weights, and combine the original sentiment probabilities. The three expert sets
+are combined identically.
+
+
+Table 4.12: A2: test macro-F1 for joint and binary prediction without masking, by
+seed and mean ± SD (%).
+                                     SentNoB                                      BSC
+
+Configuration           1       42      2026      Mean ± SD         1       42     2026      Mean ± SD
+
+Joint pairs,       73.1609 72.6587    72.7633 72.8610 ± 0.2649 82.3099 81.9849 82.1354 82.1434 ± 0.1627
+unmasked
+
+Binary pairs       73.0146 72.7429 72.4270↑ 72.7282 ± 0.2941 82.2893 81.9677 81.9974 82.0848 ± 0.1777
+
+
+
+
+         Table 4.13: A2: paired comparison of the mean macro-F1 difference.
+Dataset        Difference (pp) 95% CI (pp)                                              𝑝 Significant?
+
+SentNoB               +0.1328 [−0.0923, +0.3709]                                 0.2701        No
+
+BSC                   +0.0586 [−0.0560, +0.1809]                                 0.3518        No
+
+    Joint prediction has higher mean macro-F1 on both datasets. It performs better
+in two SentNoB seeds and all three BSC seeds. The improvement is statistically
+significant only for SentNoB seed 2026 (𝑝 < 0.05). The mean differences are not
+statistically significant, and both confidence intervals include zero. The results
+show a modest observed advantage for joint prediction, but do not establish a clear
+performance improvement across the evaluated runs. This comparison holds the
+pair structure, hidden layers, masking policy, and final fusion procedure constant.
+CHAPTER 4. RESULTS                                                                                53
+
+It changes the training objective and output representation, with a small accompa-
+nying difference in output-layer parameter count.
+
+4.4.3   A3: Parameter-Matched Global Correctness Estimation
+This experiment compares complete PJCE with a single correctness network having
+approximately the same total parameter count. The global model receives the same
+twelve expert logits and predicts four correctness probabilities, one for each expert.
+Its sigmoid outputs are trained using binary cross-entropy. These outputs represent
+individual expert correctness, rather than the four correctness combinations pre-
+dicted by a PJCE pair network. Both configurations have two hidden layers. Each
+PJCE pair network uses 250 units per layer, while the global network uses 625. PJCE
+contains 402,024 parameters, compared with 401,879 in the global model. Input
+standardization, the training/validation allocation, optimizer settings, and early
+stopping are unchanged. The global model’s four correctness scores are normal-
+ized into expert weights. Both configurations then use the same weighted sentiment
+fusion and averaging across the three expert sets.
+
+
+Table 4.14: A3: test macro-F1 for PJCE and the global correctness model, by seed
+and mean ± SD (%).
+                                    SentNoB                                    BSC
+
+Configuration           1      42      2026    Mean ± SD         1       42     2026      Mean ± SD
+
+PJCE              73.2564 72.6623 72.6558 72.8582 ± 0.3449 82.4007 82.1089 82.3015 82.2704 ± 0.1484
+
+Global correctness 72.9151 72.6733 72.4343 72.6742 ± 0.2404 82.3281 82.0014 82.2164 82.1819 ± 0.1661
+model
+
+
+
+
+        Table 4.15: A3: paired comparison of the mean macro-F1 difference.
+Dataset     Difference (pp) 95% CI (pp)                                              𝑝 Significant?
+
+SentNoB              +0.1839 [−0.0583, +0.4434]                               0.1621        No
+
+BSC                  +0.0884 [−0.0519, +0.2321]                               0.2260        No
+
+     PJCE has higher mean macro-F1 on both datasets. Its advantage occurs in two
+SentNoB seeds and all three BSC seeds. However, none of the per-seed differences
+is statistically significant. The mean comparisons are also not significant, and both
+confidence intervals include zero. The small observed mean advantage remains
+when parameter count and network depth are approximately matched. The exper-
+iment does not establish superiority over the global estimator.
+     This comparison evaluates complete PJCE, with pair-specific networks, joint-
+correctness targets, and logical masking. The global model estimates individual
+CHAPTER 4. RESULTS                                                                                 54
+
+correctness without masking. It therefore compares the complete formulations
+rather than identifying the contribution of one component.
+
+4.4.4   A4: Controlled Comparison of Pairwise Decomposition
+This comparison examines six pair networks against one global network when both
+predict binary correctness. Both configurations receive the same twelve standard-
+ized logits, use binary cross-entropy, and apply no logical masking. The train-
+ing/validation allocation, optimizer settings, network depth, and early-stopping
+procedure are unchanged. The six pair networks each have two hidden layers
+of 250 units and contain 399,012 parameters in total. The global model has two
+hidden layers of 623 units and contains 399,347 parameters. The pair networks av-
+erage the three correctness predictions available for each expert. The global model
+produces one correctness prediction per expert. Both then apply identical weight
+normalization, sentiment fusion, and averaging across expert sets.
+
+
+Table 4.16: A4: test macro-F1 for binary pair networks and the global model, by
+seed and mean ± SD (%).
+                                    SentNoB                                  BSC
+
+Configuration          1       42      2026   Mean ± SD          1      42     2026      Mean ± SD
+
+Binary pair       73.0146 72.7429 72.4270 72.7282 ± 0.2941 82.2893 81.9677   81.9974 82.0848 ± 0.1777
+networks
+
+Global binary     72.9109 72.6294 72.4343 72.6582 ± 0.2396 82.3281 82.0190 82.2454↓ 82.1975 ± 0.1600
+model
+
+
+
+
+        Table 4.17: A4: paired comparison of the mean macro-F1 difference.
+Dataset       Difference (pp) 95% CI (pp)                                          𝑝 Significant?
+
+SentNoB              +0.0700 [−0.0205, +0.1771]                              0.2040        No
+
+BSC                  −0.1127 [−0.1936, −0.0402]                              0.0022        Yes
+
+    On SentNoB, the pair networks have a small mean advantage and perform
+better in two seeds. Neither the per-seed tests nor the mean comparison establishes
+a significant difference. On BSC, the global model performs better in all three seeds.
+The per-seed difference is significant for seed 2026, and the mean difference is also
+significant in the global model’s favor.
+    The results do not establish a benefit from pairwise decomposition alone. With
+binary correctness targets and approximately matched parameter counts, the pair
+networks perform slightly better on SentNoB but worse on BSC.
+CHAPTER 4. RESULTS                                                                 55
+
+4.4.5   Summary of Ablation Findings
+A1 shows that logical masking has almost no effect on SentNoB and provides a
+small, statistically significant mean improvement on BSC. The raw networks often
+assign little probability to impossible outcomes, particularly when experts agree.
+Masking remains useful because it guarantees valid outcomes within each pair.
+    A2 shows higher mean macro-F1 for joint-outcome prediction on both datasets
+under the same unmasked correctness averaging and sentiment fusion. However,
+neither mean difference is statistically significant. The observed gains are modest
+and do not establish a clear advantage from joint-correctness supervision across the
+evaluated runs.
+    A3 shows that complete PJCE retains a small observed mean advantage over
+a global correctness model with approximately the same parameter count and
+depth. The differences are not statistically significant. This comparison assesses the
+complete PJCE formulation and does not isolate one mechanism.
+    A4 provides no consistent evidence that separate pair networks improve binary
+correctness estimation. Their small SentNoB advantage is not significant, while the
+global model’s BSC advantage is significant.
+    Taken together, the ablations support a small benefit from masking on BSC and
+show modest observed gains from joint-outcome supervision. They do not establish
+that six separate networks are inherently better than a global estimator or that one
+component explains most of PJCE’s overall performance.
+
+
+4.5     Computational Analysis
+The computational evaluation contains two separate comparisons. The first com-
+pares PJCE with META-DES and both FH-DES variants. The second compares PJCE
+with capacity-matched neural stacking and global correctness estimation. Both fol-
+low Section 3.13. The tables report processing times in milliseconds for seeds 1, 42,
+and 2026, followed by their mean and average within-seed session SD. Each seed
+result averages its three session medians. For PJCE in the reference-based compar-
+ison, measurements and session SDs are also averaged across its six comparison
+groups. MP denotes mean pooling. Values are rounded to two decimal places. An
+SD displayed as 0.00 is below 0.005 ms.
+
+4.5.1   Reference-Based Comparison: SentNoB
+Table 4.18 reports the SentNoB results. PJCE has the lowest mean processing time
+at every batch size. At 128 texts, PJCE takes 5.63 ms, compared with 52.45 ms
+for META-DES with TF-IDF, the fastest comparison method at that batch size.
+META-DES therefore takes approximately 9.32 times as long. META-DES is slower
+with mean-pooled features than with TF-IDF. Both FH-DES variants show the
+CHAPTER 4. RESULTS                                                                            56
+
+opposite pattern in their mean times. Their selected mean-pooled configurations
+contain fewer hyperboxes, requiring fewer membership calculations despite the
+larger feature vectors. On SentNoB, FH-DES-C has lower mean times than FH-
+DES-M with TF-IDF, while FH-DES-M has lower mean times than FH-DES-C with
+mean pooling.
+
+
+   Table 4.18: SentNoB processing times by seed and mean ± session SD (ms).
+Method          Seed     1        2        4        8       16       32       64       128
+PJCE            1       0.79     0.95     1.17     1.32     1.60     2.18     3.29     5.53
+                42      0.83     0.92     1.14     1.30     1.60     2.20     3.36     5.71
+                2026    0.80     0.87     1.05     1.27     1.58     2.15     3.32     5.64
+                Mean    0.81     0.91     1.12     1.29     1.59     2.18     3.32     5.63
+                ± SD   ±0.02    ±0.02    ±0.02    ±0.02    ±0.03    ±0.04    ±0.03    ±0.05
+META-DES: TF- 1         4.97     5.62     7.10     8.82    11.78    18.32    24.99    50.78
+IDF
+                42      4.77     5.33     6.64     8.73    12.35    19.22    28.75    54.15
+                2026    4.87     5.46     6.91     9.14    13.07    19.86    33.28    52.42
+                Mean    4.87     5.47     6.88     8.90    12.40    19.13    29.01    52.45
+                ± SD   ±0.24    ±0.25    ±0.34    ±0.46    ±0.61    ±1.12    ±0.92    ±1.79
+META-DES: MP    1      105.42   126.52   128.16   133.81   145.97   175.62   226.50   321.09
+                42     106.83   127.85   129.98   136.69   153.39   183.81   243.95   367.92
+                2026   105.57   126.67   127.68   134.30   146.71   172.16   225.47   331.63
+                Mean   105.94   127.01   128.60   134.93   148.69   177.20   231.97   340.21
+                ± SD   ±0.61    ±0.55    ±0.42    ±0.44    ±0.83    ±2.79    ±3.56    ±3.50
+FH-DES-M:   TF- 1       0.87     4.95    11.70    17.46    27.61    51.48    81.91    173.14
+IDF
+                42      2.03     2.76     7.99    11.94    24.68    40.97    67.23    121.03
+                2026    1.22     1.81     3.94     7.46    16.97    31.69    63.08    120.21
+                Mean    1.37     3.17     7.87    12.29    23.09    41.38    70.74    138.13
+                ± SD   ±0.02    ±0.07    ±0.01    ±0.04    ±0.08    ±0.14    ±0.19    ±0.43
+FH-DES-M: MP    1       0.82     1.81     3.55     5.59     9.91    18.46    37.02    73.31
+                42      0.77     1.45     3.17     5.16     8.28    16.32    30.11    62.24
+                2026    1.43     1.95     3.27     5.11     8.66    16.45    32.53    62.78
+                Mean    1.01     1.74     3.33     5.29     8.95    17.07    33.22    66.11
+                ± SD   ±0.01    ±0.02    ±0.09    ±0.03    ±0.07    ±0.10    ±0.14    ±0.15
+FH-DES-C:   TF- 1       0.79     3.89     9.56    14.29    21.94    39.10    61.33    126.05
+IDF
+                42      1.96     2.64     7.58    11.21    23.08    37.84    61.58    109.98
+                2026    1.12     1.59     3.73     8.37    16.87    30.51    59.80    112.65
+                Mean    1.29     2.71     6.96    11.29    20.63    35.82    60.90    116.23
+                ± SD   ±0.02    ±0.02    ±0.04    ±0.05    ±0.08    ±0.16    ±0.35    ±0.71
+FH-DES-C: MP    1       0.85     1.86     3.77     6.19    11.12    20.21    41.42    81.93
+                42      0.86     1.51     3.36     5.85     9.73    19.15    36.10    77.43
+                2026    1.50     2.08     3.64     5.93    10.36    19.46    38.93    76.72
+                Mean    1.07     1.81     3.59     5.99    10.40    19.61    38.82    78.70
+                ± SD   ±0.00    ±0.02    ±0.02    ±0.03    ±0.04    ±0.06    ±0.05    ±0.24
+CHAPTER 4. RESULTS                                                                            57
+
+4.5.2    Reference-Based Comparison: BSC
+Table 4.19 reports the BSC results. FH-DES-M with mean pooling has the lowest
+mean time for one text: 0.72 ms, compared with PJCE’s 0.76 ms. PJCE has the lowest
+mean time for every larger batch.
+
+        Table 4.19: BSC processing times by seed and mean ± session SD (ms).
+Method          Seed     1        2        4        8       16       32       64       128
+PJCE            1       0.75     0.91     1.09     1.26     1.55     2.11     3.18     5.29
+                42      0.77     0.88     1.11     1.27     1.56     2.13     3.31     5.61
+                2026    0.76     0.90     1.10     1.27     1.57     2.12     3.22     5.42
+                Mean    0.76     0.90     1.10     1.27     1.56     2.12     3.24     5.44
+                ± SD   ±0.01    ±0.01    ±0.01    ±0.02    ±0.03    ±0.04    ±0.05    ±0.09
+META-DES: TF- 1         5.30     6.22     7.89    10.12    14.44    20.62    31.90    56.74
+IDF
+                42      5.10     5.96     7.27     9.91    14.28    20.79    30.28    56.25
+                2026    5.28     6.22     7.88     9.92    13.87    22.07    32.28    61.21
+                Mean    5.23     6.13     7.68     9.98    14.20    21.16    31.48    58.07
+                ± SD   ±0.01    ±0.02    ±0.02    ±0.04    ±0.03    ±0.05    ±0.13    ±0.16
+META-DES: MP    1      134.97   161.99   164.18   171.88   189.33   221.54   279.43   408.18
+                42     135.07   162.11   163.45   171.42   189.07   222.30   287.76   424.42
+                2026   135.04   161.89   163.88   171.41   187.31   220.58   278.66   406.11
+                Mean   135.03   162.00   163.84   171.57   188.57   221.47   281.95   412.90
+                ± SD   ±0.58    ±0.89    ±1.16    ±1.67    ±3.82    ±6.73    ±7.98    ±14.68
+FH-DES-M:   TF- 1       0.74     3.41     4.85    10.92    18.94    28.52    55.73    95.40
+IDF
+                42      0.79     1.81     6.70     9.90    20.79    33.42    49.33    98.94
+                2026    0.69     2.09     4.72     6.95    15.02    31.18    50.48    100.27
+                Mean    0.74     2.44     5.42     9.26    18.25    31.04    51.85    98.20
+                ± SD   ±0.02    ±0.02    ±0.02    ±0.03    ±0.07    ±0.12    ±0.15    ±0.29
+FH-DES-M: MP    1       0.70     1.77     2.59     3.78     6.45    11.95    24.80    45.98
+                42      0.73     1.29     2.52     4.13     7.34    14.27    25.71    51.28
+                2026    0.74     1.00     2.54     3.73     7.08    14.06    26.10    52.07
+                Mean    0.72     1.35     2.55     3.88     6.96    13.43    25.54    49.78
+                ± SD   ±0.02    ±0.03    ±0.06    ±0.08    ±0.16    ±0.29    ±0.55    ±1.01
+FH-DES-C:   TF- 1       1.64     8.31    12.58    29.53    58.06    92.67    204.07   375.91
+IDF
+                42      1.46     4.27    16.84    26.14    63.20    113.82   176.94   391.03
+                2026    1.44     5.36    11.86    17.99    42.97    105.33   183.68   401.32
+                Mean    1.51     5.98    13.76    24.55    54.74    103.94   188.23   389.42
+                ± SD   ±0.04    ±0.02    ±0.08    ±0.09    ±0.19    ±0.31    ±0.83    ±1.29
+FH-DES-C: MP    1       0.88     2.30     3.54     5.34     9.71    18.04    37.84    74.10
+                42      0.87     1.60     3.22     5.75    10.69    20.59    36.83    76.34
+                2026    0.82     1.11     3.03     4.77     9.38    19.37    36.06    73.96
+                Mean    0.86     1.67     3.26     5.28     9.93    19.33    36.91    74.80
+                ± SD   ±0.01    ±0.01    ±0.02    ±0.03    ±0.05    ±0.10    ±0.13    ±0.22
+
+
+   FH-DES-M with mean pooling is the fastest comparison method throughout the
+CHAPTER 4. RESULTS                                                                                                                   58
+
+BSC mean timing series. At 128 texts, it takes 49.78 ms, compared with 58.07 ms for
+META-DES with TF-IDF and 5.44 ms for PJCE. Its processing time is approximately
+9.15 times PJCE’s at this batch size. As on SentNoB, META-DES is slower with mean
+pooling, whereas both FH-DES variants have lower mean times with mean pooling
+than with TF-IDF.
+    Figure 4.3 shows the mean timing curves for both datasets. The gap between
+PJCE and the evaluated reference-based methods widens as batch size increases.
+PJCE estimates correctness directly from expert logits, avoiding the neighborhood
+searches and hyperbox membership calculations used by these alternatives.
+
+                                                  SentNoB                                                             BSC
+                              500                                                                 500
+  Processing time per batch
+
+
+
+
+                                                                      Processing time per batch
+                              100                                                                 100
+       (ms; log scale)
+
+
+
+
+                                                                           (ms; log scale)
+                               50                                                                  50
+
+
+
+                               10                                                                  10
+                                5                                                                   5
+
+
+
+                                1                                                                   1
+                               0.5                                                                0.5
+                                     1   2    4    8   16 32 64 128                                     1   2     4   8   16 32 64 128
+                                             Texts per batch                                                     Texts per batch
+                                     PJCE                      FH-DES-M: TF-IDF                                 FH-DES-C: TF-IDF
+                                     META-DES: TF-IDF          FH-DES-M: MP                                     FH-DES-C: MP
+                                     META-DES: MP
+
+
+
+
+Figure 4.3: Mean processing time per batch for PJCE and the reference-based meth-
+ods. MP denotes mean pooling.
+
+
+4.5.3                         Comparison with Neural Alternatives
+Tables 4.20 and 4.21 report the separate neural comparison. The models have similar
+parameter counts: 402,024 for PJCE, 401,253 for stacking, and 401,879 for global
+correctness estimation. PJCE was measured alongside these models in separate
+runs from the reference-based comparison. Its architecture, weights, selected query
+texts, and timing procedure remain unchanged. Processing-time ratios use the PJCE
+measurements from the corresponding comparison.
+CHAPTER 4. RESULTS                                                                      59
+
+
+Table 4.20: SentNoB neural processing times by seed and mean ± average within-
+seed session SD (ms). Column headings indicate batch sizes.
+Method            Seed    1       2       4       8       16      32      64     128
+PJCE              1      0.67    0.76    0.93    1.10    1.44    2.09    3.49    6.34
+                  42     0.63    0.69    0.81    0.93    1.20    1.76    2.91    4.98
+                  2026    0.70    0.78    0.94    1.08    1.44    2.13    3.53    6.39
+                  Mean    0.67    0.74    0.89    1.04    1.36    1.99    3.31    5.91
+                  ± SD   ±0.03   ±0.02   ±0.02   ±0.02   ±0.03   ±0.04   ±0.08   ±0.04
+Neural stacking   1      0.32    0.37    0.47    0.61    0.85    1.30    2.33    4.36
+                  42     0.30    0.33    0.40    0.51    0.71    1.10    1.92    3.41
+                  2026    0.33    0.38    0.47    0.59    0.84    1.32    2.35    4.37
+                  Mean    0.31    0.36    0.44    0.57    0.80    1.24    2.20    4.05
+                  ± SD   ±0.01   ±0.01   ±0.01   ±0.01   ±0.02   ±0.03   ±0.06   ±0.03
+Global   correct- 1      0.32    0.38    0.47    0.62    0.86    1.32    2.38    4.42
+ness
+                  42     0.30    0.33    0.40    0.52    0.71    1.11    1.95    3.45
+                  2026    0.33    0.38    0.47    0.60    0.85    1.33    2.37    4.41
+                  Mean    0.32    0.36    0.45    0.58    0.81    1.25    2.23    4.09
+                  ± SD   ±0.02   ±0.01   ±0.01   ±0.01   ±0.02   ±0.03   ±0.07   ±0.03
+
+
+
+Table 4.21: BSC neural processing times by seed and mean ± average within-seed
+session SD (ms). Column headings indicate batch sizes.
+Method            Seed    1       2       4       8       16      32      64     128
+PJCE              1      0.70    0.80    0.94    1.10    1.46    2.15    3.60    6.41
+                  42     0.70    0.79    0.94    1.10    1.46    2.16    3.63    6.53
+                  2026    0.65    0.72    0.87    1.02    1.31    1.97    3.27    5.74
+                  Mean    0.68    0.77    0.91    1.07    1.41    2.09    3.50    6.23
+                  ± SD   ±0.01   ±0.01   ±0.01   ±0.01   ±0.01   ±0.01   ±0.06   ±0.03
+Neural stacking   1      0.34    0.40    0.47    0.60    0.86    1.35    2.39    4.46
+                  42     0.35    0.40    0.48    0.62    0.86    1.39    2.38    4.56
+                  2026    0.31    0.35    0.43    0.57    0.78    1.24    2.14    4.05
+                  Mean    0.33    0.38    0.46    0.60    0.83    1.33    2.31    4.35
+                  ± SD   ±0.00   ±0.01   ±0.01   ±0.01   ±0.01   ±0.01   ±0.05   ±0.03
+Global   correct- 1      0.34    0.40    0.47    0.61    0.87    1.37    2.42    4.52
+ness
+                  42     0.34    0.40    0.48    0.62    0.87    1.39    2.39    4.60
+                  2026    0.31    0.35    0.43    0.57    0.78    1.25    2.16    4.09
+                  Mean    0.33    0.38    0.46    0.60    0.84    1.34    2.32    4.40
+                  ± SD   ±0.00   ±0.01   ±0.01   ±0.01   ±0.01   ±0.01   ±0.05   ±0.04
+
+
+
+    Both neural alternatives are faster than PJCE at every measured batch size on
+both datasets. For one text, PJCE takes approximately twice as long. At 128 texts,
+the ratio falls to approximately 1.4–1.5.
+    Figure 4.4 shows the closely matched times of stacking and global correctness
+estimation. Despite their similar parameter counts, PJCE runs six pair networks
+CHAPTER 4. RESULTS                                                                                                                  60
+
+and applies masking and correctness aggregation, whereas each alternative runs
+one network. Its small observed classification advantages therefore come with
+additional processing time relative to these neural alternatives.
+
+                                                  SentNoB                                                            BSC
+                                8                                                                  8
+  Processing time per batch
+
+
+
+
+                                                                     Processing time per batch
+                                4                                                                  4
+       (ms; log scale)
+
+
+
+
+                                                                          (ms; log scale)
+                                2                                                                  2
+
+
+                                1                                                                  1
+
+
+                               0.5                                                                0.5
+
+
+                              0.25                                                               0.25
+                                     1   2    4     8   16 32 64 128                                    1   2    4   8   16 32 64 128
+                                             Texts per batch                                                    Texts per batch
+
+
+
+                                             PJCE        Neural stacking                            Global correctness
+
+
+
+
+ Figure 4.4: Mean processing time per batch for PJCE and the neural alternatives.
+
+    These measurements concern the evaluated implementations, CPU settings,
+batch sizes, and selected disagreement texts. Transformer execution is excluded, so
+the reported times measure processing after expert outputs are available.
+
+
+4.6                           Chapter Summary
+PJCE achieved the highest mean macro-F1 on both datasets, but its small advan-
+tages over the strongest baselines were not statistically established. The disagree-
+ment analyses showed stronger protection of correct agreement, alongside lower
+recovery of correct minority predictions. The ablations supported a small benefit
+from masking on BSC. Joint-outcome supervision showed modest observed gains,
+while pairwise decomposition alone provided no consistent advantage. PJCE was
+faster than the evaluated reference-based methods in most settings, but slower than
+capacity-matched stacking and global correctness estimation.
+    The next chapter discusses the contributions, limitations, and future work.
+Chapter 5
+
+Conclusion
+
+5.1   Conclusion
+This thesis introduced Pairwise Joint-Correctness Estimation (PJCE), an incremen-
+tal methodological contribution to dynamic ensemble weighting. PJCE learns four
+joint-correctness outcomes for each classifier pair from the shared expert log-
+its, applies logical constraints to remove incompatible outcomes, and aggregates
+marginal correctness probabilities into input-dependent expert weights. The result-
+ing weights are used to combine the original sentiment probability distributions.
+     PJCE achieved mean macro-F1 scores of 72.86% on SentNoB and 82.27% on BSC,
+the highest mean scores among the evaluated methods. Its observed advantages
+over the strongest baselines were 0.0221 and 0.1165 percentage points, respectively.
+However, the paired confidence intervals included zero on both datasets. These
+results demonstrate competitive classification performance but do not establish
+statistical superiority over the strongest baselines.
+     The controlled ablations provide further evidence about the formulation. Log-
+ical masking guarantees valid outcomes within each pair and produces a small,
+statistically significant mean improvement on BSC, with almost no effect on Sent-
+NoB. Joint-outcome supervision produces modest observed improvements over
+binary correctness prediction on both datasets, although the mean differences are
+not statistically significant.
+     Pairwise decomposition alone does not consistently outperform global correct-
+ness estimation. The parameter-matched comparisons also do not establish a clear
+advantage for the complete PJCE formulation. These findings indicate that the
+benefits of structured correctness learning depend on the particular design and
+experimental setting, rather than on pairwise decomposition itself.
+     The computational evaluation shows that PJCE requires less processing time
+than the evaluated reference-based methods at every tested batch size on SentNoB
+and at batch sizes greater than one on BSC. However, capacity-matched stacking
+and global correctness estimation are faster than PJCE at every measured batch size.
+
+                                        61
+CHAPTER 5. CONCLUSION                                                            62
+
+These results concern processing after the Transformer outputs are available, using
+selected disagreement texts.
+    The scientific contribution therefore consists of the PJCE formulation and the
+controlled evidence concerning its components, predictive behavior, and computa-
+tional cost. The results identify modest benefits from selected design choices while
+establishing important limits on claims about pairwise modeling and classification
+improvements.
+
+
+5.2    Limitations
+  1. Statistical uncertainty and pairwise decomposition.
+      The observed classification improvements were small, and the paired confi-
+      dence intervals included zero when PJCE was compared with the strongest
+      baselines on both datasets. Consequently, the results do not establish statis-
+      tical superiority. Pairwise decomposition alone also did not demonstrate a
+      consistent advantage. Binary pair networks performed slightly better than a
+      parameter-matched global binary model on SentNoB but worse on BSC.
+
+  2. Baseline capacity and hyperparameter tuning.
+      Although the main neural comparisons used approximately matched parame-
+      ter counts, not all baselines had equivalent model capacity or hyperparameter
+      tuning. Differences in architecture, training procedures, and parameter se-
+      lection may have influenced their relative performance. The results therefore
+      describe the evaluated configurations rather than definitive rankings of the
+      underlying methods.
+
+  3. Scalability.
+      An ensemble of 𝑀 experts requires
+
+                                              𝑀(𝑀 − 1)
+                                   𝑁pairs =                                    (5.1)
+                                                 2
+      pair networks. Four experts require six networks, ten require 45, and 100
+      require 4,950. Each additional expert introduces more networks to train,
+      store, and execute. The measured processing times for four experts therefore
+      do not establish equivalent efficiency for larger ensembles.
+
+  4. Dataset overlap and leakage verification.
+      The duplicate audit identified exact-normalized train–test overlap in both
+      SentNoB and BSC. These examples were retained to preserve the official
+      dataset partitions. Consequently, the reported test scores do not represent
+      performance on entirely unseen normalized texts. Near-duplicates and para-
+      phrases may introduce additional overlap not detected by the audit.
+CHAPTER 5. CONCLUSION                                                              63
+
+      Automated checks supported the recorded data allocations, preprocessing,
+      and model-selection procedures but could not independently verify every
+      training update of the Transformer experts. These limitations restrict conclu-
+      sions about leakage-free generalization.
+
+  5. Calibration and consistency of competence estimates.
+      The quality of PJCE’s predicted correctness probabilities was not directly eval-
+      uated using probability losses or calibration diagnostics. The logical-masking
+      analysis measured probability assigned to impossible outcomes but did not
+      establish whether the estimated probabilities match observed correctness fre-
+      quencies. Disagreement between the three pair-derived correctness estimates
+      for each expert was also not systematically measured. Therefore, the results
+      do not establish calibration or consistency of the competence estimates.
+
+  6. Limited evaluation datasets.
+      The evaluation covered only two Bangla sentiment classification datasets.
+      The findings therefore do not establish whether PJCE’s behavior and relative
+      performance generalize to other languages, domains, or classification tasks.
+
+
+5.3    Future Work
+A shared network predicting joint outcomes for all expert pairs would help deter-
+mine whether separate pair networks are necessary. Keeping the training procedure
+and parameter count comparable would allow this experiment to examine param-
+eter sharing while retaining joint-correctness prediction.
+    Future experiments should evaluate the quality of predicted correctness prob-
+abilities using log-loss, Brier score, and calibration diagnostics that compare pre-
+dicted probabilities with observed correctness frequencies. They should also mea-
+sure disagreement between the three pair-derived correctness estimates for each
+expert. Such analyses would determine whether the estimated probabilities are
+well calibrated, how consistently the pair networks assess individual experts, and
+whether inconsistencies can help identify uncertain predictions.
+    Larger ensembles could be investigated by sharing parameters, selecting fewer
+informative pairs, or giving each pair network a smaller set of inputs. These changes
+could reduce training and prediction costs while preserving the benefits of joint-
+correctness learning.
+    Finally, evaluation on other languages and classification tasks would test whether
+the findings extend beyond Bangla sentiment analysis.
+Bibliography
+
+[1] Bo Pang and Lillian Lee. Opinion mining and sentiment analysis. Foundations
+    and Trends in Information Retrieval, 2(1–2):1–135, 2008.
+
+[2] Pratik Joshi, Sebastin Santy, Amar Budhiraja, Kalika Bali, and Monojit Choud-
+    hury. The state and fate of linguistic diversity and inclusion in the NLP world.
+    In Proceedings of the 58th Annual Meeting of the Association for Computational
+    Linguistics, pages 6282–6293. Association for Computational Linguistics, 2020.
+
+[3] Firoj Alam, Md. Arid Hasan, Tanvirul Alam, Akib Khan, Jannatul Tajrin, Naira
+    Khan, and Shammur Absar Chowdhury. A review of Bangla natural lan-
+    guage processing tasks and the utility of transformer models. arXiv preprint
+    arXiv:2107.03844, 2021.
+
+[4] Khondoker Ittehadul Islam, Sudipta Kar, Md Saiful Islam, and Moham-
+    mad Ruhul Amin. SentNoB: A dataset for analysing sentiment on noisy Bangla
+    texts. In Findings of the Association for Computational Linguistics: EMNLP 2021,
+    pages 3265–3271. Association for Computational Linguistics, 2021.
+
+[5] Kazi Toufique Elahi, Tasnuva Binte Rahman, Shakil Shahriar, Samir Sarker, Md.
+    Tanvir Rouf Shawon, and G. M. Shahariar. A comparative analysis of noise
+    reduction methods in sentiment analysis on noisy Bangla texts. In Proceedings
+    of the Ninth Workshop on Noisy and User-generated Text (W-NUT 2024), pages
+    44–57. Association for Computational Linguistics, 2024.
+
+[6] Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones,
+    Aidan N. Gomez, Lukasz Kaiser, and Illia Polosukhin. Attention is all you
+    need. In Advances in Neural Information Processing Systems, volume 30, 2017.
+
+[7] Jacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova. BERT:
+    Pre-training of deep bidirectional transformers for language understanding. In
+    Proceedings of the 2019 Conference of the North American Chapter of the Association
+    for Computational Linguistics: Human Language Technologies, Volume 1 (Long and
+    Short Papers), pages 4171–4186. Association for Computational Linguistics,
+    2019.
+
+
+                                         64
+BIBLIOGRAPHY                                                                           65
+
+ [8] Alexis Conneau, Kartikay Khandelwal, Naman Goyal, Vishrav Chaudhary,
+     Guillaume Wenzek, Francisco Guzmán, Edouard Grave, Myle Ott, Luke Zettle-
+     moyer, and Veselin Stoyanov. Unsupervised cross-lingual representation learn-
+     ing at scale. In Proceedings of the 58th Annual Meeting of the Association for Compu-
+     tational Linguistics, pages 8440–8451. Association for Computational Linguis-
+     tics, 2020.
+ [9] Abhik Bhattacharjee, Tahmid Hasan, Wasi Ahmad, Kazi Samin Mubasshir,
+     Md Saiful Islam, Anindya Iqbal, M. Sohel Rahman, and Rifat Shahriyar.
+     BanglaBERT: Language model pretraining and benchmarks for low-resource
+     language understanding evaluation in Bangla. In Findings of the Association
+     for Computational Linguistics: NAACL 2022, pages 1318–1327. Association for
+     Computational Linguistics, 2022.
+[10] Sumanth Doddapaneni, Rahul Aralikatte, Gowtham Ramesh, Shreya Goyal,
+     Mitesh M. Khapra, Anoop Kunchukuttan, and Pratyush Kumar. Towards
+     leaving no Indic language behind: Building monolingual corpora, benchmark
+     and models for Indic languages. In Proceedings of the 61st Annual Meeting
+     of the Association for Computational Linguistics (Volume 1: Long Papers), pages
+     12402–12426. Association for Computational Linguistics, 2023.
+[11] Thomas G. Dietterich. Ensemble methods in machine learning. In Multiple
+     Classifier Systems, volume 1857 of Lecture Notes in Computer Science, pages 1–15.
+     Springer, 2000.
+[12] Ludmila I. Kuncheva and Juan J. Rodríguez. A weighted voting framework for
+     classifiers ensembles. Knowledge and Information Systems, 38(2):259–275, 2014.
+[13] Josef Kittler, Mohamad Hatef, Robert P. W. Duin, and Jiri Matas. On combin-
+     ing classifiers. IEEE Transactions on Pattern Analysis and Machine Intelligence,
+     20(3):226–239, 1998.
+[14] Rafael M. O. Cruz, Robert Sabourin, and George D. C. Cavalcanti. Dynamic
+     classifier selection: Recent advances and perspectives. Information Fusion,
+     41:195–216, 2018.
+[15] Ludmila I. Kuncheva. Combining Pattern Classifiers: Methods and Algorithms.
+     Wiley, 2 edition, 2014.
+[16] Rafael M. O. Cruz, George D. C. Cavalcanti, and Tsang Ing Ren. A method
+     for dynamic ensemble selection based on a filter and an adaptive distance to
+     improve the quality of the regions of competence. In The 2011 International
+     Joint Conference on Neural Networks (ĲCNN), pages 1126–1133, 2011.
+[17] Reza Davtalab, Rafael M. O. Cruz, and Robert Sabourin. A scalable dynamic
+     ensemble selection using fuzzy hyperboxes. Information Fusion, 102:102036,
+     2024.
+BIBLIOGRAPHY                                                                         66
+
+[18] David H. Wolpert. Stacked generalization. Neural Networks, 5(2):241–259, 1992.
+
+[19] Fábio Pinto, Carlos Soares, and João Mendes-Moreira. CHADE: Metalearning
+     with classifier chains for dynamic combination of classifiers. In Machine Learn-
+     ing and Knowledge Discovery in Databases (ECML PKDD 2016), pages 410–425.
+     Springer, 2016.
+
+[20] Heitor Murilo Gomes, Jean Paul Barddal, and Fabrício Enembreck. Pairwise
+     combination of classifiers for ensemble learning on data streams. In Proceedings
+     of the 30th Annual ACM Symposium on Applied Computing, pages 941–946. ACM,
+     2015.
+
+[21] Md. Arid Hasan, Jannatul Tajrin, Shammur Absar Chowdhury, and Firoj Alam.
+     Sentiment classification in Bangla textual content: A comparative study. In
+     2020 23rd International Conference on Computer and Information Technology (IC-
+     CIT), pages 1–6, 2020.
+
+[22] Peter Turney. Thumbs up or thumbs down? semantic orientation applied to
+     unsupervised classification of reviews. In Proceedings of the 40th Annual Meeting
+     of the Association for Computational Linguistics, pages 417–424. Association for
+     Computational Linguistics, 2002.
+
+[23] Bo Pang, Lillian Lee, and Shivakumar Vaithyanathan. Thumbs up? sentiment
+     classification using machine learning techniques. In Proceedings of the 2002
+     Conference on Empirical Methods in Natural Language Processing (EMNLP 2002),
+     pages 79–86. Association for Computational Linguistics, 2002.
+
+[24] Richard Socher, Alex Perelygin, Jean Wu, Jason Chuang, Christopher D. Man-
+     ning, Andrew Ng, and Christopher Potts. Recursive deep models for semantic
+     compositionality over a sentiment treebank. In Proceedings of the 2013 Con-
+     ference on Empirical Methods in Natural Language Processing, pages 1631–1642.
+     Association for Computational Linguistics, 2013.
+
+[25] Yoon Kim. Convolutional neural networks for sentence classification. In Pro-
+     ceedings of the 2014 Conference on Empirical Methods in Natural Language Processing
+     (EMNLP), pages 1746–1751. Association for Computational Linguistics, 2014.
+
+[26] Weimin Ding and Shengli Wu. A cross-entropy based stacking method in
+     ensemble learning. Journal of Intelligent & Fuzzy Systems, 39(3):4677–4688, 2020.
+
+[27] Albert H. R. Ko, Robert Sabourin, and Alceu Souza Britto. From dynamic clas-
+     sifier selection to dynamic ensemble selection. Pattern Recognition, 41(5):1718–
+     1731, 2008.
+
+[28] Rafael M. O. Cruz, Robert Sabourin, and George D. C. Cavalcanti. Analyzing
+     different prototype selection techniques for dynamic classifier and ensemble
+BIBLIOGRAPHY                                                                     67
+
+     selection. In 2017 International Joint Conference on Neural Networks (ĲCNN),
+     pages 3959–3966, 2017.
+
+[29] Rafael M. O. Cruz, Robert Sabourin, George D. C. Cavalcanti, and Tsang Ing
+     Ren. META-DES: A dynamic ensemble selection framework using meta-
+     learning. Pattern Recognition, 48(5):1925–1935, 2015.
+
+[30] Rafael M. O. Cruz, Robert Sabourin, and George D. C. Cavalcanti. META-
+     DES.H: A dynamic ensemble selection technique using meta-learning and a
+     dynamic weighting approach. In 2015 International Joint Conference on Neural
+     Networks (ĲCNN), 2015.
+
+[31] Javad Elmi, Mahdi Eftekhari, Adel Mehrpooya, and Mohammad Rezaei Ravari.
+     A novel framework based on the multi-label classification for dynamic selec-
+     tion of classifiers. International Journal of Machine Learning and Cybernetics,
+     14(6):2137–2154, 2023.
+
+[32] Rafael M. O. Cruz, Luiz G. Hafemann, Robert Sabourin, and George D. C.
+     Cavalcanti. DESlib: A dynamic ensemble selection library in python. Journal
+     of Machine Learning Research, 21(8):1–5, 2020.
+
+[33] Reza Davtalab.        FH-DES: Source code.                https://github.
+     com/redavtalab/FH-DES,       2023.        GitHub        repository, commit
+     cfe3c9e575544c8dc53473acbd82eaf5f9df72cb.
+

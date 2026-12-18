@@ -1,0 +1,9 @@
+{
+  "complete": true,
+  "new_theta_jobs": 24,
+  "reused_jobs": 96,
+  "validation_rows": 600,
+  "selected_configuration_changes": [],
+  "original_results_untouched": true,
+  "timing_rerun_needed_for_changed_configurations": false
+}

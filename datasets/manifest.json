@@ -1,0 +1,32 @@
+[
+  {
+    "dataset": "sentnob",
+    "name": "Train.csv",
+    "sha256": "2755f05aaa3198b7d7e00241974362a770a4467267048a3956b18ef95116377e"
+  },
+  {
+    "dataset": "sentnob",
+    "name": "Val.csv",
+    "sha256": "0b19347a83d5c56a6cff70561291bbe902b743f4a76d8b02eb625cd6880bb3ca"
+  },
+  {
+    "dataset": "sentnob",
+    "name": "Test.csv",
+    "sha256": "46f6f4c2812ea204d08f0c9e77b0b48a4a3a93aa7905e37f65e45ac259507ed6"
+  },
+  {
+    "dataset": "BSC",
+    "name": "bn_all_train.tsv",
+    "sha256": "7145df688da80350c6f45d323c926113af015bde6d7b447adc0b0662ed4941b3"
+  },
+  {
+    "dataset": "BSC",
+    "name": "bn_all_dev.tsv",
+    "sha256": "09ab627bf441a0b7b79a85f7ccfdf9b58a2ff2cb7789454d3231f55fbc9d8ba7"
+  },
+  {
+    "dataset": "BSC",
+    "name": "bn_all_test.tsv",
+    "sha256": "026312959483a947371268b28c486a9cf46900627e068701aed317a79b6e490b"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "complete": true,
+  "timed_calls": 43200,
+  "prediction_checks": 432,
+  "reference_timed_calls_verified": 172800,
+  "reference_table_values_reproduced": 112,
+  "original_core_environment_matches": true,
+  "python_full_build_string_matches": false,
+  "source_artifacts_unchanged": true,
+  "scope": "No retraining or alteration of old timing results; new paired neural timing arm"
+}

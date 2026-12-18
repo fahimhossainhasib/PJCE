@@ -1,0 +1,553 @@
+{
+  "reused_unchanged_theta_jobs": [
+    {
+      "path": "tuning/sentnob/tfidf/M/1/0.1",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/sentnob/tfidf/M/1/0.1",
+      "metrics_sha256": "8785980d6d7a059943c91c74b25a2e71bc87170d743abdd2f9a9db9f99648ca1"
+    },
+    {
+      "path": "tuning/sentnob/tfidf/M/1/0.5",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/sentnob/tfidf/M/1/0.5",
+      "metrics_sha256": "ad034df3c646fb917024e34e919ccab0b639cbbfab1623e0c0c9fdcd656f1264"
+    },
+    {
+      "path": "tuning/sentnob/tfidf/M/1/0.75",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/sentnob/tfidf/M/1/0.75",
+      "metrics_sha256": "638fd17a669e9a4a03f631f12efae2f39e0426676b35425c55ce22dbb006948f"
+    },
+    {
+      "path": "tuning/sentnob/tfidf/M/1/1.0",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/sentnob/tfidf/M/1/1.0",
+      "metrics_sha256": "639336d814f8fc683801172990969829ed1ff2e53eb6bdcd53b3681d2b05fcbc"
+    },
+    {
+      "path": "tuning/sentnob/tfidf/M/42/0.1",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/sentnob/tfidf/M/42/0.1",
+      "metrics_sha256": "aed1ae4a1d5806af84108766d6e6f1e23bc8b4065037657faac89f9c6463b8c8"
+    },
+    {
+      "path": "tuning/sentnob/tfidf/M/42/0.5",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/sentnob/tfidf/M/42/0.5",
+      "metrics_sha256": "80baee51a5329527b45c82405f1727272cdd2b60bbc91d72f2d2b8a192a9a332"
+    },
+    {
+      "path": "tuning/sentnob/tfidf/M/42/0.75",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/sentnob/tfidf/M/42/0.75",
+      "metrics_sha256": "56f10c2358836661f609b6d82c7bfad76781c8be93e325ec8a4ae8c17930e4ee"
+    },
+    {
+      "path": "tuning/sentnob/tfidf/M/42/1.0",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/sentnob/tfidf/M/42/1.0",
+      "metrics_sha256": "df5293358578b83b400c60965db513d5d063cf45b9aa869e52adcf7a2b87fef7"
+    },
+    {
+      "path": "tuning/sentnob/tfidf/M/2026/0.1",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/sentnob/tfidf/M/2026/0.1",
+      "metrics_sha256": "c9016143ab55be1ffc434c249bc77189c61f325e69cb2a21cec85df365a743d9"
+    },
+    {
+      "path": "tuning/sentnob/tfidf/M/2026/0.5",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/sentnob/tfidf/M/2026/0.5",
+      "metrics_sha256": "ad2dbb0b8b73b8a17fe04dcdfa754d4088fc51239c66a56112fce184bdf8e824"
+    },
+    {
+      "path": "tuning/sentnob/tfidf/M/2026/0.75",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/sentnob/tfidf/M/2026/0.75",
+      "metrics_sha256": "8b313668f34246d8b17d89042b4747bc8768c9779545ddedbc1e204cf1326ac4"
+    },
+    {
+      "path": "tuning/sentnob/tfidf/M/2026/1.0",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/sentnob/tfidf/M/2026/1.0",
+      "metrics_sha256": "c1bbe7246f8f92af203ef4f2e04fd97ab2329d065a82273eaead3ef5a76a0cf7"
+    },
+    {
+      "path": "tuning/sentnob/tfidf/C/1/0.1",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/sentnob/tfidf/C/1/0.1",
+      "metrics_sha256": "4a49331c6b97d3b8fa4a45171f7500535c7e1e7e0de804c32b0edd1d1a05c535"
+    },
+    {
+      "path": "tuning/sentnob/tfidf/C/1/0.5",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/sentnob/tfidf/C/1/0.5",
+      "metrics_sha256": "b49293dad0f857490a04205462821eddd149190517531aa1f59f567d389dd5b6"
+    },
+    {
+      "path": "tuning/sentnob/tfidf/C/1/0.75",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/sentnob/tfidf/C/1/0.75",
+      "metrics_sha256": "cb13f57a50b2ed66a000ac9af58b469127d8e012457bbd91c339da1a21802c93"
+    },
+    {
+      "path": "tuning/sentnob/tfidf/C/1/1.0",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/sentnob/tfidf/C/1/1.0",
+      "metrics_sha256": "093bcc9b55bd3d5eedb89ce4e0336598ab6b083e74ac64aec4aad03f0c3ee81d"
+    },
+    {
+      "path": "tuning/sentnob/tfidf/C/42/0.1",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/sentnob/tfidf/C/42/0.1",
+      "metrics_sha256": "9c63f37f08d79053435b52d5b2c7a063eb9b8a756bddac6bfaab8ae7b44cff2a"
+    },
+    {
+      "path": "tuning/sentnob/tfidf/C/42/0.5",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/sentnob/tfidf/C/42/0.5",
+      "metrics_sha256": "887a1191af4d299a6dcdad6bf337dfac69ddf68ac41ef1e66bb1f3f6722e73e6"
+    },
+    {
+      "path": "tuning/sentnob/tfidf/C/42/0.75",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/sentnob/tfidf/C/42/0.75",
+      "metrics_sha256": "c66f288b2ffb7537c47961733b84f298e3aabb24185db3e137b716145fa4d865"
+    },
+    {
+      "path": "tuning/sentnob/tfidf/C/42/1.0",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/sentnob/tfidf/C/42/1.0",
+      "metrics_sha256": "0a75b31dc49d6afe90f07b2db2a1b8bbae9cd67a4476d343e845a9a2362012ae"
+    },
+    {
+      "path": "tuning/sentnob/tfidf/C/2026/0.1",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/sentnob/tfidf/C/2026/0.1",
+      "metrics_sha256": "99e265d20f051d4df9183862c80992f69886ba75b20de6149683ca40b0e5a799"
+    },
+    {
+      "path": "tuning/sentnob/tfidf/C/2026/0.5",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/sentnob/tfidf/C/2026/0.5",
+      "metrics_sha256": "e614e676f82e2db0625ef84cd5a9c16bec5dcbbc3f34c1dda49394f22d93280b"
+    },
+    {
+      "path": "tuning/sentnob/tfidf/C/2026/0.75",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/sentnob/tfidf/C/2026/0.75",
+      "metrics_sha256": "7a4bb666636b2971de0f8cb83cc7eac708862eb3235cea5ff7956f4e3ca52b79"
+    },
+    {
+      "path": "tuning/sentnob/tfidf/C/2026/1.0",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/sentnob/tfidf/C/2026/1.0",
+      "metrics_sha256": "a56820e48e16136c06764dcb25787cc530dd2dd79512666f99c9c3da77b1b2fd"
+    },
+    {
+      "path": "tuning/sentnob/meanpool/M/1/0.1",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/sentnob/meanpool/M/1/0.1",
+      "metrics_sha256": "72b732276a89f3b078e537849c33599b9c977237ffb02315e421db16da1c76fe"
+    },
+    {
+      "path": "tuning/sentnob/meanpool/M/1/0.5",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/sentnob/meanpool/M/1/0.5",
+      "metrics_sha256": "39990cd607a240e0ad778d5bac5a1cb3ee3d95ff81b6b05127dc715270b4a029"
+    },
+    {
+      "path": "tuning/sentnob/meanpool/M/1/0.75",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/sentnob/meanpool/M/1/0.75",
+      "metrics_sha256": "fd2b06dff1fe41855501cb810c76c9d6ca6c5db1fb3b54945c47e1b28064f83c"
+    },
+    {
+      "path": "tuning/sentnob/meanpool/M/1/1.0",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/sentnob/meanpool/M/1/1.0",
+      "metrics_sha256": "5ecaadeee05b8be7a3304e4195f762330e3d3fb94cc7acbd1701a2db9da72582"
+    },
+    {
+      "path": "tuning/sentnob/meanpool/M/42/0.1",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/sentnob/meanpool/M/42/0.1",
+      "metrics_sha256": "68d65d127281f62e0effab8b77c065d3221b50e86f77bc1ed546b6d695b3a3fd"
+    },
+    {
+      "path": "tuning/sentnob/meanpool/M/42/0.5",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/sentnob/meanpool/M/42/0.5",
+      "metrics_sha256": "3207ac46775ca506e5424db62bc77740f98329ebd20dc49981faa92a0315bc4d"
+    },
+    {
+      "path": "tuning/sentnob/meanpool/M/42/0.75",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/sentnob/meanpool/M/42/0.75",
+      "metrics_sha256": "8a9179342232cd2438ac53e8143372f123bfd87f2fe494e6e433a75afeb0a732"
+    },
+    {
+      "path": "tuning/sentnob/meanpool/M/42/1.0",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/sentnob/meanpool/M/42/1.0",
+      "metrics_sha256": "96fbc5d076637fe00f3a6bbf592918ad2a072723b5d8b29646064a61f934f615"
+    },
+    {
+      "path": "tuning/sentnob/meanpool/M/2026/0.1",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/sentnob/meanpool/M/2026/0.1",
+      "metrics_sha256": "f45db8797b89348eda17b3d60f6675e7e51a91bc3793a2616a4bbadb11bc3f65"
+    },
+    {
+      "path": "tuning/sentnob/meanpool/M/2026/0.5",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/sentnob/meanpool/M/2026/0.5",
+      "metrics_sha256": "7ba378c8afb46e6e874a303b35a50c9e3bb8c649eea444b6f6a7c0829e0417e7"
+    },
+    {
+      "path": "tuning/sentnob/meanpool/M/2026/0.75",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/sentnob/meanpool/M/2026/0.75",
+      "metrics_sha256": "cd9d90d585ee0498deb2cc523421f05469cc019ebbf5a98c299516ba9238180a"
+    },
+    {
+      "path": "tuning/sentnob/meanpool/M/2026/1.0",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/sentnob/meanpool/M/2026/1.0",
+      "metrics_sha256": "2059bf3ac75930a05c086c25dd130b77500b3956c88b47bfc5c7f54e2ee899d4"
+    },
+    {
+      "path": "tuning/sentnob/meanpool/C/1/0.1",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/sentnob/meanpool/C/1/0.1",
+      "metrics_sha256": "ca093a32a957f5adea8e5bd6300e4bd0810a79f91bb2563087d4e2df42d83aba"
+    },
+    {
+      "path": "tuning/sentnob/meanpool/C/1/0.5",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/sentnob/meanpool/C/1/0.5",
+      "metrics_sha256": "9a57b14868493783a3fda12973eec29b8c631605aace8dcc841d8c1b3cbb6934"
+    },
+    {
+      "path": "tuning/sentnob/meanpool/C/1/0.75",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/sentnob/meanpool/C/1/0.75",
+      "metrics_sha256": "4a88e23ef20c2467d519f9a4d0f091d8e5405c52a8fc52b19d7263243208b7b7"
+    },
+    {
+      "path": "tuning/sentnob/meanpool/C/1/1.0",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/sentnob/meanpool/C/1/1.0",
+      "metrics_sha256": "da1fec4afb0ccd29900c592ebef2a8e56ed2fe3a8230e7a238594fd9574a9a70"
+    },
+    {
+      "path": "tuning/sentnob/meanpool/C/42/0.1",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/sentnob/meanpool/C/42/0.1",
+      "metrics_sha256": "3ff716dc5ac3fd165ea3b2bbd78eaf9ac8ed74875d727055b4f48925113ce776"
+    },
+    {
+      "path": "tuning/sentnob/meanpool/C/42/0.5",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/sentnob/meanpool/C/42/0.5",
+      "metrics_sha256": "28b2b4bd644822ae29afbe619dcab9ae39d12974c8d5d61948e9c71d35cbac9c"
+    },
+    {
+      "path": "tuning/sentnob/meanpool/C/42/0.75",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/sentnob/meanpool/C/42/0.75",
+      "metrics_sha256": "b4ddedf1126194f43adcb0e7c4de64349b3e57bf9f74f938594faaf0da05747c"
+    },
+    {
+      "path": "tuning/sentnob/meanpool/C/42/1.0",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/sentnob/meanpool/C/42/1.0",
+      "metrics_sha256": "0afcecd0cd147712389bf06ca64012dc16850a6ae3f3a23c4c204e27f1eb854b"
+    },
+    {
+      "path": "tuning/sentnob/meanpool/C/2026/0.1",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/sentnob/meanpool/C/2026/0.1",
+      "metrics_sha256": "ffcb20807364b6de64f06f62919c68d7e1328476107055d265fb1d00b4cd1b9d"
+    },
+    {
+      "path": "tuning/sentnob/meanpool/C/2026/0.5",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/sentnob/meanpool/C/2026/0.5",
+      "metrics_sha256": "2e6b79d5a982bcdecf89037ad7b0f10167ee354d9f111133a392addd5e7700ad"
+    },
+    {
+      "path": "tuning/sentnob/meanpool/C/2026/0.75",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/sentnob/meanpool/C/2026/0.75",
+      "metrics_sha256": "ccd84f87114314e3cdb334ceb62de6349de30581814cbc503e9fa4921c413a15"
+    },
+    {
+      "path": "tuning/sentnob/meanpool/C/2026/1.0",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/sentnob/meanpool/C/2026/1.0",
+      "metrics_sha256": "200cf795c40b0490191062f24c04fde4100cd8d58b107c4973f931aae9b50883"
+    },
+    {
+      "path": "tuning/BSC/tfidf/M/1/0.1",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/BSC/tfidf/M/1/0.1",
+      "metrics_sha256": "7a2f0654a5e5ad24291be788ac5c74580e3959264cc98836857ba16fba482f02"
+    },
+    {
+      "path": "tuning/BSC/tfidf/M/1/0.5",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/BSC/tfidf/M/1/0.5",
+      "metrics_sha256": "17fe462a032be5d2caf75586a2931570f597ba5d25da3c88ba7ccbdb4ba85ed6"
+    },
+    {
+      "path": "tuning/BSC/tfidf/M/1/0.75",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/BSC/tfidf/M/1/0.75",
+      "metrics_sha256": "457e3eae0ae38adaf2387f17318f83f8a87777839c22ef76c9c9945d77db2db3"
+    },
+    {
+      "path": "tuning/BSC/tfidf/M/1/1.0",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/BSC/tfidf/M/1/1.0",
+      "metrics_sha256": "4940ce8ab7c71b801e6f5cb4e5f0ddec38d99bb05f1fe0959c42c158d71b62dc"
+    },
+    {
+      "path": "tuning/BSC/tfidf/M/42/0.1",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/BSC/tfidf/M/42/0.1",
+      "metrics_sha256": "6242b423ddbff00a4e6dfc310b6da765cb38fc59b88ae556a9acddcfa517cb63"
+    },
+    {
+      "path": "tuning/BSC/tfidf/M/42/0.5",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/BSC/tfidf/M/42/0.5",
+      "metrics_sha256": "fcdc18be2127680321cd1d65a667f41f24dfd197c36c4bd9e458a35087f05712"
+    },
+    {
+      "path": "tuning/BSC/tfidf/M/42/0.75",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/BSC/tfidf/M/42/0.75",
+      "metrics_sha256": "6b409d443959c7955d96f5f54b856596a6b9dd10c62b0756a26d359c36752618"
+    },
+    {
+      "path": "tuning/BSC/tfidf/M/42/1.0",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/BSC/tfidf/M/42/1.0",
+      "metrics_sha256": "e0235dc0c0c5b78004ff573b744db7edb17435512b5f25da295f4cb000a5abcc"
+    },
+    {
+      "path": "tuning/BSC/tfidf/M/2026/0.1",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/BSC/tfidf/M/2026/0.1",
+      "metrics_sha256": "2b3f1f757ba6077f65426f815738b4fbfd8e99adf984c9cede3f6103ecae6abb"
+    },
+    {
+      "path": "tuning/BSC/tfidf/M/2026/0.5",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/BSC/tfidf/M/2026/0.5",
+      "metrics_sha256": "7bfdc7061a8d66f8bbc35758827ef3d5a8eb0b64835bbf137ff5fb5dc234401d"
+    },
+    {
+      "path": "tuning/BSC/tfidf/M/2026/0.75",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/BSC/tfidf/M/2026/0.75",
+      "metrics_sha256": "36777b16d9c2c03329b2fbcfc8c8a0cfbd1607b98fb3eb99d32de0d7b7c50a67"
+    },
+    {
+      "path": "tuning/BSC/tfidf/M/2026/1.0",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/BSC/tfidf/M/2026/1.0",
+      "metrics_sha256": "3b7719cd9107cc03ff89be8f99098c5fa869816bd5672eae6f55f040bcaf2b33"
+    },
+    {
+      "path": "tuning/BSC/tfidf/C/1/0.1",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/BSC/tfidf/C/1/0.1",
+      "metrics_sha256": "e6f3efc6104e3e86aa66338839e25a72ec5c4c0e21ce0b04c9a4f8db9f92fdb9"
+    },
+    {
+      "path": "tuning/BSC/tfidf/C/1/0.5",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/BSC/tfidf/C/1/0.5",
+      "metrics_sha256": "49ff30098f52f5630d40624026e682700f409f555c071ce56a4bcea39d87fec8"
+    },
+    {
+      "path": "tuning/BSC/tfidf/C/1/0.75",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/BSC/tfidf/C/1/0.75",
+      "metrics_sha256": "c00cf897ce3178f3925a8bceac1dc917c209d405284824acfe286c7524d92529"
+    },
+    {
+      "path": "tuning/BSC/tfidf/C/1/1.0",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/BSC/tfidf/C/1/1.0",
+      "metrics_sha256": "9bb9966807899888b2288d4a18deea74606d14df1020de6035f5cce9d633fcc9"
+    },
+    {
+      "path": "tuning/BSC/tfidf/C/42/0.1",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/BSC/tfidf/C/42/0.1",
+      "metrics_sha256": "7948e401799feb2704fce539dfb3c9077a36d8d252f7d2fff1a35b5ace09f5de"
+    },
+    {
+      "path": "tuning/BSC/tfidf/C/42/0.5",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/BSC/tfidf/C/42/0.5",
+      "metrics_sha256": "19b83d2c3b991da913e3f4b3b742fd219fa8addb824c53fbf9fa991257dabf33"
+    },
+    {
+      "path": "tuning/BSC/tfidf/C/42/0.75",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/BSC/tfidf/C/42/0.75",
+      "metrics_sha256": "ca704b7fcf94afcd4880af1e03f0ec11eed4bc7f6fed58b19dee10d29212dd24"
+    },
+    {
+      "path": "tuning/BSC/tfidf/C/42/1.0",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/BSC/tfidf/C/42/1.0",
+      "metrics_sha256": "38ce395c1933b29f171106a2fabfe1afb2c2e0daeac6df57fa7bb5574dc576ee"
+    },
+    {
+      "path": "tuning/BSC/tfidf/C/2026/0.1",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/BSC/tfidf/C/2026/0.1",
+      "metrics_sha256": "631e34e8ea9a010d4089aca440d44661684b77a958ff396af8d430e56e256e5b"
+    },
+    {
+      "path": "tuning/BSC/tfidf/C/2026/0.5",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/BSC/tfidf/C/2026/0.5",
+      "metrics_sha256": "d19684c09abba97edaca324db0b155dc6efdeb63ae9ceef92a8c8ae27d7585c3"
+    },
+    {
+      "path": "tuning/BSC/tfidf/C/2026/0.75",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/BSC/tfidf/C/2026/0.75",
+      "metrics_sha256": "75b77250a016b3ac375eedaffd1c3b551d8125d8e47ab83ca40baf1a61fe2e41"
+    },
+    {
+      "path": "tuning/BSC/tfidf/C/2026/1.0",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/BSC/tfidf/C/2026/1.0",
+      "metrics_sha256": "4eec33d502a738779fe8c81f2e19d6ba5e0811f97131e54ae876396ae24701bd"
+    },
+    {
+      "path": "tuning/BSC/meanpool/M/1/0.1",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/BSC/meanpool/M/1/0.1",
+      "metrics_sha256": "00a979ab3b464ce8314b8a5119b8c2e9585d09a1dc438ed333e46f0b8cecc4e2"
+    },
+    {
+      "path": "tuning/BSC/meanpool/M/1/0.5",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/BSC/meanpool/M/1/0.5",
+      "metrics_sha256": "c94622eceea25d73e4736396baebf1d41f26a45a1d674dd17861f894db73e9b2"
+    },
+    {
+      "path": "tuning/BSC/meanpool/M/1/0.75",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/BSC/meanpool/M/1/0.75",
+      "metrics_sha256": "6779369d24facb0ed01d7ac78adae6b155707c16e1e8170ee02acb26990aee1b"
+    },
+    {
+      "path": "tuning/BSC/meanpool/M/1/1.0",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/BSC/meanpool/M/1/1.0",
+      "metrics_sha256": "3ddcea02fbf45cca1cda2e561d40d8f249504b1cb7704e81d912c4a0260ccbe0"
+    },
+    {
+      "path": "tuning/BSC/meanpool/M/42/0.1",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/BSC/meanpool/M/42/0.1",
+      "metrics_sha256": "523415c0687ededbff2ecf81b6c12876c12b974505dc213aba2828662cdec14b"
+    },
+    {
+      "path": "tuning/BSC/meanpool/M/42/0.5",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/BSC/meanpool/M/42/0.5",
+      "metrics_sha256": "bde75ab6e50609716866ca3393ea748dba76508870fee3edb9919c39c73b2e71"
+    },
+    {
+      "path": "tuning/BSC/meanpool/M/42/0.75",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/BSC/meanpool/M/42/0.75",
+      "metrics_sha256": "4af2dc5e3c7f7a35ab1d8408fa305d36691a0c5050c487b0ee549f99f730de9d"
+    },
+    {
+      "path": "tuning/BSC/meanpool/M/42/1.0",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/BSC/meanpool/M/42/1.0",
+      "metrics_sha256": "81152bcf356857eb18cbfa04070595153867e59f40907becaac2508a1956ce06"
+    },
+    {
+      "path": "tuning/BSC/meanpool/M/2026/0.1",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/BSC/meanpool/M/2026/0.1",
+      "metrics_sha256": "d4dd576cbadd8dc28876553d3ec916112413a15de855697c6957a91d0843a424"
+    },
+    {
+      "path": "tuning/BSC/meanpool/M/2026/0.5",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/BSC/meanpool/M/2026/0.5",
+      "metrics_sha256": "8ef0dfc3fa4ff998343667fb250e6afe787faf47678505702a7e79dfef9e4bad"
+    },
+    {
+      "path": "tuning/BSC/meanpool/M/2026/0.75",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/BSC/meanpool/M/2026/0.75",
+      "metrics_sha256": "54978560b4f010a0cd2ec05f981c457b9f8bb7f7264f2b84569f9b9ec372a9a0"
+    },
+    {
+      "path": "tuning/BSC/meanpool/M/2026/1.0",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/BSC/meanpool/M/2026/1.0",
+      "metrics_sha256": "c3d9569dbd606081b7a40dc6db77672da0f161a04a7561c98bfab0e1733b5b3d"
+    },
+    {
+      "path": "tuning/BSC/meanpool/C/1/0.1",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/BSC/meanpool/C/1/0.1",
+      "metrics_sha256": "727e313e1b7136e603de5ae846f4f7aa503089527e46440477c6bb4cde12cd36"
+    },
+    {
+      "path": "tuning/BSC/meanpool/C/1/0.5",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/BSC/meanpool/C/1/0.5",
+      "metrics_sha256": "184334dc9252f45f2d19235d52cd6ba4ef4be06ef8fe02de0f0781bacde391f1"
+    },
+    {
+      "path": "tuning/BSC/meanpool/C/1/0.75",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/BSC/meanpool/C/1/0.75",
+      "metrics_sha256": "d67ec8ae467312b1388e298b378240ab5870ae9ef24028cba2cc8c527284f363"
+    },
+    {
+      "path": "tuning/BSC/meanpool/C/1/1.0",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/BSC/meanpool/C/1/1.0",
+      "metrics_sha256": "d44a39b6e0f3e372d1c0e91ea758132085124891f41da475d45246735e37f6a8"
+    },
+    {
+      "path": "tuning/BSC/meanpool/C/42/0.1",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/BSC/meanpool/C/42/0.1",
+      "metrics_sha256": "3b18d28b9f5281c6b12ae24a346848ece12be7ad4ba69d9b15a6f07c93ff56b4"
+    },
+    {
+      "path": "tuning/BSC/meanpool/C/42/0.5",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/BSC/meanpool/C/42/0.5",
+      "metrics_sha256": "53896eb78b7c4ca748bff3dc249262e1ba976e83d1d34bfe12884829f58d35e6"
+    },
+    {
+      "path": "tuning/BSC/meanpool/C/42/0.75",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/BSC/meanpool/C/42/0.75",
+      "metrics_sha256": "10a4d45bfc0da6f8dc7189e55fa68543c975d7b6ba64fc3e30e3f7bf739dc717"
+    },
+    {
+      "path": "tuning/BSC/meanpool/C/42/1.0",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/BSC/meanpool/C/42/1.0",
+      "metrics_sha256": "808b201bcd86cfa3e07fe385841f9311c243e65bcda1399ce84c1d48ecdd21e1"
+    },
+    {
+      "path": "tuning/BSC/meanpool/C/2026/0.1",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/BSC/meanpool/C/2026/0.1",
+      "metrics_sha256": "0042c5043c0b5c7a115a8f7168376a103e5cc9549bf3ef84b6f108c5df67e245"
+    },
+    {
+      "path": "tuning/BSC/meanpool/C/2026/0.5",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/BSC/meanpool/C/2026/0.5",
+      "metrics_sha256": "fdcbf0d6fca32ce0b8c0bab3c1d63af78a5428b246e72a1dec664cca4acf42b6"
+    },
+    {
+      "path": "tuning/BSC/meanpool/C/2026/0.75",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/BSC/meanpool/C/2026/0.75",
+      "metrics_sha256": "feed1c8d8d15137cbfe215db754d214fd96a9d9b56e67dd7ce9647cee95099c4"
+    },
+    {
+      "path": "tuning/BSC/meanpool/C/2026/1.0",
+      "source": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/tuning/BSC/meanpool/C/2026/1.0",
+      "metrics_sha256": "9f89175327f159c74581ea2f984878e0f63f4aee0ed99e636d5ca73ba19765cf"
+    }
+  ],
+  "new_theta": 0.25,
+  "replaced_theta": 0.27,
+  "reason": "Unchanged grid cells reuse exact completed results; 24 new theta jobs evaluate all five mu values. Selection recomputed from validation only.",
+  "original_selection": [
+    {
+      "dataset": "sentnob",
+      "representation": "tfidf",
+      "variant": "M",
+      "theta": 0.5,
+      "mu": 0.8,
+      "validation_macro_f1": 0.672834783418529
+    },
+    {
+      "dataset": "sentnob",
+      "representation": "tfidf",
+      "variant": "C",
+      "theta": 1.0,
+      "mu": 0.8,
+      "validation_macro_f1": 0.6723254257757771
+    },
+    {
+      "dataset": "sentnob",
+      "representation": "meanpool",
+      "variant": "M",
+      "theta": 1.0,
+      "mu": 0.8,
+      "validation_macro_f1": 0.6761138588902051
+    },
+    {
+      "dataset": "sentnob",
+      "representation": "meanpool",
+      "variant": "C",
+      "theta": 1.0,
+      "mu": 0.8,
+      "validation_macro_f1": 0.6766349186675717
+    },
+    {
+      "dataset": "BSC",
+      "representation": "tfidf",
+      "variant": "M",
+      "theta": 0.5,
+      "mu": 0.8,
+      "validation_macro_f1": 0.7701305348278445
+    },
+    {
+      "dataset": "BSC",
+      "representation": "tfidf",
+      "variant": "C",
+      "theta": 0.5,
+      "mu": 0.95,
+      "validation_macro_f1": 0.7729416485248112
+    },
+    {
+      "dataset": "BSC",
+      "representation": "meanpool",
+      "variant": "M",
+      "theta": 1.0,
+      "mu": 0.8,
+      "validation_macro_f1": 0.7759707370919712
+    },
+    {
+      "dataset": "BSC",
+      "representation": "meanpool",
+      "variant": "C",
+      "theta": 1.0,
+      "mu": 0.99,
+      "validation_macro_f1": 0.7765049868422742
+    }
+  ]
+}

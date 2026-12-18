@@ -1,0 +1,55 @@
+{
+  "platform": "Linux-6.8.0-79-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+  "numpy": "2.3.4",
+  "scipy": "1.16.2",
+  "sklearn": "1.7.2",
+  "pytorch": "2.9.0+cu128",
+  "pandas": "2.3.3",
+  "cpu": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+  "ram": "MemTotal:        7846696 kB",
+  "threadpools": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "filepath": "/home/fahim/Projects/MSC_Thesis/venv/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-8fb3d286.so",
+      "version": "0.3.30",
+      "threading_layer": "pthreads",
+      "architecture": "SkylakeX"
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "libgomp",
+      "filepath": "/home/fahim/Projects/MSC_Thesis/venv/lib/python3.12/site-packages/torch/lib/libgomp.so.1",
+      "version": null
+    },
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "filepath": "/home/fahim/Projects/MSC_Thesis/venv/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-b75cc656.so",
+      "version": "0.3.29.dev",
+      "threading_layer": "pthreads",
+      "architecture": "SkylakeX"
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "libgomp",
+      "filepath": "/home/fahim/Projects/MSC_Thesis/venv/lib/python3.12/site-packages/scikit_learn.libs/libgomp-a34b3233.so.1.0.0",
+      "version": null
+    }
+  ],
+  "torch_threads": 1,
+  "torch_interop_threads": 1,
+  "nice": 15,
+  "original_environment_core_matches": true,
+  "python_full_build_string_matches": false,
+  "original_python_build": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]"
+}

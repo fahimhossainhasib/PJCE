@@ -1,0 +1,79 @@
+{
+  "version": "1.0.0",
+  "expert_order": [
+    "banglabert",
+    "indicbertv2",
+    "xlmr",
+    "mbert"
+  ],
+  "expert_training_seeds": [
+    1,
+    42,
+    2026
+  ],
+  "model_seed": 42,
+  "activation": "SiLU",
+  "dropout": 0.1,
+  "optimizer": "AdamW",
+  "learning_rate": 0.0003,
+  "weight_decay": 0.0001,
+  "batch_size": 512,
+  "maximum_epochs": 50,
+  "patience": 10,
+  "minimum_improvement": 1e-05,
+  "gradient_clip": 5,
+  "inputs": 12,
+  "hidden_layers": 2,
+  "models": {
+    "pjce": {
+      "width": 250,
+      "outputs": 4,
+      "members": 6,
+      "parameters": 402024
+    },
+    "stacking": {
+      "width": 625,
+      "outputs": 3,
+      "members": 1,
+      "parameters": 401253
+    },
+    "global625": {
+      "width": 625,
+      "outputs": 4,
+      "members": 1,
+      "parameters": 401879
+    },
+    "binary_pairs": {
+      "width": 250,
+      "outputs": 2,
+      "members": 6,
+      "parameters": 399012
+    },
+    "global623": {
+      "width": 623,
+      "outputs": 4,
+      "members": 1,
+      "parameters": 399347
+    }
+  },
+  "outcome_order": [
+    "both_correct",
+    "first_only",
+    "second_only",
+    "both_wrong"
+  ],
+  "aggregation": "ordinary arithmetic mean of three correctness marginals per expert",
+  "selection": "lowest internal-validation loss with minimum improvement 1e-5",
+  "class_order": {
+    "sentnob": [
+      "neutral",
+      "positive",
+      "negative"
+    ],
+    "BSC": [
+      "negative",
+      "positive",
+      "neutral"
+    ]
+  }
+}

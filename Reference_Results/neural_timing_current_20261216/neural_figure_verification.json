@@ -1,0 +1,14 @@
+{
+  "source": "/home/fahim/Projects/oof/neural_timing_current_20261216/means.csv",
+  "source_sha256": "a46221d77fbc3a0b473ff05835193f046961909c721d375a5c753f1664ac8867",
+  "rows_plotted": 48,
+  "mean_and_variation": "Mean processing times only, exactly matching means.csv; no error bars",
+  "error_bars": false,
+  "files": [
+    "/home/fahim/Projects/oof/pjce_common_budget_20261204/final_2x250_90/figs/neural_processing_time.pdf",
+    "/home/fahim/Projects/oof/pjce_common_budget_20261204/final_2x250_90/figs/neural_processing_time.png"
+  ],
+  "existing_reference_figure_unchanged": true,
+  "y_axis": "logarithmic",
+  "styles": "black triangles PJCE; blue filled diamonds stacking; magenta dashed line with large open circles global correctness; true coordinates retained without offsets"
+}

@@ -1,0 +1,482 @@
+[
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/banglabert/fold0_manifest.json",
+    "sha256": "2ca467b39406f91d74c13a75bb1b61fdbb5722ff0a1e1dc9e69e967f912ce9ba"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/banglabert/fold0_oof_rows.csv",
+    "sha256": "a33e4b5ec06e259e5fac156de8ac6535db2490e762600dae776051f34587efee"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/banglabert/fold0_oof_regenerated_logits.npy",
+    "sha256": "0fc87037c71f2c214fcd14b8ef6079204196cdecbe4f4cfb80959a33bdabde33"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/banglabert/fold0_oof_mean.npy",
+    "sha256": "fa455601b206ebee65135a83726f07a48e56070372f4e051eb9cb3064793c055"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/banglabert/fold0_dev_rows.csv",
+    "sha256": "2f814d96390bf3caa5738e655d41a593e7e42e6fc0f0366a2f156b802d3efa12"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/banglabert/fold0_dev_regenerated_logits.npy",
+    "sha256": "10a08d5fa06d4aca93d197d6f14f5b1c586e5cb2da04e8439a912de5ae879b22"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/banglabert/fold0_dev_mean.npy",
+    "sha256": "788d3128f672994bb891b0621f0dc94b742b8d56c203c568e4a28a44080c21ef"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/banglabert/fold0_test_rows.csv",
+    "sha256": "00389d09205a364c9f41847e7ef98249e25fa3f5dcf54e91dad828ec07c3a128"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/banglabert/fold0_test_regenerated_logits.npy",
+    "sha256": "9906876793615a84dc2efe4db1a7853b06bd7116e7b98a5a1a277d6a7c431621"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/banglabert/fold0_test_mean.npy",
+    "sha256": "fc8b854a76af41fc5b994644390c74a303720888214a8c92101e0d9087ed6653"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/banglabert/fold1_manifest.json",
+    "sha256": "7260f6248d778790755a137bae6a74fdefdbdcf6ed5fde5b856ebec5c965e779"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/banglabert/fold1_oof_rows.csv",
+    "sha256": "f20e8c00f69ecb7bdcccb892c02e189c75b13dc730233fade0c596d766ddfeb5"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/banglabert/fold1_oof_regenerated_logits.npy",
+    "sha256": "768a534d05c022a057b43b07df1e2b4d08e084bb072506cdd22220134f610af9"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/banglabert/fold1_oof_mean.npy",
+    "sha256": "037548ca7b19f51fa163b458f41d6b2250dc3b841424b3c3c34151250034df89"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/banglabert/fold1_dev_rows.csv",
+    "sha256": "2f814d96390bf3caa5738e655d41a593e7e42e6fc0f0366a2f156b802d3efa12"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/banglabert/fold1_dev_regenerated_logits.npy",
+    "sha256": "8d04cad81de6d01451becb50dbec9398f773acaede992cbbe09b1f3ccb199ca4"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/banglabert/fold1_dev_mean.npy",
+    "sha256": "ed9c463816f51d577ad066cc58031c1779dd1f068448b8ba9b016ed919181d36"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/banglabert/fold1_test_rows.csv",
+    "sha256": "00389d09205a364c9f41847e7ef98249e25fa3f5dcf54e91dad828ec07c3a128"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/banglabert/fold1_test_regenerated_logits.npy",
+    "sha256": "e88abb24da1eeb3f08919457efc53b17424255c3b413e680275254bdf537775d"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/banglabert/fold1_test_mean.npy",
+    "sha256": "3cc56f836e54b72ca670e5d6a4663f64de5421a69ee44d982ee65e6ee66565ba"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/banglabert/fold2_manifest.json",
+    "sha256": "b8ea2072e350799d20fef3b6d199b8b133fc542802ea47168b02adf24b84b6da"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/banglabert/fold2_oof_rows.csv",
+    "sha256": "d4cbc5e29da89edead39bcafb649c11612f47f2d9879d6b539ad6501e4dc9cdf"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/banglabert/fold2_oof_regenerated_logits.npy",
+    "sha256": "95dcd6fa585951159096c1e200fc8724a4adb816cd30abaa58d44cecddb6a463"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/banglabert/fold2_oof_mean.npy",
+    "sha256": "ebe131703419742885e5cb199420df593f06514b766391d0bcf4070eb4eb7b4d"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/banglabert/fold2_dev_rows.csv",
+    "sha256": "2f814d96390bf3caa5738e655d41a593e7e42e6fc0f0366a2f156b802d3efa12"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/banglabert/fold2_dev_regenerated_logits.npy",
+    "sha256": "90d346ce248b58a52727f613f86a180dc28d4d669b77dc79a400a5758f01fc3d"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/banglabert/fold2_dev_mean.npy",
+    "sha256": "1571c1f06048385e5aad84beec59b729c083efe1b03df065e795788bba3f64cd"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/banglabert/fold2_test_rows.csv",
+    "sha256": "00389d09205a364c9f41847e7ef98249e25fa3f5dcf54e91dad828ec07c3a128"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/banglabert/fold2_test_regenerated_logits.npy",
+    "sha256": "b9aa2966447967ba613a25850abba5b173fb19bdb26fbbf5b0cf7ae582adcdd0"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/banglabert/fold2_test_mean.npy",
+    "sha256": "05fefd09773c52e2e58cf5f2dd089e195819c7b82e68512f6d4bc1817b9d160e"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/indicbertv2/fold0_manifest.json",
+    "sha256": "24b54bdf19084bd0861f763f09c452ee5dea749b3d58bd05231190186b1f3ca7"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/indicbertv2/fold0_oof_rows.csv",
+    "sha256": "a33e4b5ec06e259e5fac156de8ac6535db2490e762600dae776051f34587efee"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/indicbertv2/fold0_oof_regenerated_logits.npy",
+    "sha256": "9e3d1970b36d3f2a372b05b86d052a93d8458ed223baf1064ccbedc4e096d18c"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/indicbertv2/fold0_oof_mean.npy",
+    "sha256": "48c21f683c9998fd83eb86e030f870094adef4f337cb40caa92f7891bfca6fea"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/indicbertv2/fold0_dev_rows.csv",
+    "sha256": "2f814d96390bf3caa5738e655d41a593e7e42e6fc0f0366a2f156b802d3efa12"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/indicbertv2/fold0_dev_regenerated_logits.npy",
+    "sha256": "7361b73d9249d7343b24551735b441ce440de3dc169d08c4ef713f537d1b4d35"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/indicbertv2/fold0_dev_mean.npy",
+    "sha256": "a3b734da20fd8c7fd8efedb6c700ec5c2b9f92306c9bc216c8a380d7fd785371"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/indicbertv2/fold0_test_rows.csv",
+    "sha256": "00389d09205a364c9f41847e7ef98249e25fa3f5dcf54e91dad828ec07c3a128"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/indicbertv2/fold0_test_regenerated_logits.npy",
+    "sha256": "2dc7f8bafff80953d3e9fc63ad5e8c2ea46302b8cf6008de13ce00ba9ed1299a"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/indicbertv2/fold0_test_mean.npy",
+    "sha256": "5d5a30252e729187d3bc0b884c74a1bef14c1ce0184a3d973fee0d05fbabc7af"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/indicbertv2/fold1_manifest.json",
+    "sha256": "c2a4c788969bca3ae0fbb43a334548be475dcfc47cb9dc42670a3ba2261b9471"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/indicbertv2/fold1_oof_rows.csv",
+    "sha256": "f20e8c00f69ecb7bdcccb892c02e189c75b13dc730233fade0c596d766ddfeb5"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/indicbertv2/fold1_oof_regenerated_logits.npy",
+    "sha256": "45104c63ca1af05404bb04cc1837a31fafbf0be8c249d6e5c8630bebec1b155a"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/indicbertv2/fold1_oof_mean.npy",
+    "sha256": "f843ccb34effcb053855cdfdbaf7844a4cb80992a14b9c6f62a60db5f67de0b6"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/indicbertv2/fold1_dev_rows.csv",
+    "sha256": "2f814d96390bf3caa5738e655d41a593e7e42e6fc0f0366a2f156b802d3efa12"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/indicbertv2/fold1_dev_regenerated_logits.npy",
+    "sha256": "ce5ec5a9b0012ca43d06b536b94c30c27b4be9cf2b18da908f301b8fe8b0039d"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/indicbertv2/fold1_dev_mean.npy",
+    "sha256": "f000b3adf3b608ad8ebb2bf2f5c2d1b45893a932cb400df4b945f61d7f5cb277"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/indicbertv2/fold1_test_rows.csv",
+    "sha256": "00389d09205a364c9f41847e7ef98249e25fa3f5dcf54e91dad828ec07c3a128"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/indicbertv2/fold1_test_regenerated_logits.npy",
+    "sha256": "ff47d7a489a45cb4451ac6fcb81cd6fd0dcf50b90d11bf79c1326c85a5b9f48a"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/indicbertv2/fold1_test_mean.npy",
+    "sha256": "1797498daa3688c7809c0689fdf4e109f64da0047a2021f68867945a5b5d83db"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/indicbertv2/fold2_manifest.json",
+    "sha256": "e1b881529e53116d570e237f4eb39a7199626f051398bcf783d7bcd3853ec369"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/indicbertv2/fold2_oof_rows.csv",
+    "sha256": "d4cbc5e29da89edead39bcafb649c11612f47f2d9879d6b539ad6501e4dc9cdf"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/indicbertv2/fold2_oof_regenerated_logits.npy",
+    "sha256": "740062f2a9df2f6932d7bcfe21f1b984d6bc6a9f37d7e5439cb361a3cf465c77"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/indicbertv2/fold2_oof_mean.npy",
+    "sha256": "2d87ba3f2b1304fe8ced0790a6de491b1c69612f2563011313f28e9eaf9b3aa3"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/indicbertv2/fold2_dev_rows.csv",
+    "sha256": "2f814d96390bf3caa5738e655d41a593e7e42e6fc0f0366a2f156b802d3efa12"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/indicbertv2/fold2_dev_regenerated_logits.npy",
+    "sha256": "73ae0a1cc39b7b8082cefc32d5235ebea3b040e38a1bd0a780561f36d3a98248"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/indicbertv2/fold2_dev_mean.npy",
+    "sha256": "72bb1cf64578a2385fa5e37a54e55d5fcec40e340f822d6cf02235aca50d635a"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/indicbertv2/fold2_test_rows.csv",
+    "sha256": "00389d09205a364c9f41847e7ef98249e25fa3f5dcf54e91dad828ec07c3a128"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/indicbertv2/fold2_test_regenerated_logits.npy",
+    "sha256": "10371f353187344f3e5ebdccfd477886932faf87bfb0df6dbdd22c788ad6fb09"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/indicbertv2/fold2_test_mean.npy",
+    "sha256": "15697d23aa350238d8f1d1a09972a7203d6a51f9c18e230309c6bb64c1cdea5c"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/xlmr/fold0_manifest.json",
+    "sha256": "86ee321d2b2e91bcbb0c16c8617909aeed9752594d445decd505eb68b01842cd"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/xlmr/fold0_oof_rows.csv",
+    "sha256": "a33e4b5ec06e259e5fac156de8ac6535db2490e762600dae776051f34587efee"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/xlmr/fold0_oof_regenerated_logits.npy",
+    "sha256": "0688290c1a2725abd933bff9b393e162fdceba4e8b25c03c38a24e7c827c1623"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/xlmr/fold0_oof_mean.npy",
+    "sha256": "b21dea3271026c7171897e62b38510f4d6033e3a188d5382d70e6d9286bda868"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/xlmr/fold0_dev_rows.csv",
+    "sha256": "2f814d96390bf3caa5738e655d41a593e7e42e6fc0f0366a2f156b802d3efa12"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/xlmr/fold0_dev_regenerated_logits.npy",
+    "sha256": "a70a09b9a45c7a3a0026273772609a1ecec569412a895714705eb7cfb7dacb60"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/xlmr/fold0_dev_mean.npy",
+    "sha256": "08ae867b9dffbd010e448044344d72e7a5e3967e63d557c2d3e63453baf56cbb"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/xlmr/fold0_test_rows.csv",
+    "sha256": "00389d09205a364c9f41847e7ef98249e25fa3f5dcf54e91dad828ec07c3a128"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/xlmr/fold0_test_regenerated_logits.npy",
+    "sha256": "bb42618f4b0759de89582e3652edc9978841c08826f0ae3b0541361f48d55f78"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/xlmr/fold0_test_mean.npy",
+    "sha256": "eb9104904591d139279b710256d65e60be36b427f186a654857789d397b08cf2"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/xlmr/fold1_manifest.json",
+    "sha256": "0cb7db71e060c7a973905116c37ce7d653b991ebf22a843b5dde4d78fb9230f3"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/xlmr/fold1_oof_rows.csv",
+    "sha256": "f20e8c00f69ecb7bdcccb892c02e189c75b13dc730233fade0c596d766ddfeb5"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/xlmr/fold1_oof_regenerated_logits.npy",
+    "sha256": "5c880ab55e550b4170196c162c89e42808ae2cb1713662594c79a02bec1a0bb4"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/xlmr/fold1_oof_mean.npy",
+    "sha256": "bf932ca1d0ef44eb8f7428ec43e9fbe325cb631373adbde751004d8236dca731"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/xlmr/fold1_dev_rows.csv",
+    "sha256": "2f814d96390bf3caa5738e655d41a593e7e42e6fc0f0366a2f156b802d3efa12"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/xlmr/fold1_dev_regenerated_logits.npy",
+    "sha256": "ce8b4d8576736b1800900caa616028a1c70ae61ff2957f1ba3735131b1796e61"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/xlmr/fold1_dev_mean.npy",
+    "sha256": "010e03367ddc727cd5df7c62a6f393343e3d25ff2e51aecfd9d43c863aca5094"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/xlmr/fold1_test_rows.csv",
+    "sha256": "00389d09205a364c9f41847e7ef98249e25fa3f5dcf54e91dad828ec07c3a128"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/xlmr/fold1_test_regenerated_logits.npy",
+    "sha256": "4e2ba0ea0f0cd2be1a6037567c508e8c3b8e9457713192d7ef031d29d338db00"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/xlmr/fold1_test_mean.npy",
+    "sha256": "78a461427b519fa507d73325ad743a656fa3d42162aef2376b2b995377a45db2"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/xlmr/fold2_manifest.json",
+    "sha256": "406e676e82a98c53bfb0a5f8e08eeb386f446c76c79fcae0f7bdec2e27ecdfeb"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/xlmr/fold2_oof_rows.csv",
+    "sha256": "d4cbc5e29da89edead39bcafb649c11612f47f2d9879d6b539ad6501e4dc9cdf"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/xlmr/fold2_oof_regenerated_logits.npy",
+    "sha256": "5fded48071d0910bc2bf0269bdddfb1b3d4a6040d61af50a6db51a0cf88e121c"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/xlmr/fold2_oof_mean.npy",
+    "sha256": "6bcd65a65a94fad4bfb6a13db65f2cc3bae61ccb2a046b7e7e8e70e86935bc8b"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/xlmr/fold2_dev_rows.csv",
+    "sha256": "2f814d96390bf3caa5738e655d41a593e7e42e6fc0f0366a2f156b802d3efa12"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/xlmr/fold2_dev_regenerated_logits.npy",
+    "sha256": "d6e3571fe472f84a8bd284a03eb110af9360192a132a148065011c6408270d24"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/xlmr/fold2_dev_mean.npy",
+    "sha256": "dbcf29deaa61e83b7c9ca51e31bc906a2bcdcb087635207ddd6325cdbf29b18d"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/xlmr/fold2_test_rows.csv",
+    "sha256": "00389d09205a364c9f41847e7ef98249e25fa3f5dcf54e91dad828ec07c3a128"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/xlmr/fold2_test_regenerated_logits.npy",
+    "sha256": "8add4a422626d5465765e35e05299e091e7cbfdee6d7acf95a7919038980c29a"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/xlmr/fold2_test_mean.npy",
+    "sha256": "b41f8cc157d25ae13a4281b77dfa1932fb5caac021e2916020aee33d8912664b"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/mbert/fold0_manifest.json",
+    "sha256": "3c30d36f465cd6ce48e6865bb074b1aacf77a02818b723f4754d84846f26500e"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/mbert/fold0_oof_rows.csv",
+    "sha256": "a33e4b5ec06e259e5fac156de8ac6535db2490e762600dae776051f34587efee"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/mbert/fold0_oof_regenerated_logits.npy",
+    "sha256": "5a00f0acf3d6d4cc49a1a3c948994f3cce3a0dff2a74a107796e11314638f6b0"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/mbert/fold0_oof_mean.npy",
+    "sha256": "9d1d82acfa19f68527041bb0307f25eee3b918122730d0bfbda018362690b53b"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/mbert/fold0_dev_rows.csv",
+    "sha256": "2f814d96390bf3caa5738e655d41a593e7e42e6fc0f0366a2f156b802d3efa12"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/mbert/fold0_dev_regenerated_logits.npy",
+    "sha256": "a572a6ec0f451c294fcaa5bb3d63442e701fd830fda892ef249f93988957b4b4"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/mbert/fold0_dev_mean.npy",
+    "sha256": "57d93269c9dcf110fb51c5793c602ec3d402cf3162621bc1eeb01d411dc5d921"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/mbert/fold0_test_rows.csv",
+    "sha256": "00389d09205a364c9f41847e7ef98249e25fa3f5dcf54e91dad828ec07c3a128"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/mbert/fold0_test_regenerated_logits.npy",
+    "sha256": "cfc120e172a718a92abde4f6e8886f97f97e9b35956f65b10926fb4ab35e790b"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/mbert/fold0_test_mean.npy",
+    "sha256": "7a85db946c72acb77db6c0602aac36ec9caa984e8940d2290242aba62bef8da5"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/mbert/fold1_manifest.json",
+    "sha256": "13dda3d41b5658834f5c12f99a2d7113eea53459e9e08c15202bf8e771ba1277"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/mbert/fold1_oof_rows.csv",
+    "sha256": "f20e8c00f69ecb7bdcccb892c02e189c75b13dc730233fade0c596d766ddfeb5"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/mbert/fold1_oof_regenerated_logits.npy",
+    "sha256": "521fa26048f09a93bb9907a486b05d0b2d90eb8a431171474bce9dcf116c4411"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/mbert/fold1_oof_mean.npy",
+    "sha256": "127a6ca49814e37b59ca7bf1643c7b3f510c8a1fd4438d4ef7b6794b100426e3"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/mbert/fold1_dev_rows.csv",
+    "sha256": "2f814d96390bf3caa5738e655d41a593e7e42e6fc0f0366a2f156b802d3efa12"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/mbert/fold1_dev_regenerated_logits.npy",
+    "sha256": "a03aecda315dab61e46e1e658bdeb29551a687e5dfd94efc665290b23e78fda0"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/mbert/fold1_dev_mean.npy",
+    "sha256": "dfff59b8369b3193d7be17e57819e29c8a6cac1b9d3acd33231f21bcd8b9f2e4"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/mbert/fold1_test_rows.csv",
+    "sha256": "00389d09205a364c9f41847e7ef98249e25fa3f5dcf54e91dad828ec07c3a128"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/mbert/fold1_test_regenerated_logits.npy",
+    "sha256": "f93cd0d57a0bb23690b24ead351eaea9df85c933fae07c19984ae6c6b714b5ba"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/mbert/fold1_test_mean.npy",
+    "sha256": "69e7726b0e79b92122a54650c1609f693ed6b4209c62ab19ee6119e0a50a7670"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/mbert/fold2_manifest.json",
+    "sha256": "3f882f9deaa2727e8647e01a8605379cdae6ae091337568d7976c4568006cd2b"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/mbert/fold2_oof_rows.csv",
+    "sha256": "d4cbc5e29da89edead39bcafb649c11612f47f2d9879d6b539ad6501e4dc9cdf"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/mbert/fold2_oof_regenerated_logits.npy",
+    "sha256": "44d0036d0cd066d47a14e26cd3d6f78d6a65af356f11af843b217bd0e67740a6"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/mbert/fold2_oof_mean.npy",
+    "sha256": "8c4baea41a2731e9061cd665a86c6bf661b58b3c95f9c88839516a2933151807"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/mbert/fold2_dev_rows.csv",
+    "sha256": "2f814d96390bf3caa5738e655d41a593e7e42e6fc0f0366a2f156b802d3efa12"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/mbert/fold2_dev_regenerated_logits.npy",
+    "sha256": "f040fbfb553f26da59210bf11090d5761f2df08006f74b95588737cc2bca9b4b"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/mbert/fold2_dev_mean.npy",
+    "sha256": "3453316dcc2fe866538fc2bd39e3385f87e702de1e18a6d95080f25174d6d1b9"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/mbert/fold2_test_rows.csv",
+    "sha256": "00389d09205a364c9f41847e7ef98249e25fa3f5dcf54e91dad828ec07c3a128"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/mbert/fold2_test_regenerated_logits.npy",
+    "sha256": "ca6b000e80573317db147949ac77fa6144a729ff17c7c2c34e8367c9120eb63f"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/five_seed_all_inputs/cache/1/mbert/fold2_test_mean.npy",
+    "sha256": "03df733d072ec84ee656c24efacdfcc5509da6269ed0447e0ca18032f3cb9a17"
+  }
+]

@@ -1,0 +1,97 @@
+{
+  "selection_file": "/home/fahim/Projects/oof/fhdes_internal_tuning_20261209/selection.json",
+  "parameters": [
+    {
+      "dataset": "sentnob",
+      "representation": "tfidf",
+      "variant": "M",
+      "theta": 0.5,
+      "mu": 0.8,
+      "validation_macro_f1": 0.672834783418529
+    },
+    {
+      "dataset": "sentnob",
+      "representation": "tfidf",
+      "variant": "C",
+      "theta": 1.0,
+      "mu": 0.8,
+      "validation_macro_f1": 0.6723254257757771
+    },
+    {
+      "dataset": "sentnob",
+      "representation": "meanpool",
+      "variant": "M",
+      "theta": 1.0,
+      "mu": 0.8,
+      "validation_macro_f1": 0.6761138588902051
+    },
+    {
+      "dataset": "sentnob",
+      "representation": "meanpool",
+      "variant": "C",
+      "theta": 1.0,
+      "mu": 0.8,
+      "validation_macro_f1": 0.6766349186675717
+    },
+    {
+      "dataset": "BSC",
+      "representation": "tfidf",
+      "variant": "M",
+      "theta": 0.5,
+      "mu": 0.8,
+      "validation_macro_f1": 0.7701305348278445
+    },
+    {
+      "dataset": "BSC",
+      "representation": "tfidf",
+      "variant": "C",
+      "theta": 0.5,
+      "mu": 0.95,
+      "validation_macro_f1": 0.7729416485248112
+    },
+    {
+      "dataset": "BSC",
+      "representation": "meanpool",
+      "variant": "M",
+      "theta": 1.0,
+      "mu": 0.8,
+      "validation_macro_f1": 0.7759707370919712
+    },
+    {
+      "dataset": "BSC",
+      "representation": "meanpool",
+      "variant": "C",
+      "theta": 1.0,
+      "mu": 0.99,
+      "validation_macro_f1": 0.7765049868422742
+    }
+  ],
+  "architecture": "PJCE six 12->250->250->4; ordinary correctness averaging",
+  "training_budget": 90,
+  "batch_sizes": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128
+  ],
+  "expert_seeds": [
+    1,
+    42,
+    2026
+  ],
+  "sessions": 3,
+  "warmups": 10,
+  "timed_repetitions": 100,
+  "cpu_threads": 1,
+  "query_selection": "same deterministic shuffled128 disagreement-text indices as original benchmark; no gold-label selection",
+  "scope": "same original timing boundaries: Transformer outputs through final three-set label; TF-IDF vectorization included; hidden extraction, training, loading, map construction and compilation excluded",
+  "new_measurements": "24 groups: FH-DES-M/C, both representations, both datasets, three seeds; each paired with PJCE; 115200 timed calls",
+  "retained_measurements": "12 original META-DES/PJCE reference groups from pjce_2x250_average_timing_fresh_20261207; 57600 timed calls; not rerun",
+  "aggregation": "same mean session medians within arm; PJCE mean six reference arms per seed (four new FH arms and two retained META arms); mean three seeds",
+  "verification": "same batch prediction checks, using newly selected-model predictions; rebuilt boundaries match selected-model audits",
+  "resources": "same original timing CPUquota100%, MemoryMax2300M, MemoryHigh1800M, swap512M, nice15"
+}

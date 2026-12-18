@@ -1,0 +1,3302 @@
+{
+  "format_version": 1,
+  "release_tag": "expert-outputs-v1",
+  "repository": "fahimhossainhasib/PJCE",
+  "contents": "Frozen expert logits, mean-pooled hidden vectors and aligned row metadata; no Transformer checkpoints.",
+  "archives": [
+    {
+      "dataset": "sentnob",
+      "seed": 1,
+      "name": "expert-outputs-sentnob-seed1.tar.gz",
+      "bytes": 132273095,
+      "sha256": "4ebfa4d1ea70618f21eb4014730115fc1004f4669b8e1c548f66896beca0c9a7",
+      "files": [
+        {
+          "path": "Outputs/experts/sentnob/1/banglabert/fold0/exports/oof_logits.npy",
+          "bytes": 50444,
+          "sha256": "0fc87037c71f2c214fcd14b8ef6079204196cdecbe4f4cfb80959a33bdabde33"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/banglabert/fold0/exports/oof_mean.npy",
+          "bytes": 6440576,
+          "sha256": "fa455601b206ebee65135a83726f07a48e56070372f4e051eb9cb3064793c055"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/banglabert/fold0/exports/oof_rows.csv",
+          "bytes": 907292,
+          "sha256": "a33e4b5ec06e259e5fac156de8ac6535db2490e762600dae776051f34587efee"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/banglabert/fold0/exports/dev_logits.npy",
+          "bytes": 18932,
+          "sha256": "10a08d5fa06d4aca93d197d6f14f5b1c586e5cb2da04e8439a912de5ae879b22"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/banglabert/fold0/exports/dev_mean.npy",
+          "bytes": 2407040,
+          "sha256": "788d3128f672994bb891b0621f0dc94b742b8d56c203c568e4a28a44080c21ef"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/banglabert/fold0/exports/dev_rows.csv",
+          "bytes": 351938,
+          "sha256": "2f814d96390bf3caa5738e655d41a593e7e42e6fc0f0366a2f156b802d3efa12"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/banglabert/fold0/exports/test_logits.npy",
+          "bytes": 19160,
+          "sha256": "9906876793615a84dc2efe4db1a7853b06bd7116e7b98a5a1a277d6a7c431621"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/banglabert/fold0/exports/test_mean.npy",
+          "bytes": 2436224,
+          "sha256": "fc8b854a76af41fc5b994644390c74a303720888214a8c92101e0d9087ed6653"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/banglabert/fold0/exports/test_rows.csv",
+          "bytes": 340418,
+          "sha256": "00389d09205a364c9f41847e7ef98249e25fa3f5dcf54e91dad828ec07c3a128"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/banglabert/fold1/exports/oof_logits.npy",
+          "bytes": 50444,
+          "sha256": "768a534d05c022a057b43b07df1e2b4d08e084bb072506cdd22220134f610af9"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/banglabert/fold1/exports/oof_mean.npy",
+          "bytes": 6440576,
+          "sha256": "037548ca7b19f51fa163b458f41d6b2250dc3b841424b3c3c34151250034df89"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/banglabert/fold1/exports/oof_rows.csv",
+          "bytes": 894958,
+          "sha256": "f20e8c00f69ecb7bdcccb892c02e189c75b13dc730233fade0c596d766ddfeb5"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/banglabert/fold1/exports/dev_logits.npy",
+          "bytes": 18932,
+          "sha256": "8d04cad81de6d01451becb50dbec9398f773acaede992cbbe09b1f3ccb199ca4"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/banglabert/fold1/exports/dev_mean.npy",
+          "bytes": 2407040,
+          "sha256": "ed9c463816f51d577ad066cc58031c1779dd1f068448b8ba9b016ed919181d36"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/banglabert/fold1/exports/dev_rows.csv",
+          "bytes": 351938,
+          "sha256": "2f814d96390bf3caa5738e655d41a593e7e42e6fc0f0366a2f156b802d3efa12"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/banglabert/fold1/exports/test_logits.npy",
+          "bytes": 19160,
+          "sha256": "e88abb24da1eeb3f08919457efc53b17424255c3b413e680275254bdf537775d"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/banglabert/fold1/exports/test_mean.npy",
+          "bytes": 2436224,
+          "sha256": "3cc56f836e54b72ca670e5d6a4663f64de5421a69ee44d982ee65e6ee66565ba"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/banglabert/fold1/exports/test_rows.csv",
+          "bytes": 340418,
+          "sha256": "00389d09205a364c9f41847e7ef98249e25fa3f5dcf54e91dad828ec07c3a128"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/banglabert/fold2/exports/oof_logits.npy",
+          "bytes": 50396,
+          "sha256": "95dcd6fa585951159096c1e200fc8724a4adb816cd30abaa58d44cecddb6a463"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/banglabert/fold2/exports/oof_mean.npy",
+          "bytes": 6434432,
+          "sha256": "ebe131703419742885e5cb199420df593f06514b766391d0bcf4070eb4eb7b4d"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/banglabert/fold2/exports/oof_rows.csv",
+          "bytes": 910788,
+          "sha256": "d4cbc5e29da89edead39bcafb649c11612f47f2d9879d6b539ad6501e4dc9cdf"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/banglabert/fold2/exports/dev_logits.npy",
+          "bytes": 18932,
+          "sha256": "90d346ce248b58a52727f613f86a180dc28d4d669b77dc79a400a5758f01fc3d"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/banglabert/fold2/exports/dev_mean.npy",
+          "bytes": 2407040,
+          "sha256": "1571c1f06048385e5aad84beec59b729c083efe1b03df065e795788bba3f64cd"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/banglabert/fold2/exports/dev_rows.csv",
+          "bytes": 351938,
+          "sha256": "2f814d96390bf3caa5738e655d41a593e7e42e6fc0f0366a2f156b802d3efa12"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/banglabert/fold2/exports/test_logits.npy",
+          "bytes": 19160,
+          "sha256": "b9aa2966447967ba613a25850abba5b173fb19bdb26fbbf5b0cf7ae582adcdd0"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/banglabert/fold2/exports/test_mean.npy",
+          "bytes": 2436224,
+          "sha256": "05fefd09773c52e2e58cf5f2dd089e195819c7b82e68512f6d4bc1817b9d160e"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/banglabert/fold2/exports/test_rows.csv",
+          "bytes": 340418,
+          "sha256": "00389d09205a364c9f41847e7ef98249e25fa3f5dcf54e91dad828ec07c3a128"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/indicbertv2/fold0/exports/oof_logits.npy",
+          "bytes": 50444,
+          "sha256": "9e3d1970b36d3f2a372b05b86d052a93d8458ed223baf1064ccbedc4e096d18c"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/indicbertv2/fold0/exports/oof_mean.npy",
+          "bytes": 6440576,
+          "sha256": "48c21f683c9998fd83eb86e030f870094adef4f337cb40caa92f7891bfca6fea"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/indicbertv2/fold0/exports/oof_rows.csv",
+          "bytes": 907292,
+          "sha256": "a33e4b5ec06e259e5fac156de8ac6535db2490e762600dae776051f34587efee"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/indicbertv2/fold0/exports/dev_logits.npy",
+          "bytes": 18932,
+          "sha256": "7361b73d9249d7343b24551735b441ce440de3dc169d08c4ef713f537d1b4d35"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/indicbertv2/fold0/exports/dev_mean.npy",
+          "bytes": 2407040,
+          "sha256": "a3b734da20fd8c7fd8efedb6c700ec5c2b9f92306c9bc216c8a380d7fd785371"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/indicbertv2/fold0/exports/dev_rows.csv",
+          "bytes": 351938,
+          "sha256": "2f814d96390bf3caa5738e655d41a593e7e42e6fc0f0366a2f156b802d3efa12"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/indicbertv2/fold0/exports/test_logits.npy",
+          "bytes": 19160,
+          "sha256": "2dc7f8bafff80953d3e9fc63ad5e8c2ea46302b8cf6008de13ce00ba9ed1299a"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/indicbertv2/fold0/exports/test_mean.npy",
+          "bytes": 2436224,
+          "sha256": "5d5a30252e729187d3bc0b884c74a1bef14c1ce0184a3d973fee0d05fbabc7af"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/indicbertv2/fold0/exports/test_rows.csv",
+          "bytes": 340418,
+          "sha256": "00389d09205a364c9f41847e7ef98249e25fa3f5dcf54e91dad828ec07c3a128"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/indicbertv2/fold1/exports/oof_logits.npy",
+          "bytes": 50444,
+          "sha256": "45104c63ca1af05404bb04cc1837a31fafbf0be8c249d6e5c8630bebec1b155a"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/indicbertv2/fold1/exports/oof_mean.npy",
+          "bytes": 6440576,
+          "sha256": "f843ccb34effcb053855cdfdbaf7844a4cb80992a14b9c6f62a60db5f67de0b6"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/indicbertv2/fold1/exports/oof_rows.csv",
+          "bytes": 894958,
+          "sha256": "f20e8c00f69ecb7bdcccb892c02e189c75b13dc730233fade0c596d766ddfeb5"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/indicbertv2/fold1/exports/dev_logits.npy",
+          "bytes": 18932,
+          "sha256": "ce5ec5a9b0012ca43d06b536b94c30c27b4be9cf2b18da908f301b8fe8b0039d"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/indicbertv2/fold1/exports/dev_mean.npy",
+          "bytes": 2407040,
+          "sha256": "f000b3adf3b608ad8ebb2bf2f5c2d1b45893a932cb400df4b945f61d7f5cb277"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/indicbertv2/fold1/exports/dev_rows.csv",
+          "bytes": 351938,
+          "sha256": "2f814d96390bf3caa5738e655d41a593e7e42e6fc0f0366a2f156b802d3efa12"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/indicbertv2/fold1/exports/test_logits.npy",
+          "bytes": 19160,
+          "sha256": "ff47d7a489a45cb4451ac6fcb81cd6fd0dcf50b90d11bf79c1326c85a5b9f48a"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/indicbertv2/fold1/exports/test_mean.npy",
+          "bytes": 2436224,
+          "sha256": "1797498daa3688c7809c0689fdf4e109f64da0047a2021f68867945a5b5d83db"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/indicbertv2/fold1/exports/test_rows.csv",
+          "bytes": 340418,
+          "sha256": "00389d09205a364c9f41847e7ef98249e25fa3f5dcf54e91dad828ec07c3a128"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/indicbertv2/fold2/exports/oof_logits.npy",
+          "bytes": 50396,
+          "sha256": "740062f2a9df2f6932d7bcfe21f1b984d6bc6a9f37d7e5439cb361a3cf465c77"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/indicbertv2/fold2/exports/oof_mean.npy",
+          "bytes": 6434432,
+          "sha256": "2d87ba3f2b1304fe8ced0790a6de491b1c69612f2563011313f28e9eaf9b3aa3"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/indicbertv2/fold2/exports/oof_rows.csv",
+          "bytes": 910788,
+          "sha256": "d4cbc5e29da89edead39bcafb649c11612f47f2d9879d6b539ad6501e4dc9cdf"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/indicbertv2/fold2/exports/dev_logits.npy",
+          "bytes": 18932,
+          "sha256": "73ae0a1cc39b7b8082cefc32d5235ebea3b040e38a1bd0a780561f36d3a98248"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/indicbertv2/fold2/exports/dev_mean.npy",
+          "bytes": 2407040,
+          "sha256": "72bb1cf64578a2385fa5e37a54e55d5fcec40e340f822d6cf02235aca50d635a"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/indicbertv2/fold2/exports/dev_rows.csv",
+          "bytes": 351938,
+          "sha256": "2f814d96390bf3caa5738e655d41a593e7e42e6fc0f0366a2f156b802d3efa12"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/indicbertv2/fold2/exports/test_logits.npy",
+          "bytes": 19160,
+          "sha256": "10371f353187344f3e5ebdccfd477886932faf87bfb0df6dbdd22c788ad6fb09"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/indicbertv2/fold2/exports/test_mean.npy",
+          "bytes": 2436224,
+          "sha256": "15697d23aa350238d8f1d1a09972a7203d6a51f9c18e230309c6bb64c1cdea5c"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/indicbertv2/fold2/exports/test_rows.csv",
+          "bytes": 340418,
+          "sha256": "00389d09205a364c9f41847e7ef98249e25fa3f5dcf54e91dad828ec07c3a128"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/xlmr/fold0/exports/oof_logits.npy",
+          "bytes": 50444,
+          "sha256": "0688290c1a2725abd933bff9b393e162fdceba4e8b25c03c38a24e7c827c1623"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/xlmr/fold0/exports/oof_mean.npy",
+          "bytes": 6440576,
+          "sha256": "b21dea3271026c7171897e62b38510f4d6033e3a188d5382d70e6d9286bda868"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/xlmr/fold0/exports/oof_rows.csv",
+          "bytes": 907292,
+          "sha256": "a33e4b5ec06e259e5fac156de8ac6535db2490e762600dae776051f34587efee"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/xlmr/fold0/exports/dev_logits.npy",
+          "bytes": 18932,
+          "sha256": "a70a09b9a45c7a3a0026273772609a1ecec569412a895714705eb7cfb7dacb60"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/xlmr/fold0/exports/dev_mean.npy",
+          "bytes": 2407040,
+          "sha256": "08ae867b9dffbd010e448044344d72e7a5e3967e63d557c2d3e63453baf56cbb"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/xlmr/fold0/exports/dev_rows.csv",
+          "bytes": 351938,
+          "sha256": "2f814d96390bf3caa5738e655d41a593e7e42e6fc0f0366a2f156b802d3efa12"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/xlmr/fold0/exports/test_logits.npy",
+          "bytes": 19160,
+          "sha256": "bb42618f4b0759de89582e3652edc9978841c08826f0ae3b0541361f48d55f78"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/xlmr/fold0/exports/test_mean.npy",
+          "bytes": 2436224,
+          "sha256": "eb9104904591d139279b710256d65e60be36b427f186a654857789d397b08cf2"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/xlmr/fold0/exports/test_rows.csv",
+          "bytes": 340418,
+          "sha256": "00389d09205a364c9f41847e7ef98249e25fa3f5dcf54e91dad828ec07c3a128"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/xlmr/fold1/exports/oof_logits.npy",
+          "bytes": 50444,
+          "sha256": "5c880ab55e550b4170196c162c89e42808ae2cb1713662594c79a02bec1a0bb4"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/xlmr/fold1/exports/oof_mean.npy",
+          "bytes": 6440576,
+          "sha256": "bf932ca1d0ef44eb8f7428ec43e9fbe325cb631373adbde751004d8236dca731"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/xlmr/fold1/exports/oof_rows.csv",
+          "bytes": 894958,
+          "sha256": "f20e8c00f69ecb7bdcccb892c02e189c75b13dc730233fade0c596d766ddfeb5"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/xlmr/fold1/exports/dev_logits.npy",
+          "bytes": 18932,
+          "sha256": "ce8b4d8576736b1800900caa616028a1c70ae61ff2957f1ba3735131b1796e61"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/xlmr/fold1/exports/dev_mean.npy",
+          "bytes": 2407040,
+          "sha256": "010e03367ddc727cd5df7c62a6f393343e3d25ff2e51aecfd9d43c863aca5094"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/xlmr/fold1/exports/dev_rows.csv",
+          "bytes": 351938,
+          "sha256": "2f814d96390bf3caa5738e655d41a593e7e42e6fc0f0366a2f156b802d3efa12"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/xlmr/fold1/exports/test_logits.npy",
+          "bytes": 19160,
+          "sha256": "4e2ba0ea0f0cd2be1a6037567c508e8c3b8e9457713192d7ef031d29d338db00"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/xlmr/fold1/exports/test_mean.npy",
+          "bytes": 2436224,
+          "sha256": "78a461427b519fa507d73325ad743a656fa3d42162aef2376b2b995377a45db2"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/xlmr/fold1/exports/test_rows.csv",
+          "bytes": 340418,
+          "sha256": "00389d09205a364c9f41847e7ef98249e25fa3f5dcf54e91dad828ec07c3a128"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/xlmr/fold2/exports/oof_logits.npy",
+          "bytes": 50396,
+          "sha256": "5fded48071d0910bc2bf0269bdddfb1b3d4a6040d61af50a6db51a0cf88e121c"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/xlmr/fold2/exports/oof_mean.npy",
+          "bytes": 6434432,
+          "sha256": "6bcd65a65a94fad4bfb6a13db65f2cc3bae61ccb2a046b7e7e8e70e86935bc8b"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/xlmr/fold2/exports/oof_rows.csv",
+          "bytes": 910788,
+          "sha256": "d4cbc5e29da89edead39bcafb649c11612f47f2d9879d6b539ad6501e4dc9cdf"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/xlmr/fold2/exports/dev_logits.npy",
+          "bytes": 18932,
+          "sha256": "d6e3571fe472f84a8bd284a03eb110af9360192a132a148065011c6408270d24"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/xlmr/fold2/exports/dev_mean.npy",
+          "bytes": 2407040,
+          "sha256": "dbcf29deaa61e83b7c9ca51e31bc906a2bcdcb087635207ddd6325cdbf29b18d"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/xlmr/fold2/exports/dev_rows.csv",
+          "bytes": 351938,
+          "sha256": "2f814d96390bf3caa5738e655d41a593e7e42e6fc0f0366a2f156b802d3efa12"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/xlmr/fold2/exports/test_logits.npy",
+          "bytes": 19160,
+          "sha256": "8add4a422626d5465765e35e05299e091e7cbfdee6d7acf95a7919038980c29a"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/xlmr/fold2/exports/test_mean.npy",
+          "bytes": 2436224,
+          "sha256": "b41f8cc157d25ae13a4281b77dfa1932fb5caac021e2916020aee33d8912664b"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/xlmr/fold2/exports/test_rows.csv",
+          "bytes": 340418,
+          "sha256": "00389d09205a364c9f41847e7ef98249e25fa3f5dcf54e91dad828ec07c3a128"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/mbert/fold0/exports/oof_logits.npy",
+          "bytes": 50444,
+          "sha256": "5a00f0acf3d6d4cc49a1a3c948994f3cce3a0dff2a74a107796e11314638f6b0"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/mbert/fold0/exports/oof_mean.npy",
+          "bytes": 6440576,
+          "sha256": "9d1d82acfa19f68527041bb0307f25eee3b918122730d0bfbda018362690b53b"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/mbert/fold0/exports/oof_rows.csv",
+          "bytes": 907292,
+          "sha256": "a33e4b5ec06e259e5fac156de8ac6535db2490e762600dae776051f34587efee"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/mbert/fold0/exports/dev_logits.npy",
+          "bytes": 18932,
+          "sha256": "a572a6ec0f451c294fcaa5bb3d63442e701fd830fda892ef249f93988957b4b4"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/mbert/fold0/exports/dev_mean.npy",
+          "bytes": 2407040,
+          "sha256": "57d93269c9dcf110fb51c5793c602ec3d402cf3162621bc1eeb01d411dc5d921"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/mbert/fold0/exports/dev_rows.csv",
+          "bytes": 351938,
+          "sha256": "2f814d96390bf3caa5738e655d41a593e7e42e6fc0f0366a2f156b802d3efa12"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/mbert/fold0/exports/test_logits.npy",
+          "bytes": 19160,
+          "sha256": "cfc120e172a718a92abde4f6e8886f97f97e9b35956f65b10926fb4ab35e790b"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/mbert/fold0/exports/test_mean.npy",
+          "bytes": 2436224,
+          "sha256": "7a85db946c72acb77db6c0602aac36ec9caa984e8940d2290242aba62bef8da5"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/mbert/fold0/exports/test_rows.csv",
+          "bytes": 340418,
+          "sha256": "00389d09205a364c9f41847e7ef98249e25fa3f5dcf54e91dad828ec07c3a128"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/mbert/fold1/exports/oof_logits.npy",
+          "bytes": 50444,
+          "sha256": "521fa26048f09a93bb9907a486b05d0b2d90eb8a431171474bce9dcf116c4411"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/mbert/fold1/exports/oof_mean.npy",
+          "bytes": 6440576,
+          "sha256": "127a6ca49814e37b59ca7bf1643c7b3f510c8a1fd4438d4ef7b6794b100426e3"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/mbert/fold1/exports/oof_rows.csv",
+          "bytes": 894958,
+          "sha256": "f20e8c00f69ecb7bdcccb892c02e189c75b13dc730233fade0c596d766ddfeb5"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/mbert/fold1/exports/dev_logits.npy",
+          "bytes": 18932,
+          "sha256": "a03aecda315dab61e46e1e658bdeb29551a687e5dfd94efc665290b23e78fda0"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/mbert/fold1/exports/dev_mean.npy",
+          "bytes": 2407040,
+          "sha256": "dfff59b8369b3193d7be17e57819e29c8a6cac1b9d3acd33231f21bcd8b9f2e4"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/mbert/fold1/exports/dev_rows.csv",
+          "bytes": 351938,
+          "sha256": "2f814d96390bf3caa5738e655d41a593e7e42e6fc0f0366a2f156b802d3efa12"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/mbert/fold1/exports/test_logits.npy",
+          "bytes": 19160,
+          "sha256": "f93cd0d57a0bb23690b24ead351eaea9df85c933fae07c19984ae6c6b714b5ba"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/mbert/fold1/exports/test_mean.npy",
+          "bytes": 2436224,
+          "sha256": "69e7726b0e79b92122a54650c1609f693ed6b4209c62ab19ee6119e0a50a7670"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/mbert/fold1/exports/test_rows.csv",
+          "bytes": 340418,
+          "sha256": "00389d09205a364c9f41847e7ef98249e25fa3f5dcf54e91dad828ec07c3a128"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/mbert/fold2/exports/oof_logits.npy",
+          "bytes": 50396,
+          "sha256": "44d0036d0cd066d47a14e26cd3d6f78d6a65af356f11af843b217bd0e67740a6"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/mbert/fold2/exports/oof_mean.npy",
+          "bytes": 6434432,
+          "sha256": "8c4baea41a2731e9061cd665a86c6bf661b58b3c95f9c88839516a2933151807"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/mbert/fold2/exports/oof_rows.csv",
+          "bytes": 910788,
+          "sha256": "d4cbc5e29da89edead39bcafb649c11612f47f2d9879d6b539ad6501e4dc9cdf"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/mbert/fold2/exports/dev_logits.npy",
+          "bytes": 18932,
+          "sha256": "f040fbfb553f26da59210bf11090d5761f2df08006f74b95588737cc2bca9b4b"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/mbert/fold2/exports/dev_mean.npy",
+          "bytes": 2407040,
+          "sha256": "3453316dcc2fe866538fc2bd39e3385f87e702de1e18a6d95080f25174d6d1b9"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/mbert/fold2/exports/dev_rows.csv",
+          "bytes": 351938,
+          "sha256": "2f814d96390bf3caa5738e655d41a593e7e42e6fc0f0366a2f156b802d3efa12"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/mbert/fold2/exports/test_logits.npy",
+          "bytes": 19160,
+          "sha256": "ca6b000e80573317db147949ac77fa6144a729ff17c7c2c34e8367c9120eb63f"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/mbert/fold2/exports/test_mean.npy",
+          "bytes": 2436224,
+          "sha256": "03df733d072ec84ee656c24efacdfcc5509da6269ed0447e0ca18032f3cb9a17"
+        },
+        {
+          "path": "Outputs/experts/sentnob/1/mbert/fold2/exports/test_rows.csv",
+          "bytes": 340418,
+          "sha256": "00389d09205a364c9f41847e7ef98249e25fa3f5dcf54e91dad828ec07c3a128"
+        }
+      ]
+    },
+    {
+      "dataset": "sentnob",
+      "seed": 42,
+      "name": "expert-outputs-sentnob-seed42.tar.gz",
+      "bytes": 133122552,
+      "sha256": "bb19b2381125cf82b72d912afe93f6611634ca513564ef0b835f0f29d221b6c5",
+      "files": [
+        {
+          "path": "Outputs/experts/sentnob/42/banglabert/fold0/exports/oof_logits.npy",
+          "bytes": 50444,
+          "sha256": "45e80aa8d72e70dff85b2cdde39265375560e6b795dcc373fa438319e8745bbe"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/banglabert/fold0/exports/oof_mean.npy",
+          "bytes": 6440576,
+          "sha256": "d03f135574b32acf8777924fac7402bdcd40c3b998166e2386d9aada7d54b841"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/banglabert/fold0/exports/oof_rows.csv",
+          "bytes": 907292,
+          "sha256": "a33e4b5ec06e259e5fac156de8ac6535db2490e762600dae776051f34587efee"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/banglabert/fold0/exports/dev_logits.npy",
+          "bytes": 18932,
+          "sha256": "ac5a9fec0abc8de9559d3042a1894ff8005e2f3276bf05a2a37b3116d9f6b7bb"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/banglabert/fold0/exports/dev_mean.npy",
+          "bytes": 2407040,
+          "sha256": "2bd7b2782811c9ffbc928d47bc300557176ecf27958aecbfebe062879f7d1aa8"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/banglabert/fold0/exports/dev_rows.csv",
+          "bytes": 351938,
+          "sha256": "2f814d96390bf3caa5738e655d41a593e7e42e6fc0f0366a2f156b802d3efa12"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/banglabert/fold0/exports/test_logits.npy",
+          "bytes": 19160,
+          "sha256": "0012c947d9a2e3c577383eee37bee2f48501ed5760bf6177548f4cca508c1189"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/banglabert/fold0/exports/test_mean.npy",
+          "bytes": 2436224,
+          "sha256": "3e93a81fdda781ec268fbdc3a18402d5f7f0c291b4edfd1a20623fa3a9faf39d"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/banglabert/fold0/exports/test_rows.csv",
+          "bytes": 340418,
+          "sha256": "00389d09205a364c9f41847e7ef98249e25fa3f5dcf54e91dad828ec07c3a128"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/banglabert/fold1/exports/oof_logits.npy",
+          "bytes": 50444,
+          "sha256": "485eb720e223312f5c276b7fdfda86abd2e7bf369a3101938eec8c37e7564afc"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/banglabert/fold1/exports/oof_mean.npy",
+          "bytes": 6440576,
+          "sha256": "144eeda749780901b6d31eae9ebc91a2f33f05be49fa05ac14f3e6b4c8a737ae"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/banglabert/fold1/exports/oof_rows.csv",
+          "bytes": 894958,
+          "sha256": "f20e8c00f69ecb7bdcccb892c02e189c75b13dc730233fade0c596d766ddfeb5"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/banglabert/fold1/exports/dev_logits.npy",
+          "bytes": 18932,
+          "sha256": "80b75a55126e87f2dc53dffbb52f0036d7b03c2c732c445bd44376a7782b19a9"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/banglabert/fold1/exports/dev_mean.npy",
+          "bytes": 2407040,
+          "sha256": "3892a60b9735a8c4b0d3239a652f6e15f6d700f6a57f02243286906a2d904f1a"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/banglabert/fold1/exports/dev_rows.csv",
+          "bytes": 351938,
+          "sha256": "2f814d96390bf3caa5738e655d41a593e7e42e6fc0f0366a2f156b802d3efa12"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/banglabert/fold1/exports/test_logits.npy",
+          "bytes": 19160,
+          "sha256": "ddbca3f0e1584cbc0455c6a85fd14c70aef2d4216778ab16eadacaac856ad674"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/banglabert/fold1/exports/test_mean.npy",
+          "bytes": 2436224,
+          "sha256": "b91d14689e288745527e5c08a4c2ebd753199706c0b32d959ed057fd30e44c46"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/banglabert/fold1/exports/test_rows.csv",
+          "bytes": 340418,
+          "sha256": "00389d09205a364c9f41847e7ef98249e25fa3f5dcf54e91dad828ec07c3a128"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/banglabert/fold2/exports/oof_logits.npy",
+          "bytes": 50396,
+          "sha256": "d1ef97af04b80fde52ca82d400501a9ac9b6c44c146697f3c92abcbb01120649"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/banglabert/fold2/exports/oof_mean.npy",
+          "bytes": 6434432,
+          "sha256": "601c51c8e9bbdf6160a1567aeb3b6d44d3f0e2f0f0d08665943df67b910fada6"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/banglabert/fold2/exports/oof_rows.csv",
+          "bytes": 910788,
+          "sha256": "d4cbc5e29da89edead39bcafb649c11612f47f2d9879d6b539ad6501e4dc9cdf"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/banglabert/fold2/exports/dev_logits.npy",
+          "bytes": 18932,
+          "sha256": "2a50c92e8045ecdec946f0e7e1d9e2207392c39c229ef212e478fe9c92ddc731"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/banglabert/fold2/exports/dev_mean.npy",
+          "bytes": 2407040,
+          "sha256": "74ca80871d1298d8fa420c4297f861d33218f8d286770553180796debbcbc722"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/banglabert/fold2/exports/dev_rows.csv",
+          "bytes": 351938,
+          "sha256": "2f814d96390bf3caa5738e655d41a593e7e42e6fc0f0366a2f156b802d3efa12"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/banglabert/fold2/exports/test_logits.npy",
+          "bytes": 19160,
+          "sha256": "24b23a2f8a27a92ac7b9656cd7a33d9391c71a56220596324fb296f59930127f"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/banglabert/fold2/exports/test_mean.npy",
+          "bytes": 2436224,
+          "sha256": "dac776629d9f9bc35b820eef29c603655b58e59859d73b57c27e88e535c94af2"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/banglabert/fold2/exports/test_rows.csv",
+          "bytes": 340418,
+          "sha256": "00389d09205a364c9f41847e7ef98249e25fa3f5dcf54e91dad828ec07c3a128"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/indicbertv2/fold0/exports/oof_logits.npy",
+          "bytes": 50444,
+          "sha256": "e7463ed6499e8e89a92e2b1523bac82f5c95fb366498efbb3a41717e165df09d"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/indicbertv2/fold0/exports/oof_mean.npy",
+          "bytes": 6440576,
+          "sha256": "2310de0c2226a6b7b7b6f39a132e973544df8aa1278b8a1a7ec7c6387f9581a8"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/indicbertv2/fold0/exports/oof_rows.csv",
+          "bytes": 907292,
+          "sha256": "a33e4b5ec06e259e5fac156de8ac6535db2490e762600dae776051f34587efee"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/indicbertv2/fold0/exports/dev_logits.npy",
+          "bytes": 18932,
+          "sha256": "944da4afd54e7ff7ec0603e690aac1426671a2146bad8f0782230dcc8674f984"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/indicbertv2/fold0/exports/dev_mean.npy",
+          "bytes": 2407040,
+          "sha256": "6c9d645736f353f130fb16dda155995555d67b85196891a345d72bab0965de50"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/indicbertv2/fold0/exports/dev_rows.csv",
+          "bytes": 351938,
+          "sha256": "2f814d96390bf3caa5738e655d41a593e7e42e6fc0f0366a2f156b802d3efa12"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/indicbertv2/fold0/exports/test_logits.npy",
+          "bytes": 19160,
+          "sha256": "d00243336cb2e110c22c611a0af6f3474882983799a8a13a6157cdcff569bf22"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/indicbertv2/fold0/exports/test_mean.npy",
+          "bytes": 2436224,
+          "sha256": "0048148ab1a2f2e67fcd1a9b9ace55e9c6a0a6b7a4936539f48fd4ba91755045"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/indicbertv2/fold0/exports/test_rows.csv",
+          "bytes": 340418,
+          "sha256": "00389d09205a364c9f41847e7ef98249e25fa3f5dcf54e91dad828ec07c3a128"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/indicbertv2/fold1/exports/oof_logits.npy",
+          "bytes": 50444,
+          "sha256": "070cee69933ef377d06a44c32832b3ae33a6be2d4a070e7ac955f51c8e7bc853"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/indicbertv2/fold1/exports/oof_mean.npy",
+          "bytes": 6440576,
+          "sha256": "22275f693c964acdaa2b606527e02bb2dad9b7154cb15904634e6362fd7c423c"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/indicbertv2/fold1/exports/oof_rows.csv",
+          "bytes": 894958,
+          "sha256": "f20e8c00f69ecb7bdcccb892c02e189c75b13dc730233fade0c596d766ddfeb5"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/indicbertv2/fold1/exports/dev_logits.npy",
+          "bytes": 18932,
+          "sha256": "e717633f61baba4eafddb9769b906266d65b93c1300c8a9d047afdf70435051a"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/indicbertv2/fold1/exports/dev_mean.npy",
+          "bytes": 2407040,
+          "sha256": "1a49c5aa98fbcc38d0a25faea50442165402a7a95ef3e4fce69102567636cc33"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/indicbertv2/fold1/exports/dev_rows.csv",
+          "bytes": 351938,
+          "sha256": "2f814d96390bf3caa5738e655d41a593e7e42e6fc0f0366a2f156b802d3efa12"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/indicbertv2/fold1/exports/test_logits.npy",
+          "bytes": 19160,
+          "sha256": "9dda501259773ac5106496f1f727e87324180cd1d27367ed9cc5b0d53e5b7119"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/indicbertv2/fold1/exports/test_mean.npy",
+          "bytes": 2436224,
+          "sha256": "b13271943e886b3a473eca79aa6515ec5265a8c8f790180d6164cface9e27100"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/indicbertv2/fold1/exports/test_rows.csv",
+          "bytes": 340418,
+          "sha256": "00389d09205a364c9f41847e7ef98249e25fa3f5dcf54e91dad828ec07c3a128"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/indicbertv2/fold2/exports/oof_logits.npy",
+          "bytes": 50396,
+          "sha256": "35e26ec10865a3b29ca586674f84969eee0b2af59cfe047298ec3459b2554bf6"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/indicbertv2/fold2/exports/oof_mean.npy",
+          "bytes": 6434432,
+          "sha256": "a777a1b373e5a6c280910d87ca7179e85cf962480c0c8068ec5f0cf20b43a9cc"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/indicbertv2/fold2/exports/oof_rows.csv",
+          "bytes": 910788,
+          "sha256": "d4cbc5e29da89edead39bcafb649c11612f47f2d9879d6b539ad6501e4dc9cdf"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/indicbertv2/fold2/exports/dev_logits.npy",
+          "bytes": 18932,
+          "sha256": "a39e12a7af6e04b9ee15ad950b1bdd1dff9c59e8bfa95b3fb26c7ba324a7c80e"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/indicbertv2/fold2/exports/dev_mean.npy",
+          "bytes": 2407040,
+          "sha256": "221a18a14715cb9e98ae9efe90a1f112ddf5091cc0cdfb0827deb9630aa15bd6"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/indicbertv2/fold2/exports/dev_rows.csv",
+          "bytes": 351938,
+          "sha256": "2f814d96390bf3caa5738e655d41a593e7e42e6fc0f0366a2f156b802d3efa12"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/indicbertv2/fold2/exports/test_logits.npy",
+          "bytes": 19160,
+          "sha256": "99eb8b3eb1106635dde128c3a52a0024788c7c24d868b5ec8150bd54ec51cf14"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/indicbertv2/fold2/exports/test_mean.npy",
+          "bytes": 2436224,
+          "sha256": "5baaf65bf37308854c62ec17f043b4ef6cbe496f6f8dc26edb4742e286c73d47"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/indicbertv2/fold2/exports/test_rows.csv",
+          "bytes": 340418,
+          "sha256": "00389d09205a364c9f41847e7ef98249e25fa3f5dcf54e91dad828ec07c3a128"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/xlmr/fold0/exports/oof_logits.npy",
+          "bytes": 50444,
+          "sha256": "09abaed7df21dbadd4854b50a28ff7fec69dfd8275dd8ef2d508802e09c3bcd5"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/xlmr/fold0/exports/oof_mean.npy",
+          "bytes": 6440576,
+          "sha256": "ec82f3934bf197c4416375f959937110bb2ac04e48e149baa395378080502612"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/xlmr/fold0/exports/oof_rows.csv",
+          "bytes": 907292,
+          "sha256": "a33e4b5ec06e259e5fac156de8ac6535db2490e762600dae776051f34587efee"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/xlmr/fold0/exports/dev_logits.npy",
+          "bytes": 18932,
+          "sha256": "23d3e042fe9ba7026b22eccce67ed16c00bf40e00b915d48b379bcc09338a8ac"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/xlmr/fold0/exports/dev_mean.npy",
+          "bytes": 2407040,
+          "sha256": "1330da3967c0dc705f05cb299ff88184fecd1a4ec97305eccde6d66a6de9bcd5"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/xlmr/fold0/exports/dev_rows.csv",
+          "bytes": 351938,
+          "sha256": "2f814d96390bf3caa5738e655d41a593e7e42e6fc0f0366a2f156b802d3efa12"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/xlmr/fold0/exports/test_logits.npy",
+          "bytes": 19160,
+          "sha256": "cacc6856b6ce978411ce2d9a6fe94a5b916e18254cbd9982782d711d147438ee"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/xlmr/fold0/exports/test_mean.npy",
+          "bytes": 2436224,
+          "sha256": "bf0d0d24ab398d8f59c9d31ce534e1f43909907d4c22579b33304786e0f4060f"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/xlmr/fold0/exports/test_rows.csv",
+          "bytes": 340418,
+          "sha256": "00389d09205a364c9f41847e7ef98249e25fa3f5dcf54e91dad828ec07c3a128"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/xlmr/fold1/exports/oof_logits.npy",
+          "bytes": 50444,
+          "sha256": "092542154a2301fc7b0177e06f5bbd324629c9ba727cb0afc61b58102109c983"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/xlmr/fold1/exports/oof_mean.npy",
+          "bytes": 6440576,
+          "sha256": "0568bb171ce5e4bc9fe9af0be7d571723e7dca464190531055c4a9659967b266"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/xlmr/fold1/exports/oof_rows.csv",
+          "bytes": 894958,
+          "sha256": "f20e8c00f69ecb7bdcccb892c02e189c75b13dc730233fade0c596d766ddfeb5"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/xlmr/fold1/exports/dev_logits.npy",
+          "bytes": 18932,
+          "sha256": "02b58c30b2509b4d39e9ca12f3afa42266ddfb1aa9d0e6b0e9ca2cd32c0aab2d"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/xlmr/fold1/exports/dev_mean.npy",
+          "bytes": 2407040,
+          "sha256": "d65b6aca60e2ca9d1af3ca83153cd2668893f7160b617fc627e7dca42f9afca6"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/xlmr/fold1/exports/dev_rows.csv",
+          "bytes": 351938,
+          "sha256": "2f814d96390bf3caa5738e655d41a593e7e42e6fc0f0366a2f156b802d3efa12"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/xlmr/fold1/exports/test_logits.npy",
+          "bytes": 19160,
+          "sha256": "134830563ead48c8b647de1885d7ad297a6c367188de2c98676e122754f39daa"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/xlmr/fold1/exports/test_mean.npy",
+          "bytes": 2436224,
+          "sha256": "33f2c5827a7b381e1efe406beec2eb395f7420a03c56927085cdb4443e5ef2f6"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/xlmr/fold1/exports/test_rows.csv",
+          "bytes": 340418,
+          "sha256": "00389d09205a364c9f41847e7ef98249e25fa3f5dcf54e91dad828ec07c3a128"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/xlmr/fold2/exports/oof_logits.npy",
+          "bytes": 50396,
+          "sha256": "b67c341cd8e9fb75bdb8c8eef403a16dc72c1833951271e0ccaaa7ae3344f797"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/xlmr/fold2/exports/oof_mean.npy",
+          "bytes": 6434432,
+          "sha256": "876a320ad22e6269e665537b84407e4e6b251a0ed4f430af32e6405896ed8650"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/xlmr/fold2/exports/oof_rows.csv",
+          "bytes": 910788,
+          "sha256": "d4cbc5e29da89edead39bcafb649c11612f47f2d9879d6b539ad6501e4dc9cdf"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/xlmr/fold2/exports/dev_logits.npy",
+          "bytes": 18932,
+          "sha256": "ddd993d5f3802f87b1929d54363ccf1209e91bb4d961c190a1b033e373314c92"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/xlmr/fold2/exports/dev_mean.npy",
+          "bytes": 2407040,
+          "sha256": "84b2b7b35c22c381d3f61577cbd895b5f17bf07c753918e390336c227414ee79"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/xlmr/fold2/exports/dev_rows.csv",
+          "bytes": 351938,
+          "sha256": "2f814d96390bf3caa5738e655d41a593e7e42e6fc0f0366a2f156b802d3efa12"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/xlmr/fold2/exports/test_logits.npy",
+          "bytes": 19160,
+          "sha256": "4db4b87049398c464f6dc2a1065ab481ec276ecb9eb029e1cfa42dcc3e99d39f"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/xlmr/fold2/exports/test_mean.npy",
+          "bytes": 2436224,
+          "sha256": "893d89ee203f022578839d08ce92a48a446c0f417fe808b471f543dee69488d7"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/xlmr/fold2/exports/test_rows.csv",
+          "bytes": 340418,
+          "sha256": "00389d09205a364c9f41847e7ef98249e25fa3f5dcf54e91dad828ec07c3a128"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/mbert/fold0/exports/oof_logits.npy",
+          "bytes": 50444,
+          "sha256": "a90e2f101e48e11d6c90d32b5b559715596b82aa882f0e2144874da89778f67b"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/mbert/fold0/exports/oof_mean.npy",
+          "bytes": 6440576,
+          "sha256": "ebc1900cf1757ab341a35551e6c1cb7ef76985ea1f6e49745276bd10c1e425ea"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/mbert/fold0/exports/oof_rows.csv",
+          "bytes": 907292,
+          "sha256": "a33e4b5ec06e259e5fac156de8ac6535db2490e762600dae776051f34587efee"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/mbert/fold0/exports/dev_logits.npy",
+          "bytes": 18932,
+          "sha256": "0ec7e6e028cd2c21d8fc6db5ef02081de0f6cf85e46f5c4318179c6e70d6ca66"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/mbert/fold0/exports/dev_mean.npy",
+          "bytes": 2407040,
+          "sha256": "08dc429e7f49db5bda2efad005f29cd85482abde563f5ff7692759d5b93e4420"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/mbert/fold0/exports/dev_rows.csv",
+          "bytes": 351938,
+          "sha256": "2f814d96390bf3caa5738e655d41a593e7e42e6fc0f0366a2f156b802d3efa12"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/mbert/fold0/exports/test_logits.npy",
+          "bytes": 19160,
+          "sha256": "a4320da77953ab62978beff6b61f4eda307fe2635dfb1cf4157baaf4dc3cfe34"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/mbert/fold0/exports/test_mean.npy",
+          "bytes": 2436224,
+          "sha256": "7666c3742234c0a8c9b0bc005b122646d2a1c18dafaebc5a881ed8a3f4cf80ef"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/mbert/fold0/exports/test_rows.csv",
+          "bytes": 340418,
+          "sha256": "00389d09205a364c9f41847e7ef98249e25fa3f5dcf54e91dad828ec07c3a128"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/mbert/fold1/exports/oof_logits.npy",
+          "bytes": 50444,
+          "sha256": "ec591b452ac0dd306f57064069da6a5c3e5e42fdc7ddd462bb7dd0562370c732"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/mbert/fold1/exports/oof_mean.npy",
+          "bytes": 6440576,
+          "sha256": "5d2c057ba8db1aa6bfb79d361bc9b32e0c698ce40c6ab2aba57b582b6cd52b3b"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/mbert/fold1/exports/oof_rows.csv",
+          "bytes": 894958,
+          "sha256": "f20e8c00f69ecb7bdcccb892c02e189c75b13dc730233fade0c596d766ddfeb5"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/mbert/fold1/exports/dev_logits.npy",
+          "bytes": 18932,
+          "sha256": "547c4a16919512773994c4bec006d4325b4d3191e20ae4439c4216d8494347a9"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/mbert/fold1/exports/dev_mean.npy",
+          "bytes": 2407040,
+          "sha256": "f22bf7bb979b39c3efc69d958e79dced3ec48d6b7e676955b70fcc9d24a9d704"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/mbert/fold1/exports/dev_rows.csv",
+          "bytes": 351938,
+          "sha256": "2f814d96390bf3caa5738e655d41a593e7e42e6fc0f0366a2f156b802d3efa12"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/mbert/fold1/exports/test_logits.npy",
+          "bytes": 19160,
+          "sha256": "ee62ac432ce9f666cdc8e52cab59f430b5ebb18b2d2e5e40f9448868f69e3fbd"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/mbert/fold1/exports/test_mean.npy",
+          "bytes": 2436224,
+          "sha256": "0c509d8343482e658aa81ffec880e9f2f2c1fff9300391a462dd23180c064609"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/mbert/fold1/exports/test_rows.csv",
+          "bytes": 340418,
+          "sha256": "00389d09205a364c9f41847e7ef98249e25fa3f5dcf54e91dad828ec07c3a128"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/mbert/fold2/exports/oof_logits.npy",
+          "bytes": 50396,
+          "sha256": "ce7730a70681fa7d9fefef135eab2ea2e3218fca93f4908c919818d17cd62976"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/mbert/fold2/exports/oof_mean.npy",
+          "bytes": 6434432,
+          "sha256": "8e54f6c8fbcafb1ca211bed11ca80ef57daf98503fe64e82889424dcbb274dc4"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/mbert/fold2/exports/oof_rows.csv",
+          "bytes": 910788,
+          "sha256": "d4cbc5e29da89edead39bcafb649c11612f47f2d9879d6b539ad6501e4dc9cdf"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/mbert/fold2/exports/dev_logits.npy",
+          "bytes": 18932,
+          "sha256": "93fc4c0dd1d3f572f9ee1f517fa2f6b7504f7c9d576c8e6d3d9ba7c06d513402"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/mbert/fold2/exports/dev_mean.npy",
+          "bytes": 2407040,
+          "sha256": "07114c2d74642cc0707bbc21258f176a756456a0626ed02c49d55d291b86f15a"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/mbert/fold2/exports/dev_rows.csv",
+          "bytes": 351938,
+          "sha256": "2f814d96390bf3caa5738e655d41a593e7e42e6fc0f0366a2f156b802d3efa12"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/mbert/fold2/exports/test_logits.npy",
+          "bytes": 19160,
+          "sha256": "54c7bee114963143700cd43fbb858e8d50bc1b1da816e4aceddcde16657a5bd0"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/mbert/fold2/exports/test_mean.npy",
+          "bytes": 2436224,
+          "sha256": "c66119154b633ed7de971377ec962ae6833a5fb08f8b1730774fad0078af1e95"
+        },
+        {
+          "path": "Outputs/experts/sentnob/42/mbert/fold2/exports/test_rows.csv",
+          "bytes": 340418,
+          "sha256": "00389d09205a364c9f41847e7ef98249e25fa3f5dcf54e91dad828ec07c3a128"
+        }
+      ]
+    },
+    {
+      "dataset": "sentnob",
+      "seed": 2026,
+      "name": "expert-outputs-sentnob-seed2026.tar.gz",
+      "bytes": 133130392,
+      "sha256": "986fef139a43110d9464a03bcf148f881946ae533849f4b4ff75d55fb3694c0b",
+      "files": [
+        {
+          "path": "Outputs/experts/sentnob/2026/banglabert/fold0/exports/oof_logits.npy",
+          "bytes": 50444,
+          "sha256": "4090147d3100d8d54818bcc96605cd76ab2dbdc4979531cc4f8d09b449eec7f0"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/banglabert/fold0/exports/oof_mean.npy",
+          "bytes": 6440576,
+          "sha256": "b66b83e3f9ad16a95c9a9ae2f1363e15dc4170d8996d22fa65c6959f169a8cc8"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/banglabert/fold0/exports/oof_rows.csv",
+          "bytes": 907292,
+          "sha256": "a33e4b5ec06e259e5fac156de8ac6535db2490e762600dae776051f34587efee"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/banglabert/fold0/exports/dev_logits.npy",
+          "bytes": 18932,
+          "sha256": "d3717dad2ce1a62c40f65fae846176188277a96b25fb8bc3151e40fa05be1d09"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/banglabert/fold0/exports/dev_mean.npy",
+          "bytes": 2407040,
+          "sha256": "00b95009b9aa84f4946207a69044d142d0d483a259d1c4cf26f8f7f9d351607b"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/banglabert/fold0/exports/dev_rows.csv",
+          "bytes": 351938,
+          "sha256": "2f814d96390bf3caa5738e655d41a593e7e42e6fc0f0366a2f156b802d3efa12"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/banglabert/fold0/exports/test_logits.npy",
+          "bytes": 19160,
+          "sha256": "1d7e83f6eada612f57a2e6aae17173a6986a64a3f7dae44aba731dc10b91c026"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/banglabert/fold0/exports/test_mean.npy",
+          "bytes": 2436224,
+          "sha256": "2282d18325c32b493cfd3472342c0c5b015f40be12dcc965df9f3bfacff2ed40"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/banglabert/fold0/exports/test_rows.csv",
+          "bytes": 340418,
+          "sha256": "00389d09205a364c9f41847e7ef98249e25fa3f5dcf54e91dad828ec07c3a128"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/banglabert/fold1/exports/oof_logits.npy",
+          "bytes": 50444,
+          "sha256": "6944350e081d11e876596fb4f1e3b9c83c894d3bf2099301e253db8c33389721"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/banglabert/fold1/exports/oof_mean.npy",
+          "bytes": 6440576,
+          "sha256": "0154a035094f4a042a50d6c7af0a00f4670504a505fac715209379a87cf290f2"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/banglabert/fold1/exports/oof_rows.csv",
+          "bytes": 894958,
+          "sha256": "f20e8c00f69ecb7bdcccb892c02e189c75b13dc730233fade0c596d766ddfeb5"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/banglabert/fold1/exports/dev_logits.npy",
+          "bytes": 18932,
+          "sha256": "82c90dc2dd2cd122d5f9b11749683ebbe3e192d64b4c34cac9b39a60347f1d3a"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/banglabert/fold1/exports/dev_mean.npy",
+          "bytes": 2407040,
+          "sha256": "1cf0b50bb0ccab091caa382ac64294745dc1a18926ec82f5fba38c84daef9d2e"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/banglabert/fold1/exports/dev_rows.csv",
+          "bytes": 351938,
+          "sha256": "2f814d96390bf3caa5738e655d41a593e7e42e6fc0f0366a2f156b802d3efa12"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/banglabert/fold1/exports/test_logits.npy",
+          "bytes": 19160,
+          "sha256": "4d215ffb3576980cbff9783c273eeec0a892c5de4203001962bb62bfbf0f6792"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/banglabert/fold1/exports/test_mean.npy",
+          "bytes": 2436224,
+          "sha256": "d76dc4f2d76cfc375739a99e3c3748a2425e70bc535a22f92b7a34661837800d"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/banglabert/fold1/exports/test_rows.csv",
+          "bytes": 340418,
+          "sha256": "00389d09205a364c9f41847e7ef98249e25fa3f5dcf54e91dad828ec07c3a128"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/banglabert/fold2/exports/oof_logits.npy",
+          "bytes": 50396,
+          "sha256": "dc6360c9127542fd393b816868b53fa7917c026d2825256e4a6110c779c5c885"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/banglabert/fold2/exports/oof_mean.npy",
+          "bytes": 6434432,
+          "sha256": "0b65a4face00966489cd2002ee26054b50875ee05fb7bc5998dea608d553536e"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/banglabert/fold2/exports/oof_rows.csv",
+          "bytes": 910788,
+          "sha256": "d4cbc5e29da89edead39bcafb649c11612f47f2d9879d6b539ad6501e4dc9cdf"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/banglabert/fold2/exports/dev_logits.npy",
+          "bytes": 18932,
+          "sha256": "7d7e6f936abba4cc8f32ce36c0d6cceeefbde7be53c0160fcc3cf7723f064d79"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/banglabert/fold2/exports/dev_mean.npy",
+          "bytes": 2407040,
+          "sha256": "572d8d2c58ee1346e9f2df7ba26f671cf2b7b9a179bdca1afbc2c6b7f642d063"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/banglabert/fold2/exports/dev_rows.csv",
+          "bytes": 351938,
+          "sha256": "2f814d96390bf3caa5738e655d41a593e7e42e6fc0f0366a2f156b802d3efa12"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/banglabert/fold2/exports/test_logits.npy",
+          "bytes": 19160,
+          "sha256": "909f9b3b590c791a3712f1a9c91e6b88eb5c606ac2ccdd2a5ca762328cd431e1"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/banglabert/fold2/exports/test_mean.npy",
+          "bytes": 2436224,
+          "sha256": "de282beac3d323fc97bcfdcffd80d7141d540a6e6d6b78a6fca09e80a9e38655"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/banglabert/fold2/exports/test_rows.csv",
+          "bytes": 340418,
+          "sha256": "00389d09205a364c9f41847e7ef98249e25fa3f5dcf54e91dad828ec07c3a128"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/indicbertv2/fold0/exports/oof_logits.npy",
+          "bytes": 50444,
+          "sha256": "d00b2a27a506a56174467459d21a14ad83d26c4fbad400111b595aa08e2f2f8c"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/indicbertv2/fold0/exports/oof_mean.npy",
+          "bytes": 6440576,
+          "sha256": "28367deceb2d69dc646562cbf512f0579d151cf744fff70180990261fc297dd8"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/indicbertv2/fold0/exports/oof_rows.csv",
+          "bytes": 907292,
+          "sha256": "a33e4b5ec06e259e5fac156de8ac6535db2490e762600dae776051f34587efee"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/indicbertv2/fold0/exports/dev_logits.npy",
+          "bytes": 18932,
+          "sha256": "262fa14cf35895d17482f215e343fc39c42d2bab032d43aa49d9fad9d451b6f0"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/indicbertv2/fold0/exports/dev_mean.npy",
+          "bytes": 2407040,
+          "sha256": "a55d60055cbd71d094639b6ca3b68ecb7c83c6baea1afb3a4e1ddfa9be3d0527"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/indicbertv2/fold0/exports/dev_rows.csv",
+          "bytes": 351938,
+          "sha256": "2f814d96390bf3caa5738e655d41a593e7e42e6fc0f0366a2f156b802d3efa12"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/indicbertv2/fold0/exports/test_logits.npy",
+          "bytes": 19160,
+          "sha256": "d66d42abb5f9d95ff9490d33926ac4aeba11f000c6c769446aee253d17d3da0e"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/indicbertv2/fold0/exports/test_mean.npy",
+          "bytes": 2436224,
+          "sha256": "8a5145fae784acc4b9a99e0420d509e83029daba82063dfd75997acc228c081b"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/indicbertv2/fold0/exports/test_rows.csv",
+          "bytes": 340418,
+          "sha256": "00389d09205a364c9f41847e7ef98249e25fa3f5dcf54e91dad828ec07c3a128"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/indicbertv2/fold1/exports/oof_logits.npy",
+          "bytes": 50444,
+          "sha256": "6c39243c94e35f0ef20dd62c19045a761f1a049235bb23c373db36fc59a23a7e"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/indicbertv2/fold1/exports/oof_mean.npy",
+          "bytes": 6440576,
+          "sha256": "aa46ab370de2f9221e915b4b08192a3fae1ee1c366b3420097cc1a8bb89ecc1e"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/indicbertv2/fold1/exports/oof_rows.csv",
+          "bytes": 894958,
+          "sha256": "f20e8c00f69ecb7bdcccb892c02e189c75b13dc730233fade0c596d766ddfeb5"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/indicbertv2/fold1/exports/dev_logits.npy",
+          "bytes": 18932,
+          "sha256": "8093edb0cdf3736419f52ef4a58ea7caca68d9b5d1ad576804ec63fa207f2db1"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/indicbertv2/fold1/exports/dev_mean.npy",
+          "bytes": 2407040,
+          "sha256": "17e5a111b5184e90eb452c4bec473022ff364f8fe04e1be528948f149824a0a4"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/indicbertv2/fold1/exports/dev_rows.csv",
+          "bytes": 351938,
+          "sha256": "2f814d96390bf3caa5738e655d41a593e7e42e6fc0f0366a2f156b802d3efa12"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/indicbertv2/fold1/exports/test_logits.npy",
+          "bytes": 19160,
+          "sha256": "865d7dafdd0929f3d83352debfd5230ba5395dda07a4eb6e972af1c818d1cd2d"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/indicbertv2/fold1/exports/test_mean.npy",
+          "bytes": 2436224,
+          "sha256": "7b57777314807bdf4f41f323bd7a513973960dca85f433a4ca20490d5e2bbc49"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/indicbertv2/fold1/exports/test_rows.csv",
+          "bytes": 340418,
+          "sha256": "00389d09205a364c9f41847e7ef98249e25fa3f5dcf54e91dad828ec07c3a128"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/indicbertv2/fold2/exports/oof_logits.npy",
+          "bytes": 50396,
+          "sha256": "fedc76fd9a853881fba960485eaf2dde4137c3776b0c6cf1a1e55e5a8504e7d7"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/indicbertv2/fold2/exports/oof_mean.npy",
+          "bytes": 6434432,
+          "sha256": "cc84e9105ebc32012e02cecdebf486f260d5f6338cb7ec3262aa66ff4993be72"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/indicbertv2/fold2/exports/oof_rows.csv",
+          "bytes": 910788,
+          "sha256": "d4cbc5e29da89edead39bcafb649c11612f47f2d9879d6b539ad6501e4dc9cdf"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/indicbertv2/fold2/exports/dev_logits.npy",
+          "bytes": 18932,
+          "sha256": "7aae77b9428185dcb0c45ccf048f3342c838224d4af7b7c66e660a254e3ad776"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/indicbertv2/fold2/exports/dev_mean.npy",
+          "bytes": 2407040,
+          "sha256": "63a34beffbe9cfe07604bf532ff61d2a4f883db7a35a59f7006e905acc9c5715"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/indicbertv2/fold2/exports/dev_rows.csv",
+          "bytes": 351938,
+          "sha256": "2f814d96390bf3caa5738e655d41a593e7e42e6fc0f0366a2f156b802d3efa12"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/indicbertv2/fold2/exports/test_logits.npy",
+          "bytes": 19160,
+          "sha256": "4782cdafa911c26a315653fe83d4bd3cfe2c32c99059b85dd184318991f03293"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/indicbertv2/fold2/exports/test_mean.npy",
+          "bytes": 2436224,
+          "sha256": "8295a9abc6a16adec2fd290bd16bf9f48c76aba37a4ac47899b1082808532886"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/indicbertv2/fold2/exports/test_rows.csv",
+          "bytes": 340418,
+          "sha256": "00389d09205a364c9f41847e7ef98249e25fa3f5dcf54e91dad828ec07c3a128"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/xlmr/fold0/exports/oof_logits.npy",
+          "bytes": 50444,
+          "sha256": "673953c8773862a4366a35243d23e81d55a7f1dae508b6673cd4b7954ac22f7e"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/xlmr/fold0/exports/oof_mean.npy",
+          "bytes": 6440576,
+          "sha256": "901464e63b5610330e813f40e4bae1531a9dc9343129e0b7f53d55b061d9f7b3"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/xlmr/fold0/exports/oof_rows.csv",
+          "bytes": 907292,
+          "sha256": "a33e4b5ec06e259e5fac156de8ac6535db2490e762600dae776051f34587efee"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/xlmr/fold0/exports/dev_logits.npy",
+          "bytes": 18932,
+          "sha256": "e65f826ff6bf4a9c3e172b3bab85e34da382c4c6e13960cb149229c0df0a67af"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/xlmr/fold0/exports/dev_mean.npy",
+          "bytes": 2407040,
+          "sha256": "be600340945a9d2d00ebfd9f73097cd1b10573f97ba2bdad56c484af9642827e"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/xlmr/fold0/exports/dev_rows.csv",
+          "bytes": 351938,
+          "sha256": "2f814d96390bf3caa5738e655d41a593e7e42e6fc0f0366a2f156b802d3efa12"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/xlmr/fold0/exports/test_logits.npy",
+          "bytes": 19160,
+          "sha256": "a0a64e2bda6139a65305a406bdd2a116c486aac1c67875d4860d3acb694f57e7"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/xlmr/fold0/exports/test_mean.npy",
+          "bytes": 2436224,
+          "sha256": "1e19e9e840400b565d88a9f0701b312a93244582d7e7e954e2e184c63e728550"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/xlmr/fold0/exports/test_rows.csv",
+          "bytes": 340418,
+          "sha256": "00389d09205a364c9f41847e7ef98249e25fa3f5dcf54e91dad828ec07c3a128"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/xlmr/fold1/exports/oof_logits.npy",
+          "bytes": 50444,
+          "sha256": "26af37990396395a2eefd5469f96bf6fdd2c734c50da5c94b42c2d499fad1b7f"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/xlmr/fold1/exports/oof_mean.npy",
+          "bytes": 6440576,
+          "sha256": "200f19cfdcab4a7167c9c22b83f36d20e54b92ad645832d14c8bf0603b8d0943"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/xlmr/fold1/exports/oof_rows.csv",
+          "bytes": 894958,
+          "sha256": "f20e8c00f69ecb7bdcccb892c02e189c75b13dc730233fade0c596d766ddfeb5"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/xlmr/fold1/exports/dev_logits.npy",
+          "bytes": 18932,
+          "sha256": "70bdfca1bdbaa57e9748f46ca9ea3fbadfcae9ade09576d5ec8d0a99c7392277"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/xlmr/fold1/exports/dev_mean.npy",
+          "bytes": 2407040,
+          "sha256": "7e0792f12056f3157c7734d9d5f7445a65a85c998a4520bb737d952c57d8589d"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/xlmr/fold1/exports/dev_rows.csv",
+          "bytes": 351938,
+          "sha256": "2f814d96390bf3caa5738e655d41a593e7e42e6fc0f0366a2f156b802d3efa12"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/xlmr/fold1/exports/test_logits.npy",
+          "bytes": 19160,
+          "sha256": "ab0c82b07aa5560c7dabbde5c6cb0385bb35e6c94c6c0a844041f626d67bad3b"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/xlmr/fold1/exports/test_mean.npy",
+          "bytes": 2436224,
+          "sha256": "1930379a3e1c3ecbdd6130474c0a6b7a405e0d9f2179d321f05d564df2cfc07b"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/xlmr/fold1/exports/test_rows.csv",
+          "bytes": 340418,
+          "sha256": "00389d09205a364c9f41847e7ef98249e25fa3f5dcf54e91dad828ec07c3a128"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/xlmr/fold2/exports/oof_logits.npy",
+          "bytes": 50396,
+          "sha256": "39792d31129a2c75de2727b56db6db57ed3b38c5b530240cec55021584e84005"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/xlmr/fold2/exports/oof_mean.npy",
+          "bytes": 6434432,
+          "sha256": "d25385a6f02cec8f5b6a468698d33887342970a7af81afc3c7c4afedead608cc"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/xlmr/fold2/exports/oof_rows.csv",
+          "bytes": 910788,
+          "sha256": "d4cbc5e29da89edead39bcafb649c11612f47f2d9879d6b539ad6501e4dc9cdf"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/xlmr/fold2/exports/dev_logits.npy",
+          "bytes": 18932,
+          "sha256": "412ada15be39cbcf970cccf6ae4116b01020f625c5d74917ee8e6d4d6864ad79"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/xlmr/fold2/exports/dev_mean.npy",
+          "bytes": 2407040,
+          "sha256": "6fa84584067c6e38d187e4aff35b62ec506d212cb28be60e062ffcffe1fc694b"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/xlmr/fold2/exports/dev_rows.csv",
+          "bytes": 351938,
+          "sha256": "2f814d96390bf3caa5738e655d41a593e7e42e6fc0f0366a2f156b802d3efa12"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/xlmr/fold2/exports/test_logits.npy",
+          "bytes": 19160,
+          "sha256": "3a16fae2955a2db240c598549540a5e121f77fdf82161de1e0e56dc591eafc0f"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/xlmr/fold2/exports/test_mean.npy",
+          "bytes": 2436224,
+          "sha256": "47df4e187ec506b4615ba3e5541b13cedf020389109474a0ce987670ca4828bc"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/xlmr/fold2/exports/test_rows.csv",
+          "bytes": 340418,
+          "sha256": "00389d09205a364c9f41847e7ef98249e25fa3f5dcf54e91dad828ec07c3a128"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/mbert/fold0/exports/oof_logits.npy",
+          "bytes": 50444,
+          "sha256": "f04a8937abb7638a7481854d96e820ac61452359e6b7b72f002863136af61bc8"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/mbert/fold0/exports/oof_mean.npy",
+          "bytes": 6440576,
+          "sha256": "d83df60876154ec532b39b7486a863217dbf52a2ea2404990427481d99f86523"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/mbert/fold0/exports/oof_rows.csv",
+          "bytes": 907292,
+          "sha256": "a33e4b5ec06e259e5fac156de8ac6535db2490e762600dae776051f34587efee"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/mbert/fold0/exports/dev_logits.npy",
+          "bytes": 18932,
+          "sha256": "8e1d05d68c0eb1c35b45e2848b4c080d2c2477634118175990201e7bbaee091f"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/mbert/fold0/exports/dev_mean.npy",
+          "bytes": 2407040,
+          "sha256": "ebabbc34307182f5af0127644c2509569ea2591dcd67e579e9d46ae224ca298a"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/mbert/fold0/exports/dev_rows.csv",
+          "bytes": 351938,
+          "sha256": "2f814d96390bf3caa5738e655d41a593e7e42e6fc0f0366a2f156b802d3efa12"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/mbert/fold0/exports/test_logits.npy",
+          "bytes": 19160,
+          "sha256": "ac983578ba7a1bd2d24d9bd7835d0a8bfa019a187eac825797cd2301e13d2769"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/mbert/fold0/exports/test_mean.npy",
+          "bytes": 2436224,
+          "sha256": "86a86f3f7ad468de1ce48554bf2e525cc5d0943d1514dea6d092017d118cc4bc"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/mbert/fold0/exports/test_rows.csv",
+          "bytes": 340418,
+          "sha256": "00389d09205a364c9f41847e7ef98249e25fa3f5dcf54e91dad828ec07c3a128"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/mbert/fold1/exports/oof_logits.npy",
+          "bytes": 50444,
+          "sha256": "6ac60b305faf187613b2a9918ceb19a081e6bbedcc0393ee14cfa0bb123753dd"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/mbert/fold1/exports/oof_mean.npy",
+          "bytes": 6440576,
+          "sha256": "74433fcdd5365ac8f1e0453ade8210de894a052a375e752c6ea22cf1ca9b5b95"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/mbert/fold1/exports/oof_rows.csv",
+          "bytes": 894958,
+          "sha256": "f20e8c00f69ecb7bdcccb892c02e189c75b13dc730233fade0c596d766ddfeb5"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/mbert/fold1/exports/dev_logits.npy",
+          "bytes": 18932,
+          "sha256": "8d47a9fb4b63b6eecbf00b4ca2699e3a2962376710debb176de0104964253458"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/mbert/fold1/exports/dev_mean.npy",
+          "bytes": 2407040,
+          "sha256": "f5b9bbc2b9989ccf043045adcc14d80681c830131d16900fa7bea6cc9a0823f9"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/mbert/fold1/exports/dev_rows.csv",
+          "bytes": 351938,
+          "sha256": "2f814d96390bf3caa5738e655d41a593e7e42e6fc0f0366a2f156b802d3efa12"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/mbert/fold1/exports/test_logits.npy",
+          "bytes": 19160,
+          "sha256": "fbffdb4b21cdd43b52c3350ae1dad3390f738fdfe7d835c72090c4dd4690397b"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/mbert/fold1/exports/test_mean.npy",
+          "bytes": 2436224,
+          "sha256": "7de713ecf27f4fc438141dc633b8cb6544e8a2386161d53eaa2259f7fb5af6f5"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/mbert/fold1/exports/test_rows.csv",
+          "bytes": 340418,
+          "sha256": "00389d09205a364c9f41847e7ef98249e25fa3f5dcf54e91dad828ec07c3a128"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/mbert/fold2/exports/oof_logits.npy",
+          "bytes": 50396,
+          "sha256": "0685997d3070e21e0dff8fc4f5f98862f031b31fb9c3dc8564ac56c81bdec095"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/mbert/fold2/exports/oof_mean.npy",
+          "bytes": 6434432,
+          "sha256": "a6f761a07783810c2c9d20f76e54e717e67fe0d741cb1d47cdd0838c3eee0b75"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/mbert/fold2/exports/oof_rows.csv",
+          "bytes": 910788,
+          "sha256": "d4cbc5e29da89edead39bcafb649c11612f47f2d9879d6b539ad6501e4dc9cdf"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/mbert/fold2/exports/dev_logits.npy",
+          "bytes": 18932,
+          "sha256": "b1a7d18099b0ea9ad8d3381116dc2bda98a0aa4c7394e3f762c3a8400c3abff7"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/mbert/fold2/exports/dev_mean.npy",
+          "bytes": 2407040,
+          "sha256": "9c12ea21683b609b9d85e37a6c5682a862acb854420e583a5924b05c2b387404"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/mbert/fold2/exports/dev_rows.csv",
+          "bytes": 351938,
+          "sha256": "2f814d96390bf3caa5738e655d41a593e7e42e6fc0f0366a2f156b802d3efa12"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/mbert/fold2/exports/test_logits.npy",
+          "bytes": 19160,
+          "sha256": "bba55f56243c5d0f6a19dd2815a98e1cc21a195404ca2a04528716adb3a71746"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/mbert/fold2/exports/test_mean.npy",
+          "bytes": 2436224,
+          "sha256": "919e4eb93d3e7c83f44ba3d091a8eb6e21465ce0d29ae8cb1f3ded3bcf0ca242"
+        },
+        {
+          "path": "Outputs/experts/sentnob/2026/mbert/fold2/exports/test_rows.csv",
+          "bytes": 340418,
+          "sha256": "00389d09205a364c9f41847e7ef98249e25fa3f5dcf54e91dad828ec07c3a128"
+        }
+      ]
+    },
+    {
+      "dataset": "BSC",
+      "seed": 1,
+      "name": "expert-outputs-BSC-seed1.tar.gz",
+      "bytes": 226476897,
+      "sha256": "7ff9f7766996f9ff5e65786ca258193491384ef76874bc9ea2829eaebe2821b8",
+      "files": [
+        {
+          "path": "Outputs/experts/BSC/1/banglabert/fold0/exports/oof_logits.npy",
+          "bytes": 65468,
+          "sha256": "975f70fcc63cb69faf8cddfa223ae452384e0bd91def77f7eb367b7b0be60a7d"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/banglabert/fold0/exports/oof_mean.npy",
+          "bytes": 8363648,
+          "sha256": "e23fc62644185fdf0f9b01e99cc652bdc30558b7e8604fee08a7ee4979c62321"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/banglabert/fold0/exports/oof_rows.csv",
+          "bytes": 1303492,
+          "sha256": "27704541331588b919cefcb96b75a2aa2310d9ee8e2a0836d0cbd83e9e42c605"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/banglabert/fold0/exports/dev_logits.npy",
+          "bytes": 41840,
+          "sha256": "b1ecc6760c76ee4e08e784260c65518c20d6232d0421d1406a98072d89deecc4"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/banglabert/fold0/exports/dev_mean.npy",
+          "bytes": 5339264,
+          "sha256": "f53440de9d7f3ec3791dabe55a80e60e767e9020bf202d4d7e59835551c20907"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/banglabert/fold0/exports/dev_rows.csv",
+          "bytes": 845156,
+          "sha256": "acf90f59bcbe6cb116f8343967604e2c2a7418b0cfe4af94daa835ac5008b62a"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/banglabert/fold0/exports/test_logits.npy",
+          "bytes": 45020,
+          "sha256": "27cb7357e9f64d379be0a15f1caee2e722447a72ba39e76a2e100b370b76d299"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/banglabert/fold0/exports/test_mean.npy",
+          "bytes": 5746304,
+          "sha256": "9e138e3c86bdb77b954751e4e30e738027a3021e3a06a831ca1083c6cf8e1acc"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/banglabert/fold0/exports/test_rows.csv",
+          "bytes": 890454,
+          "sha256": "be0cdf6419a1266a75f1030c15dffb9b82ea43aa1644f46b7f48e606964e3da9"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/banglabert/fold1/exports/oof_logits.npy",
+          "bytes": 64544,
+          "sha256": "03c5d9fc89a88dbf40ddfd2dd303daa88def4b74f1939950c76eccb793ae5ae3"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/banglabert/fold1/exports/oof_mean.npy",
+          "bytes": 8245376,
+          "sha256": "3cdaccc1bf76fb26be4d387c3a47394a32612f188a104451e3fb54dd6c3d08af"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/banglabert/fold1/exports/oof_rows.csv",
+          "bytes": 1311667,
+          "sha256": "0a8747646ca43a8563ea02fdc2bfd7c8ca597d8f257d49d3c9930c2ec2ad192e"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/banglabert/fold1/exports/dev_logits.npy",
+          "bytes": 41840,
+          "sha256": "894a749d287dff8b29dfb7fb15fb5704e3a09a489e75741b966a1a79099de016"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/banglabert/fold1/exports/dev_mean.npy",
+          "bytes": 5339264,
+          "sha256": "aadf7d4bd9c3dc211c160c7727c84eb0c90ba091f81e2d237fc685b4ac1be4e9"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/banglabert/fold1/exports/dev_rows.csv",
+          "bytes": 845156,
+          "sha256": "acf90f59bcbe6cb116f8343967604e2c2a7418b0cfe4af94daa835ac5008b62a"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/banglabert/fold1/exports/test_logits.npy",
+          "bytes": 45020,
+          "sha256": "e86deda26dfd5c109d6672fbb76179fec6ba16edd4129f1d13525b3784a90a55"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/banglabert/fold1/exports/test_mean.npy",
+          "bytes": 5746304,
+          "sha256": "86b1d6ba53f61461f4f6a0e0f5fc14197c1f2bb2a5db6fdd57f18c16e5690e90"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/banglabert/fold1/exports/test_rows.csv",
+          "bytes": 890454,
+          "sha256": "be0cdf6419a1266a75f1030c15dffb9b82ea43aa1644f46b7f48e606964e3da9"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/banglabert/fold2/exports/oof_logits.npy",
+          "bytes": 64928,
+          "sha256": "fc3bf152ff86efa7db9a3ec144196aec3c578b84a8c52d8c15c11554d940d8d1"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/banglabert/fold2/exports/oof_mean.npy",
+          "bytes": 8294528,
+          "sha256": "58000fa7068551ec5e0f86a97f5874207a02f94e32e4925641bc8cdff69c8b0a"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/banglabert/fold2/exports/oof_rows.csv",
+          "bytes": 1343355,
+          "sha256": "e1037b2dba7d1e2c2bb750eb71ea4503c0ab1d3d7f9c7fa461a8ed271424cb42"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/banglabert/fold2/exports/dev_logits.npy",
+          "bytes": 41840,
+          "sha256": "5cda2bc0e6029fdbca61f55f9df0548e9e8b4f8d5bd7d5830829d75e53f14fba"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/banglabert/fold2/exports/dev_mean.npy",
+          "bytes": 5339264,
+          "sha256": "140698ddd841e0902aecbd4c0db7dd5479fa45ad429a870b6ea0a30c3beb7b60"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/banglabert/fold2/exports/dev_rows.csv",
+          "bytes": 845156,
+          "sha256": "acf90f59bcbe6cb116f8343967604e2c2a7418b0cfe4af94daa835ac5008b62a"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/banglabert/fold2/exports/test_logits.npy",
+          "bytes": 45020,
+          "sha256": "fd84d0b031886921a1a8f1894a6533fc97b7e78814487c0ac393b6d89b96d1bb"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/banglabert/fold2/exports/test_mean.npy",
+          "bytes": 5746304,
+          "sha256": "7a5c17f81b13a9d40db052aef986d3afae2910928502fd95fc005b5bf6eb24b3"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/banglabert/fold2/exports/test_rows.csv",
+          "bytes": 890454,
+          "sha256": "be0cdf6419a1266a75f1030c15dffb9b82ea43aa1644f46b7f48e606964e3da9"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/indicbertv2/fold0/exports/oof_logits.npy",
+          "bytes": 65468,
+          "sha256": "f082c24b04f471fbd505cbee660d6a65663a92da119517e6e595197eeee81642"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/indicbertv2/fold0/exports/oof_mean.npy",
+          "bytes": 8363648,
+          "sha256": "58f5b674f0572fe5f7ec753b650e704eb79040780bd92c4dc2cb9fefc300a0c0"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/indicbertv2/fold0/exports/oof_rows.csv",
+          "bytes": 1303492,
+          "sha256": "27704541331588b919cefcb96b75a2aa2310d9ee8e2a0836d0cbd83e9e42c605"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/indicbertv2/fold0/exports/dev_logits.npy",
+          "bytes": 41840,
+          "sha256": "e49697ae61d6f2927c2216fb7762bf3e170b580057488ba8c80620dad65dd476"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/indicbertv2/fold0/exports/dev_mean.npy",
+          "bytes": 5339264,
+          "sha256": "5eacd9aad5d915356ac29f8e207abff2b0e7b6e7138a6e2b62ac1738f5d53f4d"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/indicbertv2/fold0/exports/dev_rows.csv",
+          "bytes": 845156,
+          "sha256": "acf90f59bcbe6cb116f8343967604e2c2a7418b0cfe4af94daa835ac5008b62a"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/indicbertv2/fold0/exports/test_logits.npy",
+          "bytes": 45020,
+          "sha256": "a4b8f9b4b1fdbbdfe9a49d662c8d709a10c0aae81e8589124732136d68100e4e"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/indicbertv2/fold0/exports/test_mean.npy",
+          "bytes": 5746304,
+          "sha256": "6f4f05209bcf8a352691a5da0c0e096145582e511739955ba41e0359c6eb7c2f"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/indicbertv2/fold0/exports/test_rows.csv",
+          "bytes": 890454,
+          "sha256": "be0cdf6419a1266a75f1030c15dffb9b82ea43aa1644f46b7f48e606964e3da9"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/indicbertv2/fold1/exports/oof_logits.npy",
+          "bytes": 64544,
+          "sha256": "b3bbf93e539ed39e5860a356717b1fd54d9e275be89374d037f884002614945b"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/indicbertv2/fold1/exports/oof_mean.npy",
+          "bytes": 8245376,
+          "sha256": "14ee7c8d0e26ecdab1e9ac1d867ae3673b85b1b79f9dcc0b3ffd7d4ef9421050"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/indicbertv2/fold1/exports/oof_rows.csv",
+          "bytes": 1311667,
+          "sha256": "0a8747646ca43a8563ea02fdc2bfd7c8ca597d8f257d49d3c9930c2ec2ad192e"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/indicbertv2/fold1/exports/dev_logits.npy",
+          "bytes": 41840,
+          "sha256": "9ca0cea288a2fa996457860519413ca804ef49c1d0337baca4cb6e8c77e8f5f7"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/indicbertv2/fold1/exports/dev_mean.npy",
+          "bytes": 5339264,
+          "sha256": "1e58eea6823cfae4917a5e8327c0a39f05760026924ab7f5afba9661969b0d34"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/indicbertv2/fold1/exports/dev_rows.csv",
+          "bytes": 845156,
+          "sha256": "acf90f59bcbe6cb116f8343967604e2c2a7418b0cfe4af94daa835ac5008b62a"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/indicbertv2/fold1/exports/test_logits.npy",
+          "bytes": 45020,
+          "sha256": "dd803975c45342a9badbc47c79c549f11e05a667cb91b0b0210fbe51a22e4090"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/indicbertv2/fold1/exports/test_mean.npy",
+          "bytes": 5746304,
+          "sha256": "c3bc0a4bef24fc2b64ddd083b1cb4e563df03db9d3a53f881a1e43e4c041f89e"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/indicbertv2/fold1/exports/test_rows.csv",
+          "bytes": 890454,
+          "sha256": "be0cdf6419a1266a75f1030c15dffb9b82ea43aa1644f46b7f48e606964e3da9"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/indicbertv2/fold2/exports/oof_logits.npy",
+          "bytes": 64928,
+          "sha256": "57363ee102134e5eb5fc0a7dc6d9f6f9fab2c00a67af3146ad6bf688e10d39e0"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/indicbertv2/fold2/exports/oof_mean.npy",
+          "bytes": 8294528,
+          "sha256": "7c0f739cdc3d0d568af2b5fdf676202a95b3ece561de7722877de85872628932"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/indicbertv2/fold2/exports/oof_rows.csv",
+          "bytes": 1343355,
+          "sha256": "e1037b2dba7d1e2c2bb750eb71ea4503c0ab1d3d7f9c7fa461a8ed271424cb42"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/indicbertv2/fold2/exports/dev_logits.npy",
+          "bytes": 41840,
+          "sha256": "ccdc82511021f726ff985342da648836667c263dfe2eb44924d998979040e32e"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/indicbertv2/fold2/exports/dev_mean.npy",
+          "bytes": 5339264,
+          "sha256": "c57d11853a044d0c49a77c83d4bd166892c9d8ea6c8e1da267910f2169ee70bd"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/indicbertv2/fold2/exports/dev_rows.csv",
+          "bytes": 845156,
+          "sha256": "acf90f59bcbe6cb116f8343967604e2c2a7418b0cfe4af94daa835ac5008b62a"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/indicbertv2/fold2/exports/test_logits.npy",
+          "bytes": 45020,
+          "sha256": "90df9b64e9b4bdbe87271fa8a40aff1721de8cef0bd27474e2efd5c0a2a84abb"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/indicbertv2/fold2/exports/test_mean.npy",
+          "bytes": 5746304,
+          "sha256": "841ea7e9201314657b915404cbe7f08358d98e4a0cd6f74626e72816f9c39400"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/indicbertv2/fold2/exports/test_rows.csv",
+          "bytes": 890454,
+          "sha256": "be0cdf6419a1266a75f1030c15dffb9b82ea43aa1644f46b7f48e606964e3da9"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/xlmr/fold0/exports/oof_logits.npy",
+          "bytes": 65468,
+          "sha256": "07735626983786a8c5b7489bfe6f645f7036e62585f32b0d92388337c0e5d1e6"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/xlmr/fold0/exports/oof_mean.npy",
+          "bytes": 8363648,
+          "sha256": "890339b94dd1ce3fd5ff26ff1127913324527b53884f0d1a74713202f6adf4e6"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/xlmr/fold0/exports/oof_rows.csv",
+          "bytes": 1303492,
+          "sha256": "27704541331588b919cefcb96b75a2aa2310d9ee8e2a0836d0cbd83e9e42c605"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/xlmr/fold0/exports/dev_logits.npy",
+          "bytes": 41840,
+          "sha256": "2d71073fc533bb1d5cba3e37638301ec4e6ea4e69909130094310a7ad8a630f7"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/xlmr/fold0/exports/dev_mean.npy",
+          "bytes": 5339264,
+          "sha256": "d1e053abc191f5230eb057a7cb8872803b211ad587f61c5ed5c335863f6a9f92"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/xlmr/fold0/exports/dev_rows.csv",
+          "bytes": 845156,
+          "sha256": "acf90f59bcbe6cb116f8343967604e2c2a7418b0cfe4af94daa835ac5008b62a"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/xlmr/fold0/exports/test_logits.npy",
+          "bytes": 45020,
+          "sha256": "ee8efabb90043b382cef3df3ecb69af08ccfe6442530f38e68fa07b59347a025"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/xlmr/fold0/exports/test_mean.npy",
+          "bytes": 5746304,
+          "sha256": "84c8b862c94b6e958ead33314930363cb9ddb45edd02827decd881a32470e175"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/xlmr/fold0/exports/test_rows.csv",
+          "bytes": 890454,
+          "sha256": "be0cdf6419a1266a75f1030c15dffb9b82ea43aa1644f46b7f48e606964e3da9"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/xlmr/fold1/exports/oof_logits.npy",
+          "bytes": 64544,
+          "sha256": "99514ad14c3534aac5a46a720f96d061124f14fec74eec771ad07bf207e15231"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/xlmr/fold1/exports/oof_mean.npy",
+          "bytes": 8245376,
+          "sha256": "73432e29060d64fb4af99d0619f99a432a0369d547192fd422b321dc1f660106"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/xlmr/fold1/exports/oof_rows.csv",
+          "bytes": 1311667,
+          "sha256": "0a8747646ca43a8563ea02fdc2bfd7c8ca597d8f257d49d3c9930c2ec2ad192e"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/xlmr/fold1/exports/dev_logits.npy",
+          "bytes": 41840,
+          "sha256": "00811d9d3f2cfe73558271204da978224fe60badb3a6fae0c8a5ab7bc301ffad"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/xlmr/fold1/exports/dev_mean.npy",
+          "bytes": 5339264,
+          "sha256": "ab29324767996fc6502ba09eee63125e95b2bbdd4607fda901b763aaceaa3c49"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/xlmr/fold1/exports/dev_rows.csv",
+          "bytes": 845156,
+          "sha256": "acf90f59bcbe6cb116f8343967604e2c2a7418b0cfe4af94daa835ac5008b62a"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/xlmr/fold1/exports/test_logits.npy",
+          "bytes": 45020,
+          "sha256": "aff400567ac80bbecdee986c1c6267fccdcf92d48dc3a757aeca8d9bd5fc1c3d"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/xlmr/fold1/exports/test_mean.npy",
+          "bytes": 5746304,
+          "sha256": "28feb9e0ba64ffb064df72c719e24c7bfa975d4e5af847693c3301346a953e04"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/xlmr/fold1/exports/test_rows.csv",
+          "bytes": 890454,
+          "sha256": "be0cdf6419a1266a75f1030c15dffb9b82ea43aa1644f46b7f48e606964e3da9"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/xlmr/fold2/exports/oof_logits.npy",
+          "bytes": 64928,
+          "sha256": "10316867b3a4ac580c5ce17439e729b535bbe33197a9e0bff03812cd5da81a01"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/xlmr/fold2/exports/oof_mean.npy",
+          "bytes": 8294528,
+          "sha256": "3ef230038148d4232840b08c8396e85504a2cc58b5c9822de875c65e644a7a30"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/xlmr/fold2/exports/oof_rows.csv",
+          "bytes": 1343355,
+          "sha256": "e1037b2dba7d1e2c2bb750eb71ea4503c0ab1d3d7f9c7fa461a8ed271424cb42"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/xlmr/fold2/exports/dev_logits.npy",
+          "bytes": 41840,
+          "sha256": "be0ebe086ea9abd6efb5bbe350802502f957b8015b55b306e4d7b80176c6bafb"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/xlmr/fold2/exports/dev_mean.npy",
+          "bytes": 5339264,
+          "sha256": "c239c200cdae11e991b6c92ea380a17d675cb4678ab4233761aab436383d67aa"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/xlmr/fold2/exports/dev_rows.csv",
+          "bytes": 845156,
+          "sha256": "acf90f59bcbe6cb116f8343967604e2c2a7418b0cfe4af94daa835ac5008b62a"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/xlmr/fold2/exports/test_logits.npy",
+          "bytes": 45020,
+          "sha256": "a51385a6c7bb60026221db975d86393081bcb1d3b7192fb40a5b13972b71061d"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/xlmr/fold2/exports/test_mean.npy",
+          "bytes": 5746304,
+          "sha256": "3cbcca335c88aed7190bf259fd30c5fc29463ae94ed61a46c5fd422bf8c7a7ef"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/xlmr/fold2/exports/test_rows.csv",
+          "bytes": 890454,
+          "sha256": "be0cdf6419a1266a75f1030c15dffb9b82ea43aa1644f46b7f48e606964e3da9"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/mbert/fold0/exports/oof_logits.npy",
+          "bytes": 65468,
+          "sha256": "7cc37781d93c7e0c02fc553c228e7d623e75ec305e6eb802dd3a2c7db3f96696"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/mbert/fold0/exports/oof_mean.npy",
+          "bytes": 8363648,
+          "sha256": "adee90010e4164f3aadb295c972ef289b8e332549ce19564d4f8b14844bad61b"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/mbert/fold0/exports/oof_rows.csv",
+          "bytes": 1303492,
+          "sha256": "27704541331588b919cefcb96b75a2aa2310d9ee8e2a0836d0cbd83e9e42c605"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/mbert/fold0/exports/dev_logits.npy",
+          "bytes": 41840,
+          "sha256": "0b967dbdcc3b13f621fc789045a5665e433a688e00ec637531fd32be374df982"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/mbert/fold0/exports/dev_mean.npy",
+          "bytes": 5339264,
+          "sha256": "f25f79551bbc6d7a5c87e859030074dcde429225057d29cf53619980fc9580f6"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/mbert/fold0/exports/dev_rows.csv",
+          "bytes": 845156,
+          "sha256": "acf90f59bcbe6cb116f8343967604e2c2a7418b0cfe4af94daa835ac5008b62a"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/mbert/fold0/exports/test_logits.npy",
+          "bytes": 45020,
+          "sha256": "5bccfb5d627e541dfca3f32addaf5ac8622916a6ebc7100719e0c9ceda30d48c"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/mbert/fold0/exports/test_mean.npy",
+          "bytes": 5746304,
+          "sha256": "d4e888376048d27d6827249c6b6faa846c4d2e989f981b2bb238d424e78bcf34"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/mbert/fold0/exports/test_rows.csv",
+          "bytes": 890454,
+          "sha256": "be0cdf6419a1266a75f1030c15dffb9b82ea43aa1644f46b7f48e606964e3da9"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/mbert/fold1/exports/oof_logits.npy",
+          "bytes": 64544,
+          "sha256": "383bd3e8244d3620e018d88eaf2880bd7acb197343a0c1b013b4e3db8538b517"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/mbert/fold1/exports/oof_mean.npy",
+          "bytes": 8245376,
+          "sha256": "d64bf8849f565bfb8e48a242e32b231da35a16d12889a84badfef01a3743a355"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/mbert/fold1/exports/oof_rows.csv",
+          "bytes": 1311667,
+          "sha256": "0a8747646ca43a8563ea02fdc2bfd7c8ca597d8f257d49d3c9930c2ec2ad192e"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/mbert/fold1/exports/dev_logits.npy",
+          "bytes": 41840,
+          "sha256": "53b4464fd8ce353a7e2b73f48da5c936508a2164d5b3c451d4c9b1b73d7e551a"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/mbert/fold1/exports/dev_mean.npy",
+          "bytes": 5339264,
+          "sha256": "bc6564ff15470a9923d53e591145c9be0cceff5899bd2536330bc036dad0ed27"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/mbert/fold1/exports/dev_rows.csv",
+          "bytes": 845156,
+          "sha256": "acf90f59bcbe6cb116f8343967604e2c2a7418b0cfe4af94daa835ac5008b62a"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/mbert/fold1/exports/test_logits.npy",
+          "bytes": 45020,
+          "sha256": "4fd7ff2c49b9b6bf752f652e219f57d153b5100a935c9a3f9395a1e2cf720435"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/mbert/fold1/exports/test_mean.npy",
+          "bytes": 5746304,
+          "sha256": "ce90707283c09101ce59e35fda597d95314e14cda25871126d79fef1d000a6ff"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/mbert/fold1/exports/test_rows.csv",
+          "bytes": 890454,
+          "sha256": "be0cdf6419a1266a75f1030c15dffb9b82ea43aa1644f46b7f48e606964e3da9"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/mbert/fold2/exports/oof_logits.npy",
+          "bytes": 64928,
+          "sha256": "227fa980b0848020cdbae4862d3eb4b19e2a91d2122b6157c05be937a6a61d26"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/mbert/fold2/exports/oof_mean.npy",
+          "bytes": 8294528,
+          "sha256": "6e9ce4b46407788b79b45d4d8ec02ba52bdb977426434c1a1e7550181082cd7a"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/mbert/fold2/exports/oof_rows.csv",
+          "bytes": 1343355,
+          "sha256": "e1037b2dba7d1e2c2bb750eb71ea4503c0ab1d3d7f9c7fa461a8ed271424cb42"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/mbert/fold2/exports/dev_logits.npy",
+          "bytes": 41840,
+          "sha256": "28f0f7b26a3bf24dd8c2867c8276eee3ee145e3404c21482bfd9adee136a8c2d"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/mbert/fold2/exports/dev_mean.npy",
+          "bytes": 5339264,
+          "sha256": "797394cd4615b59a90a195fc0382eba8d485fd5a562e0aa5ac79fa97e7765c1b"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/mbert/fold2/exports/dev_rows.csv",
+          "bytes": 845156,
+          "sha256": "acf90f59bcbe6cb116f8343967604e2c2a7418b0cfe4af94daa835ac5008b62a"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/mbert/fold2/exports/test_logits.npy",
+          "bytes": 45020,
+          "sha256": "6406b6eb4c609de9c29fef4e6170178a31fa7b043370cf0dcb3b91dda1dad3b9"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/mbert/fold2/exports/test_mean.npy",
+          "bytes": 5746304,
+          "sha256": "39e76d98594af6dc0b7334e62e2768033f8e7eadf749c13b75f78cf636c05f79"
+        },
+        {
+          "path": "Outputs/experts/BSC/1/mbert/fold2/exports/test_rows.csv",
+          "bytes": 890454,
+          "sha256": "be0cdf6419a1266a75f1030c15dffb9b82ea43aa1644f46b7f48e606964e3da9"
+        }
+      ]
+    },
+    {
+      "dataset": "BSC",
+      "seed": 42,
+      "name": "expert-outputs-BSC-seed42.tar.gz",
+      "bytes": 226445272,
+      "sha256": "f541db180c70c544fe916b986253231cd4cc3d485d396fe58eb3e2f97a550171",
+      "files": [
+        {
+          "path": "Outputs/experts/BSC/42/banglabert/fold0/exports/oof_logits.npy",
+          "bytes": 65468,
+          "sha256": "58c9138b7c97c0ce203adc6106bd624639154ff58b75c5f30b96778c29a4bd18"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/banglabert/fold0/exports/oof_mean.npy",
+          "bytes": 8363648,
+          "sha256": "11e612987e0c949b011cca1c33c9272cf22355dcb15fd155f69a750b4d5697cd"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/banglabert/fold0/exports/oof_rows.csv",
+          "bytes": 1303492,
+          "sha256": "27704541331588b919cefcb96b75a2aa2310d9ee8e2a0836d0cbd83e9e42c605"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/banglabert/fold0/exports/dev_logits.npy",
+          "bytes": 41840,
+          "sha256": "01d5b99b8648cd0b90f7a24152f0077ae1e1a08885481a0f415c14e0ec12af25"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/banglabert/fold0/exports/dev_mean.npy",
+          "bytes": 5339264,
+          "sha256": "866d8f7be9ac751d4a897efe3821d5b764d14d5d85a75e1967a1a707146b15a6"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/banglabert/fold0/exports/dev_rows.csv",
+          "bytes": 845156,
+          "sha256": "acf90f59bcbe6cb116f8343967604e2c2a7418b0cfe4af94daa835ac5008b62a"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/banglabert/fold0/exports/test_logits.npy",
+          "bytes": 45020,
+          "sha256": "2beb2f21fee711c046d4982272d2c211dad1a4216cc42ad4798a195d5da9fe59"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/banglabert/fold0/exports/test_mean.npy",
+          "bytes": 5746304,
+          "sha256": "6589ecb51c006feb1660705cac3b41240ed26be4be05c3810f3e02e3805b88e3"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/banglabert/fold0/exports/test_rows.csv",
+          "bytes": 890454,
+          "sha256": "be0cdf6419a1266a75f1030c15dffb9b82ea43aa1644f46b7f48e606964e3da9"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/banglabert/fold1/exports/oof_logits.npy",
+          "bytes": 64544,
+          "sha256": "71e4477cb027d1bbf561dfd962bfca6945051d62c3c7c677de8a2cd4c8cfb611"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/banglabert/fold1/exports/oof_mean.npy",
+          "bytes": 8245376,
+          "sha256": "2f69739111ad2bf950a593ea0059782d9ba817b19b03328dda46c0635f666ce3"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/banglabert/fold1/exports/oof_rows.csv",
+          "bytes": 1311667,
+          "sha256": "0a8747646ca43a8563ea02fdc2bfd7c8ca597d8f257d49d3c9930c2ec2ad192e"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/banglabert/fold1/exports/dev_logits.npy",
+          "bytes": 41840,
+          "sha256": "c79f15ae3ab61d4db7b01acddcf6e0588acfdf9d3b94821b1ece1df48a051290"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/banglabert/fold1/exports/dev_mean.npy",
+          "bytes": 5339264,
+          "sha256": "b46629b471d235c817d8b432d469a9a3aa0bed0ecf261cf04192049ce07302cb"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/banglabert/fold1/exports/dev_rows.csv",
+          "bytes": 845156,
+          "sha256": "acf90f59bcbe6cb116f8343967604e2c2a7418b0cfe4af94daa835ac5008b62a"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/banglabert/fold1/exports/test_logits.npy",
+          "bytes": 45020,
+          "sha256": "c66aba22f10efca2f9dfbfd47b64bc8244f6ac4adfcf00afbc92f84d6fa57fa3"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/banglabert/fold1/exports/test_mean.npy",
+          "bytes": 5746304,
+          "sha256": "537404d3b14634908b91ba4ff3f63788061aca564aa6e475292227c66927d995"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/banglabert/fold1/exports/test_rows.csv",
+          "bytes": 890454,
+          "sha256": "be0cdf6419a1266a75f1030c15dffb9b82ea43aa1644f46b7f48e606964e3da9"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/banglabert/fold2/exports/oof_logits.npy",
+          "bytes": 64928,
+          "sha256": "95237bb04f4558795785d36701793a4ef2e8a0151e491fb088a21326ad6b406f"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/banglabert/fold2/exports/oof_mean.npy",
+          "bytes": 8294528,
+          "sha256": "a882f9bf164a51cb85b58a157dfc6bbead9621f8de7eeef093e5895654dca777"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/banglabert/fold2/exports/oof_rows.csv",
+          "bytes": 1343355,
+          "sha256": "e1037b2dba7d1e2c2bb750eb71ea4503c0ab1d3d7f9c7fa461a8ed271424cb42"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/banglabert/fold2/exports/dev_logits.npy",
+          "bytes": 41840,
+          "sha256": "006735c1f996aaad242f55f9f141e26dd2513120cf044583fc81fd5bfa8c96eb"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/banglabert/fold2/exports/dev_mean.npy",
+          "bytes": 5339264,
+          "sha256": "ae4c614fa7e553f2e535d6f805cc1b45c58fb69f1671ddff6e8fe1ef55796692"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/banglabert/fold2/exports/dev_rows.csv",
+          "bytes": 845156,
+          "sha256": "acf90f59bcbe6cb116f8343967604e2c2a7418b0cfe4af94daa835ac5008b62a"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/banglabert/fold2/exports/test_logits.npy",
+          "bytes": 45020,
+          "sha256": "f31e8242ffd04842f165b2af6c3107f849b2238769f24c40be5c68c184d1c7b5"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/banglabert/fold2/exports/test_mean.npy",
+          "bytes": 5746304,
+          "sha256": "b5969e3c18603b991a50c2b636b6d381ab6e8a6a5db40570c6120e07242282a6"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/banglabert/fold2/exports/test_rows.csv",
+          "bytes": 890454,
+          "sha256": "be0cdf6419a1266a75f1030c15dffb9b82ea43aa1644f46b7f48e606964e3da9"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/indicbertv2/fold0/exports/oof_logits.npy",
+          "bytes": 65468,
+          "sha256": "283d0c09e0e3b5e9072918657a9ef263f1829b7a1b41b529b2a5eb2e446179d9"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/indicbertv2/fold0/exports/oof_mean.npy",
+          "bytes": 8363648,
+          "sha256": "722b2410eb8379f7a256c1386afa33369fdfd52152feddb4a986a7cb0a1f1053"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/indicbertv2/fold0/exports/oof_rows.csv",
+          "bytes": 1303492,
+          "sha256": "27704541331588b919cefcb96b75a2aa2310d9ee8e2a0836d0cbd83e9e42c605"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/indicbertv2/fold0/exports/dev_logits.npy",
+          "bytes": 41840,
+          "sha256": "8f388a888a685d1c3ae3c5cd7535468b1a9787f191884e4cc9565cbea001a5a7"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/indicbertv2/fold0/exports/dev_mean.npy",
+          "bytes": 5339264,
+          "sha256": "3d6c60e901b80db3a07f4393f9f88c7c0fa3cc10f6ab3a2fc43f2eb8486a6a84"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/indicbertv2/fold0/exports/dev_rows.csv",
+          "bytes": 845156,
+          "sha256": "acf90f59bcbe6cb116f8343967604e2c2a7418b0cfe4af94daa835ac5008b62a"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/indicbertv2/fold0/exports/test_logits.npy",
+          "bytes": 45020,
+          "sha256": "bc107bfb62cddc29a0434932da8f2462d66394a165584cdd9a8399dfb087a874"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/indicbertv2/fold0/exports/test_mean.npy",
+          "bytes": 5746304,
+          "sha256": "10f6e4011452e83317810da762450a643de5ab1154768c336d9c882afcaabd29"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/indicbertv2/fold0/exports/test_rows.csv",
+          "bytes": 890454,
+          "sha256": "be0cdf6419a1266a75f1030c15dffb9b82ea43aa1644f46b7f48e606964e3da9"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/indicbertv2/fold1/exports/oof_logits.npy",
+          "bytes": 64544,
+          "sha256": "b657d86d57d4ffc905bd38455131806e5d210933f8a8e2e4d5230c6b8f63cef8"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/indicbertv2/fold1/exports/oof_mean.npy",
+          "bytes": 8245376,
+          "sha256": "8dba35de2bc005e787b2f7ff0ff594bd1ee734fb73187135ba89d618c2337852"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/indicbertv2/fold1/exports/oof_rows.csv",
+          "bytes": 1311667,
+          "sha256": "0a8747646ca43a8563ea02fdc2bfd7c8ca597d8f257d49d3c9930c2ec2ad192e"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/indicbertv2/fold1/exports/dev_logits.npy",
+          "bytes": 41840,
+          "sha256": "3a15f223f9e9e5af8ded1e8ceb9628c061e8a4c8d2abb7cbcbaadbad4a640394"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/indicbertv2/fold1/exports/dev_mean.npy",
+          "bytes": 5339264,
+          "sha256": "7fad81d5f6fc2133c8d46db524a4627efc7203a251cb9e04ddb9dea2751d560d"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/indicbertv2/fold1/exports/dev_rows.csv",
+          "bytes": 845156,
+          "sha256": "acf90f59bcbe6cb116f8343967604e2c2a7418b0cfe4af94daa835ac5008b62a"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/indicbertv2/fold1/exports/test_logits.npy",
+          "bytes": 45020,
+          "sha256": "4a52f088a54a555463190df544309d8101caae53a2a768ebd90ab28b86a30366"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/indicbertv2/fold1/exports/test_mean.npy",
+          "bytes": 5746304,
+          "sha256": "29ef3de0b93ad2e4c1326c551556807f7a17bc49dc60b61ff83aed453786cee3"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/indicbertv2/fold1/exports/test_rows.csv",
+          "bytes": 890454,
+          "sha256": "be0cdf6419a1266a75f1030c15dffb9b82ea43aa1644f46b7f48e606964e3da9"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/indicbertv2/fold2/exports/oof_logits.npy",
+          "bytes": 64928,
+          "sha256": "89d8c6596a15ee64cca820158f6d83d60c78ce52f3a4985a18fc823551c52008"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/indicbertv2/fold2/exports/oof_mean.npy",
+          "bytes": 8294528,
+          "sha256": "53b66ddeccfbe0ab0ff44c54982395cd46b6a78d71b926c50c1e1f97f6c18364"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/indicbertv2/fold2/exports/oof_rows.csv",
+          "bytes": 1343355,
+          "sha256": "e1037b2dba7d1e2c2bb750eb71ea4503c0ab1d3d7f9c7fa461a8ed271424cb42"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/indicbertv2/fold2/exports/dev_logits.npy",
+          "bytes": 41840,
+          "sha256": "5b7c34b7e8e38df8df036d31cdaf6c50470ed356588a4f21fd4a9f29515024cf"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/indicbertv2/fold2/exports/dev_mean.npy",
+          "bytes": 5339264,
+          "sha256": "5ec3f7c3e64bb32fc56e5aad9b4b771f0723f6e2e5c1820fe69b3c97db22821b"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/indicbertv2/fold2/exports/dev_rows.csv",
+          "bytes": 845156,
+          "sha256": "acf90f59bcbe6cb116f8343967604e2c2a7418b0cfe4af94daa835ac5008b62a"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/indicbertv2/fold2/exports/test_logits.npy",
+          "bytes": 45020,
+          "sha256": "52e8d9d629ae7ee3103fe85a829a2b47c4b0d96f3bd1967230f8eca1cb426aef"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/indicbertv2/fold2/exports/test_mean.npy",
+          "bytes": 5746304,
+          "sha256": "675eb179fef7153134e6ee6ffe1933a071d6168344735f4ed4b0aa42133cddf2"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/indicbertv2/fold2/exports/test_rows.csv",
+          "bytes": 890454,
+          "sha256": "be0cdf6419a1266a75f1030c15dffb9b82ea43aa1644f46b7f48e606964e3da9"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/xlmr/fold0/exports/oof_logits.npy",
+          "bytes": 65468,
+          "sha256": "af553fee26e944d173cdb090b3c37d08b8d2af0c32532065135c62b80b1fb65e"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/xlmr/fold0/exports/oof_mean.npy",
+          "bytes": 8363648,
+          "sha256": "b398836b7dd4ac4fb24d3daca68993bdc9441335b263bcff798568f9b4e9455d"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/xlmr/fold0/exports/oof_rows.csv",
+          "bytes": 1303492,
+          "sha256": "27704541331588b919cefcb96b75a2aa2310d9ee8e2a0836d0cbd83e9e42c605"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/xlmr/fold0/exports/dev_logits.npy",
+          "bytes": 41840,
+          "sha256": "1931953310e5cf4e799357076481088d25160edccd06ae2e9511d84202fe6315"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/xlmr/fold0/exports/dev_mean.npy",
+          "bytes": 5339264,
+          "sha256": "16539c99caaee23d1e9e384c6599c820d2c35562b7c1fe92cfbfee158ad96f71"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/xlmr/fold0/exports/dev_rows.csv",
+          "bytes": 845156,
+          "sha256": "acf90f59bcbe6cb116f8343967604e2c2a7418b0cfe4af94daa835ac5008b62a"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/xlmr/fold0/exports/test_logits.npy",
+          "bytes": 45020,
+          "sha256": "68440cd8bb72c861651c0e2a7485c0c18d4f61a21d617a23e069d80fd23668cf"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/xlmr/fold0/exports/test_mean.npy",
+          "bytes": 5746304,
+          "sha256": "0d4e6de0d9797fd9877a60b8231c2c635a45eb2e416b72f0c669e6fef97ed025"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/xlmr/fold0/exports/test_rows.csv",
+          "bytes": 890454,
+          "sha256": "be0cdf6419a1266a75f1030c15dffb9b82ea43aa1644f46b7f48e606964e3da9"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/xlmr/fold1/exports/oof_logits.npy",
+          "bytes": 64544,
+          "sha256": "ee9484ea0b66275a63bdfe54ccc85ba7ac3674f47308dd2d3239f91466e24ea2"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/xlmr/fold1/exports/oof_mean.npy",
+          "bytes": 8245376,
+          "sha256": "f5eb3239796603dc3b3576ede4afcec18d2a4f170a961432d00639bd389188fd"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/xlmr/fold1/exports/oof_rows.csv",
+          "bytes": 1311667,
+          "sha256": "0a8747646ca43a8563ea02fdc2bfd7c8ca597d8f257d49d3c9930c2ec2ad192e"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/xlmr/fold1/exports/dev_logits.npy",
+          "bytes": 41840,
+          "sha256": "db421956d2e31bf8f9e7127101f9fcf6186beb542ca716f4e10858b723c49dc7"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/xlmr/fold1/exports/dev_mean.npy",
+          "bytes": 5339264,
+          "sha256": "25c9ed07b0a638ecaf4b19a23ac20ca3ab514d47eec77cd8ef730b4804b8ce35"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/xlmr/fold1/exports/dev_rows.csv",
+          "bytes": 845156,
+          "sha256": "acf90f59bcbe6cb116f8343967604e2c2a7418b0cfe4af94daa835ac5008b62a"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/xlmr/fold1/exports/test_logits.npy",
+          "bytes": 45020,
+          "sha256": "c4dcb10cfd49cbda217fd0634c303c8219eb2db8212fabd1a75a8f8d59f094ef"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/xlmr/fold1/exports/test_mean.npy",
+          "bytes": 5746304,
+          "sha256": "270f45d128dbe5fc65da41818f1c53ef84da00b78012314745d8216e6418fd69"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/xlmr/fold1/exports/test_rows.csv",
+          "bytes": 890454,
+          "sha256": "be0cdf6419a1266a75f1030c15dffb9b82ea43aa1644f46b7f48e606964e3da9"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/xlmr/fold2/exports/oof_logits.npy",
+          "bytes": 64928,
+          "sha256": "0e49d45c14de4c5452d885e32d16be910ba92a677cf6dd13b7042b1151c288a6"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/xlmr/fold2/exports/oof_mean.npy",
+          "bytes": 8294528,
+          "sha256": "675e5a9dcb40efc378ee00c0fa4dfb6645016a781bcb18e5b1965d0dda9011f2"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/xlmr/fold2/exports/oof_rows.csv",
+          "bytes": 1343355,
+          "sha256": "e1037b2dba7d1e2c2bb750eb71ea4503c0ab1d3d7f9c7fa461a8ed271424cb42"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/xlmr/fold2/exports/dev_logits.npy",
+          "bytes": 41840,
+          "sha256": "fc3cd2e645dcca4c63667a3c92437d1d080fe8b83b15444df64d418bd47963b1"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/xlmr/fold2/exports/dev_mean.npy",
+          "bytes": 5339264,
+          "sha256": "43f9f981724ed786e1069925c8bfdc22bec6d1446e36536893bbf1ce7922fe65"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/xlmr/fold2/exports/dev_rows.csv",
+          "bytes": 845156,
+          "sha256": "acf90f59bcbe6cb116f8343967604e2c2a7418b0cfe4af94daa835ac5008b62a"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/xlmr/fold2/exports/test_logits.npy",
+          "bytes": 45020,
+          "sha256": "b28781debe58515beab85ddcc76c6fc2013d2890c83737d748b07b2d07783f09"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/xlmr/fold2/exports/test_mean.npy",
+          "bytes": 5746304,
+          "sha256": "87182d6cb5a2429e4df3f5210ae90347cb2382acd151f72600c596b2058a4a3a"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/xlmr/fold2/exports/test_rows.csv",
+          "bytes": 890454,
+          "sha256": "be0cdf6419a1266a75f1030c15dffb9b82ea43aa1644f46b7f48e606964e3da9"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/mbert/fold0/exports/oof_logits.npy",
+          "bytes": 65468,
+          "sha256": "b8965f65a3213f138165ce832210a04839a3ea504da383b636e1cc1e44b0f156"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/mbert/fold0/exports/oof_mean.npy",
+          "bytes": 8363648,
+          "sha256": "bc040155d937d801d436fc3b8a83caaff26c60bed8315ec4cc5a99ed9c00932b"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/mbert/fold0/exports/oof_rows.csv",
+          "bytes": 1303492,
+          "sha256": "27704541331588b919cefcb96b75a2aa2310d9ee8e2a0836d0cbd83e9e42c605"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/mbert/fold0/exports/dev_logits.npy",
+          "bytes": 41840,
+          "sha256": "a5ac3ea9a1e2f0b8a088b901909e43f5e867935e926404f44680624ef9dd878b"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/mbert/fold0/exports/dev_mean.npy",
+          "bytes": 5339264,
+          "sha256": "2326b59d106b29e15ab8b338125e04f3c13f11ec3ea6f6e8b440ede2c7a1b9d0"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/mbert/fold0/exports/dev_rows.csv",
+          "bytes": 845156,
+          "sha256": "acf90f59bcbe6cb116f8343967604e2c2a7418b0cfe4af94daa835ac5008b62a"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/mbert/fold0/exports/test_logits.npy",
+          "bytes": 45020,
+          "sha256": "ad09c562f5b494e56ab5f31584e9cbdd99fa92a93d1ba3ba223c29ed3ed06eeb"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/mbert/fold0/exports/test_mean.npy",
+          "bytes": 5746304,
+          "sha256": "a619f2d45648df1bd2a51758c59427b4009cf536c98204691dd3f850c260eb21"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/mbert/fold0/exports/test_rows.csv",
+          "bytes": 890454,
+          "sha256": "be0cdf6419a1266a75f1030c15dffb9b82ea43aa1644f46b7f48e606964e3da9"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/mbert/fold1/exports/oof_logits.npy",
+          "bytes": 64544,
+          "sha256": "83ac1ac0edc5e1284377eec5f96b0e913503fbed3d4320f8939ac494ff9e5921"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/mbert/fold1/exports/oof_mean.npy",
+          "bytes": 8245376,
+          "sha256": "6ad912554ed627b94bfacb5e938db272a42ce0fba201b40f47a395be42dd540e"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/mbert/fold1/exports/oof_rows.csv",
+          "bytes": 1311667,
+          "sha256": "0a8747646ca43a8563ea02fdc2bfd7c8ca597d8f257d49d3c9930c2ec2ad192e"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/mbert/fold1/exports/dev_logits.npy",
+          "bytes": 41840,
+          "sha256": "afd1d495c6dc16205c06a67ac3511a4983b67dcbc81b1b0ad8e68704a6a4bc77"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/mbert/fold1/exports/dev_mean.npy",
+          "bytes": 5339264,
+          "sha256": "9d8bbdb4296a02d98d0fa0bfdd6ba4bbc57b00e8df61143f86e6bf54214665dd"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/mbert/fold1/exports/dev_rows.csv",
+          "bytes": 845156,
+          "sha256": "acf90f59bcbe6cb116f8343967604e2c2a7418b0cfe4af94daa835ac5008b62a"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/mbert/fold1/exports/test_logits.npy",
+          "bytes": 45020,
+          "sha256": "9d29b003ff5636f2a252887332e47d3a82f0eeb47dfa5224d9c47b8bf0b0b74c"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/mbert/fold1/exports/test_mean.npy",
+          "bytes": 5746304,
+          "sha256": "7542bad7a5c3c8fe268c135c8749a72eaa55c137f79861222365b81f5e8294ce"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/mbert/fold1/exports/test_rows.csv",
+          "bytes": 890454,
+          "sha256": "be0cdf6419a1266a75f1030c15dffb9b82ea43aa1644f46b7f48e606964e3da9"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/mbert/fold2/exports/oof_logits.npy",
+          "bytes": 64928,
+          "sha256": "97e3e95ffcdc02d2f584fafdfb02f76e709542bf34b2c5bed97f7c500614f35b"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/mbert/fold2/exports/oof_mean.npy",
+          "bytes": 8294528,
+          "sha256": "9dc6e58ca27d7f34fd5de0c3e44a51fa111928114ea8f2427ab49eb9db0e6766"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/mbert/fold2/exports/oof_rows.csv",
+          "bytes": 1343355,
+          "sha256": "e1037b2dba7d1e2c2bb750eb71ea4503c0ab1d3d7f9c7fa461a8ed271424cb42"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/mbert/fold2/exports/dev_logits.npy",
+          "bytes": 41840,
+          "sha256": "321d945aadea41f499fe6309bc4c2e0953ad9109f368ac4d49c2078e41ac1e49"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/mbert/fold2/exports/dev_mean.npy",
+          "bytes": 5339264,
+          "sha256": "6ab91a68aabc6c8056f900ba47d8c689c184993dbd8f0653b5afe9b0d5829f6b"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/mbert/fold2/exports/dev_rows.csv",
+          "bytes": 845156,
+          "sha256": "acf90f59bcbe6cb116f8343967604e2c2a7418b0cfe4af94daa835ac5008b62a"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/mbert/fold2/exports/test_logits.npy",
+          "bytes": 45020,
+          "sha256": "346a6da341a7c59ecd2e3f5e93bce313f2abaccc23cc2768c379efbac45b15ee"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/mbert/fold2/exports/test_mean.npy",
+          "bytes": 5746304,
+          "sha256": "d5ee1fb9aee8b8513ad6c438193565de7aad3b04fad7e44bed9e5bda4f4d541a"
+        },
+        {
+          "path": "Outputs/experts/BSC/42/mbert/fold2/exports/test_rows.csv",
+          "bytes": 890454,
+          "sha256": "be0cdf6419a1266a75f1030c15dffb9b82ea43aa1644f46b7f48e606964e3da9"
+        }
+      ]
+    },
+    {
+      "dataset": "BSC",
+      "seed": 2026,
+      "name": "expert-outputs-BSC-seed2026.tar.gz",
+      "bytes": 226352726,
+      "sha256": "40a9b40dae5f6a4aab1adb7a1e2e6fd2e91735d6a06686cc5408c0427c26a019",
+      "files": [
+        {
+          "path": "Outputs/experts/BSC/2026/banglabert/fold0/exports/oof_logits.npy",
+          "bytes": 65468,
+          "sha256": "da4b67661fe7d13cc1cba68471523aefde9f44e4023e5d5c4a745eb56ebac4ac"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/banglabert/fold0/exports/oof_mean.npy",
+          "bytes": 8363648,
+          "sha256": "0cbc1e28740ba75ce69f7f5dcf05bd8c3fbab6549fff5d8c571c58457bd4fb8c"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/banglabert/fold0/exports/oof_rows.csv",
+          "bytes": 1303492,
+          "sha256": "27704541331588b919cefcb96b75a2aa2310d9ee8e2a0836d0cbd83e9e42c605"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/banglabert/fold0/exports/dev_logits.npy",
+          "bytes": 41840,
+          "sha256": "ec364603537d3c27b09cb93e45d99cf2c0077322a622ce5d21a9b94861c861c8"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/banglabert/fold0/exports/dev_mean.npy",
+          "bytes": 5339264,
+          "sha256": "3d5d02bdb7c9fce6182b191a0d24fa0a8da281babbf305c3ce1f8ec6613e67f6"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/banglabert/fold0/exports/dev_rows.csv",
+          "bytes": 845156,
+          "sha256": "acf90f59bcbe6cb116f8343967604e2c2a7418b0cfe4af94daa835ac5008b62a"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/banglabert/fold0/exports/test_logits.npy",
+          "bytes": 45020,
+          "sha256": "7012044dda343f33e4f37c038f2c34ab4f0707a70b4de3fea720be6ac1a4542b"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/banglabert/fold0/exports/test_mean.npy",
+          "bytes": 5746304,
+          "sha256": "b8fb4bd5ce1cad4a6a298afa07009bc7f086e00c0ef4ed61d068cfb8ec36da66"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/banglabert/fold0/exports/test_rows.csv",
+          "bytes": 890454,
+          "sha256": "be0cdf6419a1266a75f1030c15dffb9b82ea43aa1644f46b7f48e606964e3da9"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/banglabert/fold1/exports/oof_logits.npy",
+          "bytes": 64544,
+          "sha256": "7a5ddfdcb1f40dcba52f02efc49ef6acc392e4a64a368f6aeef7e529ad884e1e"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/banglabert/fold1/exports/oof_mean.npy",
+          "bytes": 8245376,
+          "sha256": "56a769af0fee477b69246a91fcdccc1e2e01b0f463c4d6c3d6ab3985ca6e01f3"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/banglabert/fold1/exports/oof_rows.csv",
+          "bytes": 1311667,
+          "sha256": "0a8747646ca43a8563ea02fdc2bfd7c8ca597d8f257d49d3c9930c2ec2ad192e"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/banglabert/fold1/exports/dev_logits.npy",
+          "bytes": 41840,
+          "sha256": "80f881d4f30a570830079e74219413c237782ad4e33593f8816df9856230afaf"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/banglabert/fold1/exports/dev_mean.npy",
+          "bytes": 5339264,
+          "sha256": "8f0a03c1aa373084c3257d4e016d7ebb0b07d0a935d68028fa97b4f5d96321a8"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/banglabert/fold1/exports/dev_rows.csv",
+          "bytes": 845156,
+          "sha256": "acf90f59bcbe6cb116f8343967604e2c2a7418b0cfe4af94daa835ac5008b62a"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/banglabert/fold1/exports/test_logits.npy",
+          "bytes": 45020,
+          "sha256": "01ab8ef6beb3e00b4bcac4b34c67904f5de5f9cb3068085cf63a73bac452194d"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/banglabert/fold1/exports/test_mean.npy",
+          "bytes": 5746304,
+          "sha256": "3b73aff357abcf5a34792ffff807a12e58d69e2c45399bd6e4bf5d94acc39b2f"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/banglabert/fold1/exports/test_rows.csv",
+          "bytes": 890454,
+          "sha256": "be0cdf6419a1266a75f1030c15dffb9b82ea43aa1644f46b7f48e606964e3da9"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/banglabert/fold2/exports/oof_logits.npy",
+          "bytes": 64928,
+          "sha256": "3ada3f5a3e7d357afdec82a71348a3fff4f555636576ebf974ff6c3ea9664d20"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/banglabert/fold2/exports/oof_mean.npy",
+          "bytes": 8294528,
+          "sha256": "7c43ef7247e8a33c42b27b5739dea792b5094db6e193a85c5c2ed03dc28879fe"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/banglabert/fold2/exports/oof_rows.csv",
+          "bytes": 1343355,
+          "sha256": "e1037b2dba7d1e2c2bb750eb71ea4503c0ab1d3d7f9c7fa461a8ed271424cb42"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/banglabert/fold2/exports/dev_logits.npy",
+          "bytes": 41840,
+          "sha256": "6307948faacded4a92769f61e04d7ee2979b05c8f297cee004f83c6744443825"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/banglabert/fold2/exports/dev_mean.npy",
+          "bytes": 5339264,
+          "sha256": "e01c59c706e411f69e3cd9d3b244f811f17ad5f6d912f4e74eae2e6c3af6896b"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/banglabert/fold2/exports/dev_rows.csv",
+          "bytes": 845156,
+          "sha256": "acf90f59bcbe6cb116f8343967604e2c2a7418b0cfe4af94daa835ac5008b62a"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/banglabert/fold2/exports/test_logits.npy",
+          "bytes": 45020,
+          "sha256": "63f58ebc4363a57b70f1f1cdb20acbdb376ae0d3722c9e1bc32c47e9b0234baf"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/banglabert/fold2/exports/test_mean.npy",
+          "bytes": 5746304,
+          "sha256": "1ca69f42d2972a72c03ef3b125896b52d06a051c4932cb81251a9dc846d57d92"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/banglabert/fold2/exports/test_rows.csv",
+          "bytes": 890454,
+          "sha256": "be0cdf6419a1266a75f1030c15dffb9b82ea43aa1644f46b7f48e606964e3da9"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/indicbertv2/fold0/exports/oof_logits.npy",
+          "bytes": 65468,
+          "sha256": "d4a39cca97ca7f7cd0e93bafe64f2fdfe60bbd1b4b19c268137789281b069a78"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/indicbertv2/fold0/exports/oof_mean.npy",
+          "bytes": 8363648,
+          "sha256": "f11991b0915f3340159b698bcff55bb7cb1e0fb67964336f54f82ac59c1c1a03"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/indicbertv2/fold0/exports/oof_rows.csv",
+          "bytes": 1303492,
+          "sha256": "27704541331588b919cefcb96b75a2aa2310d9ee8e2a0836d0cbd83e9e42c605"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/indicbertv2/fold0/exports/dev_logits.npy",
+          "bytes": 41840,
+          "sha256": "d6e095092627e263b3477254632a9b6aa7861e5fd78326015117528ec6b1abc8"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/indicbertv2/fold0/exports/dev_mean.npy",
+          "bytes": 5339264,
+          "sha256": "a5ed7d95d40397ae87319d60bee896adbb4b51959190d458fb40f827df870a16"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/indicbertv2/fold0/exports/dev_rows.csv",
+          "bytes": 845156,
+          "sha256": "acf90f59bcbe6cb116f8343967604e2c2a7418b0cfe4af94daa835ac5008b62a"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/indicbertv2/fold0/exports/test_logits.npy",
+          "bytes": 45020,
+          "sha256": "f9336505996ecdb1115e0ec702726a52ced650b8a823ad1fb364c19c9c0a3428"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/indicbertv2/fold0/exports/test_mean.npy",
+          "bytes": 5746304,
+          "sha256": "a65ad50f8370901b4bc15a1e7d392d2dc102664059df0eec89e87dbab31d6f4b"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/indicbertv2/fold0/exports/test_rows.csv",
+          "bytes": 890454,
+          "sha256": "be0cdf6419a1266a75f1030c15dffb9b82ea43aa1644f46b7f48e606964e3da9"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/indicbertv2/fold1/exports/oof_logits.npy",
+          "bytes": 64544,
+          "sha256": "cccf8777085bbc3a3a702a5e186bfac486d423744f23a5a1e5fc6f1a2dcea07c"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/indicbertv2/fold1/exports/oof_mean.npy",
+          "bytes": 8245376,
+          "sha256": "69d308c98f8372c514b24a0e13bf0c7c3e0c5dd66233d26e83eece10d061dfec"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/indicbertv2/fold1/exports/oof_rows.csv",
+          "bytes": 1311667,
+          "sha256": "0a8747646ca43a8563ea02fdc2bfd7c8ca597d8f257d49d3c9930c2ec2ad192e"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/indicbertv2/fold1/exports/dev_logits.npy",
+          "bytes": 41840,
+          "sha256": "32438d7e48482e27986fa948fb3ceae45781f6ed92e4df6cc15540333862a178"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/indicbertv2/fold1/exports/dev_mean.npy",
+          "bytes": 5339264,
+          "sha256": "b9f059c6a1b102546e82e298d9c6bd75b8295b4ad272fc838d3265331b32ba3c"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/indicbertv2/fold1/exports/dev_rows.csv",
+          "bytes": 845156,
+          "sha256": "acf90f59bcbe6cb116f8343967604e2c2a7418b0cfe4af94daa835ac5008b62a"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/indicbertv2/fold1/exports/test_logits.npy",
+          "bytes": 45020,
+          "sha256": "ae1fafc006ac6713a417dacc6c22369def0d448fab75b39ac32e09c4d9f97de2"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/indicbertv2/fold1/exports/test_mean.npy",
+          "bytes": 5746304,
+          "sha256": "4cd20215c61469e3310ab15f5f8f2d3fc526780d72729bb7bf31d6653d46785a"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/indicbertv2/fold1/exports/test_rows.csv",
+          "bytes": 890454,
+          "sha256": "be0cdf6419a1266a75f1030c15dffb9b82ea43aa1644f46b7f48e606964e3da9"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/indicbertv2/fold2/exports/oof_logits.npy",
+          "bytes": 64928,
+          "sha256": "d06beecba3e93671cc88456b7ed96847d194a0a5ee122804a1cc2fa3f4552220"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/indicbertv2/fold2/exports/oof_mean.npy",
+          "bytes": 8294528,
+          "sha256": "1f0882be3af7f840b378bf18c3b68f75f064288e9e8441283ce912a33537d20b"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/indicbertv2/fold2/exports/oof_rows.csv",
+          "bytes": 1343355,
+          "sha256": "e1037b2dba7d1e2c2bb750eb71ea4503c0ab1d3d7f9c7fa461a8ed271424cb42"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/indicbertv2/fold2/exports/dev_logits.npy",
+          "bytes": 41840,
+          "sha256": "dadd53f1d8e93e4917dae33a5f2f13d1275fc08dfc58c4c3d15cda56bc6ffd28"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/indicbertv2/fold2/exports/dev_mean.npy",
+          "bytes": 5339264,
+          "sha256": "90e7f65e8cf7c5da823fcf1dbf2c0b39f2a721c48362b8c1af34d4f8fb14f879"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/indicbertv2/fold2/exports/dev_rows.csv",
+          "bytes": 845156,
+          "sha256": "acf90f59bcbe6cb116f8343967604e2c2a7418b0cfe4af94daa835ac5008b62a"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/indicbertv2/fold2/exports/test_logits.npy",
+          "bytes": 45020,
+          "sha256": "74af620219ea49ecc3984553e2fb7593aa328a2cfd1883a677cd771eb9274e3c"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/indicbertv2/fold2/exports/test_mean.npy",
+          "bytes": 5746304,
+          "sha256": "d33813c6d4ce5119874077abbf05d36c5f1cef69e60d2a4acf5c4f6d91670eeb"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/indicbertv2/fold2/exports/test_rows.csv",
+          "bytes": 890454,
+          "sha256": "be0cdf6419a1266a75f1030c15dffb9b82ea43aa1644f46b7f48e606964e3da9"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/xlmr/fold0/exports/oof_logits.npy",
+          "bytes": 65468,
+          "sha256": "39c9a908f8b247054fef8304b08c3980fabf180809a7b4628862cfd1ed36a0da"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/xlmr/fold0/exports/oof_mean.npy",
+          "bytes": 8363648,
+          "sha256": "d16ef34acfd85bda2c910815fe015482af8c6f26ad3310905a9ad387e242b61d"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/xlmr/fold0/exports/oof_rows.csv",
+          "bytes": 1303492,
+          "sha256": "27704541331588b919cefcb96b75a2aa2310d9ee8e2a0836d0cbd83e9e42c605"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/xlmr/fold0/exports/dev_logits.npy",
+          "bytes": 41840,
+          "sha256": "e72ab8a8167a03dd051a55b4c1a66a243b08e43e186ac92f4a66b3a94e4d3080"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/xlmr/fold0/exports/dev_mean.npy",
+          "bytes": 5339264,
+          "sha256": "3b3493e85c9634d5bcfc06dfb2339ad4962422314a965f1a2a26b631ad64d184"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/xlmr/fold0/exports/dev_rows.csv",
+          "bytes": 845156,
+          "sha256": "acf90f59bcbe6cb116f8343967604e2c2a7418b0cfe4af94daa835ac5008b62a"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/xlmr/fold0/exports/test_logits.npy",
+          "bytes": 45020,
+          "sha256": "c985523ff06e9c68e4f7745b4c00e5661d2af743ae70ed7d964f3cf2044647e6"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/xlmr/fold0/exports/test_mean.npy",
+          "bytes": 5746304,
+          "sha256": "4e7f1ac8b0f541b9de3b1ae8c93089cd18f81e5f8b13a9b8abbfca3fa662055b"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/xlmr/fold0/exports/test_rows.csv",
+          "bytes": 890454,
+          "sha256": "be0cdf6419a1266a75f1030c15dffb9b82ea43aa1644f46b7f48e606964e3da9"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/xlmr/fold1/exports/oof_logits.npy",
+          "bytes": 64544,
+          "sha256": "7eed165fc09455c62d765c96e17c050bd3a146575b1f0b47e061f9c106bba254"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/xlmr/fold1/exports/oof_mean.npy",
+          "bytes": 8245376,
+          "sha256": "58c1c8dfbb9e116ca4e2c296c6d62a04d46c0fa10a14a13fb73e3800b3fd0d8f"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/xlmr/fold1/exports/oof_rows.csv",
+          "bytes": 1311667,
+          "sha256": "0a8747646ca43a8563ea02fdc2bfd7c8ca597d8f257d49d3c9930c2ec2ad192e"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/xlmr/fold1/exports/dev_logits.npy",
+          "bytes": 41840,
+          "sha256": "81e6d2737c10d7e9c83763cb49c00aa129eb632a24036ebd50baa7065f7dcf0b"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/xlmr/fold1/exports/dev_mean.npy",
+          "bytes": 5339264,
+          "sha256": "d830e8a97118829edd2a6a68ed093ad25e80085dbbc550614a58f016738ff357"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/xlmr/fold1/exports/dev_rows.csv",
+          "bytes": 845156,
+          "sha256": "acf90f59bcbe6cb116f8343967604e2c2a7418b0cfe4af94daa835ac5008b62a"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/xlmr/fold1/exports/test_logits.npy",
+          "bytes": 45020,
+          "sha256": "d68d460da489d642c707efd741508f4c1ced3c3a4da0e51360e63abdb76b136b"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/xlmr/fold1/exports/test_mean.npy",
+          "bytes": 5746304,
+          "sha256": "8ba0290cf1f6526bf51abc2854f7c55d8880062b6957876198d8a10437cc3fa7"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/xlmr/fold1/exports/test_rows.csv",
+          "bytes": 890454,
+          "sha256": "be0cdf6419a1266a75f1030c15dffb9b82ea43aa1644f46b7f48e606964e3da9"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/xlmr/fold2/exports/oof_logits.npy",
+          "bytes": 64928,
+          "sha256": "10c8a331bab6e322d1af9c84a34876bc6890b4359b78a92ae3322590a66fe218"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/xlmr/fold2/exports/oof_mean.npy",
+          "bytes": 8294528,
+          "sha256": "c50d732197f2a4320b73ae9acfaadc0fa2353a16498a3293d838429d39e517e3"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/xlmr/fold2/exports/oof_rows.csv",
+          "bytes": 1343355,
+          "sha256": "e1037b2dba7d1e2c2bb750eb71ea4503c0ab1d3d7f9c7fa461a8ed271424cb42"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/xlmr/fold2/exports/dev_logits.npy",
+          "bytes": 41840,
+          "sha256": "77346d5987667971f705e3f6f4f04714e0b497ced26fe8609e71274e8bc3968f"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/xlmr/fold2/exports/dev_mean.npy",
+          "bytes": 5339264,
+          "sha256": "1c8fd4c8440e0e061426da83cf9711d60f99c2c16e5fcad7b9b5e13864e02cc0"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/xlmr/fold2/exports/dev_rows.csv",
+          "bytes": 845156,
+          "sha256": "acf90f59bcbe6cb116f8343967604e2c2a7418b0cfe4af94daa835ac5008b62a"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/xlmr/fold2/exports/test_logits.npy",
+          "bytes": 45020,
+          "sha256": "d7b9ce01a915770f5969b40f8f6f8d38d844c2875b0166da9adfae88ca9c4b6a"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/xlmr/fold2/exports/test_mean.npy",
+          "bytes": 5746304,
+          "sha256": "b2b1f0f9380910eb1d2f37d9bbd2fc40c25133700c90fa5907d373185548a3d5"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/xlmr/fold2/exports/test_rows.csv",
+          "bytes": 890454,
+          "sha256": "be0cdf6419a1266a75f1030c15dffb9b82ea43aa1644f46b7f48e606964e3da9"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/mbert/fold0/exports/oof_logits.npy",
+          "bytes": 65468,
+          "sha256": "9fae28a70a1f9a152f015f0ebda225ff1122f2fadcbd90e173290fa789853d6b"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/mbert/fold0/exports/oof_mean.npy",
+          "bytes": 8363648,
+          "sha256": "48187b2083867a1bd922dd231c36f58e16ea0afa2a17f64b7809eb351dc5a8d7"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/mbert/fold0/exports/oof_rows.csv",
+          "bytes": 1303492,
+          "sha256": "27704541331588b919cefcb96b75a2aa2310d9ee8e2a0836d0cbd83e9e42c605"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/mbert/fold0/exports/dev_logits.npy",
+          "bytes": 41840,
+          "sha256": "18ef6ee2d627c495904745f260c7b435e0e87946b2b0020d05390d131840edca"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/mbert/fold0/exports/dev_mean.npy",
+          "bytes": 5339264,
+          "sha256": "c8402b8c6cfd88fc4d4511f321ba97464e907d7782b92fe9360ba78f04a20e04"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/mbert/fold0/exports/dev_rows.csv",
+          "bytes": 845156,
+          "sha256": "acf90f59bcbe6cb116f8343967604e2c2a7418b0cfe4af94daa835ac5008b62a"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/mbert/fold0/exports/test_logits.npy",
+          "bytes": 45020,
+          "sha256": "296a878744c03cfe0ca7ad719dc7a6965ce5c7d36b02e4bf517d8ac0394ddf79"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/mbert/fold0/exports/test_mean.npy",
+          "bytes": 5746304,
+          "sha256": "f1da0ff0def6432b87936ef06f3bb9c0db3bfb67845dab9398debd1eff8220cc"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/mbert/fold0/exports/test_rows.csv",
+          "bytes": 890454,
+          "sha256": "be0cdf6419a1266a75f1030c15dffb9b82ea43aa1644f46b7f48e606964e3da9"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/mbert/fold1/exports/oof_logits.npy",
+          "bytes": 64544,
+          "sha256": "c387c533cadf4744b2d104e34e699359ff09b7c069781ae6f0bf07361d061680"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/mbert/fold1/exports/oof_mean.npy",
+          "bytes": 8245376,
+          "sha256": "b340bb3330c49847b3cef7a62548fb9e2c84cd77ec822e27479e6632eb0cf7c7"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/mbert/fold1/exports/oof_rows.csv",
+          "bytes": 1311667,
+          "sha256": "0a8747646ca43a8563ea02fdc2bfd7c8ca597d8f257d49d3c9930c2ec2ad192e"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/mbert/fold1/exports/dev_logits.npy",
+          "bytes": 41840,
+          "sha256": "61c7c4e3c51946b08650dd12a118e7ebefd80b49a5706355df9a5bef3b54c7cd"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/mbert/fold1/exports/dev_mean.npy",
+          "bytes": 5339264,
+          "sha256": "df00e39de84a91d43289d71ba9f5126c390cd396daa93d363be7b34d3bf1a303"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/mbert/fold1/exports/dev_rows.csv",
+          "bytes": 845156,
+          "sha256": "acf90f59bcbe6cb116f8343967604e2c2a7418b0cfe4af94daa835ac5008b62a"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/mbert/fold1/exports/test_logits.npy",
+          "bytes": 45020,
+          "sha256": "f4cf9dae8fc898e9a0bdf29e61f330b9e0d76d345a0d73651b3ff65c40e03f47"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/mbert/fold1/exports/test_mean.npy",
+          "bytes": 5746304,
+          "sha256": "998049c2db0c84a1b03eb0118d072c071a64bce5c958281c35946640b3cd7873"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/mbert/fold1/exports/test_rows.csv",
+          "bytes": 890454,
+          "sha256": "be0cdf6419a1266a75f1030c15dffb9b82ea43aa1644f46b7f48e606964e3da9"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/mbert/fold2/exports/oof_logits.npy",
+          "bytes": 64928,
+          "sha256": "f7910dd25aafee5465f55f3ab63555b3b37dd4ddb405fb61f447a8c999d9d266"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/mbert/fold2/exports/oof_mean.npy",
+          "bytes": 8294528,
+          "sha256": "89bd62835647286ea11ece53a99def52dfddbcb700d0a847db95faf7264d30de"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/mbert/fold2/exports/oof_rows.csv",
+          "bytes": 1343355,
+          "sha256": "e1037b2dba7d1e2c2bb750eb71ea4503c0ab1d3d7f9c7fa461a8ed271424cb42"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/mbert/fold2/exports/dev_logits.npy",
+          "bytes": 41840,
+          "sha256": "3a59fb8a404cd9d5095d48de0dea2f8bd8caa7f0536a514c54fb6b5546b79949"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/mbert/fold2/exports/dev_mean.npy",
+          "bytes": 5339264,
+          "sha256": "bf1f276d861fcce65641c54aa766e9e075b438887cf83d4721691c139c88e3b8"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/mbert/fold2/exports/dev_rows.csv",
+          "bytes": 845156,
+          "sha256": "acf90f59bcbe6cb116f8343967604e2c2a7418b0cfe4af94daa835ac5008b62a"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/mbert/fold2/exports/test_logits.npy",
+          "bytes": 45020,
+          "sha256": "ca1fa14e1b3859174c41a2ff8869690103aa9d5cb1c541e2a5841527d5370749"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/mbert/fold2/exports/test_mean.npy",
+          "bytes": 5746304,
+          "sha256": "0ae90b6a454fea22db5a946af423d216357c638f8b54ac5cf15914f646958947"
+        },
+        {
+          "path": "Outputs/experts/BSC/2026/mbert/fold2/exports/test_rows.csv",
+          "bytes": 890454,
+          "sha256": "be0cdf6419a1266a75f1030c15dffb9b82ea43aa1644f46b7f48e606964e3da9"
+        }
+      ]
+    }
+  ]
+}

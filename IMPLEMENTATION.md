@@ -8,6 +8,7 @@ The inventory distinguishes study-specific implementation, adaptations of publis
 | CPU training, early stopping and prediction exports | `Train_PJCE/train.py` | Study-specific experimental infrastructure using PyTorch |
 | Expert archive inference and row alignment | `Export_Experts/export.py`, `Export_Experts/assemble.py` | Study-specific integration using Transformers/tokenizers |
 | Transformer expert fine-tuning | `Fine_Tune_Experts/train.py` | Fine-tuning and feature-export pipeline using pretrained Transformer libraries |
+| Saved expert-output download and assembly | `Download_Data/prepare.py` | Data distribution, integrity checks and input preparation |
 | Stacking and global/binary controls | `Train_Baselines/train.py`, `Train_Ablations/train.py` | Study-specific implementations of conventional neural comparisons |
 | META-DES | `src/pjce_thesis/baselines/meta.py`, `reference.py` | Adapted published method: K7, output-profile K5, 21 features, 21–10–1 competence network; maximum posterior replaces decision-boundary distance |
 | FH-DES-M/C | `src/pjce_thesis/baselines/geometry.py`, `reference.py` | Adapted author construction/membership rules, accelerated calculations, internal-validation parameter selection |

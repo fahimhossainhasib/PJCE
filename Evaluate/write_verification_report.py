@@ -14,8 +14,8 @@ def write_report():
     tests = list(csv.DictReader((OUTPUT / 'reports/paired_tests.csv').open()))
     lines = [
         '# Downstream verification', '',
-        'This run starts from the 72 saved fine-tuned Transformer archives. '
-        'Transformer fine-tuning was not rerun and is not verified by this exercise.', '',
+        'The downstream checks use the expert outputs assembled for this run. '
+        'Their origin is recorded in Outputs/data_source.json when supplied by the data preparation or fine-tuning task.', '',
         '## Checks', '',
     ]
     for name, value in checks.items():

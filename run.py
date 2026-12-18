@@ -88,7 +88,7 @@ def prepare_inputs(reference_inputs=False):
                 destination.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(PROJECT / 'Reference_Results/Artifacts' / dataset / str(seed) / 'inputs.npz', destination)
             if not destination.exists():
-                raise FileNotFoundError(str(destination) + ': run --stage export on a CUDA machine, or use --stage neural --reference-inputs for the supplied logit-only reproduction.')
+                raise FileNotFoundError(str(destination) + ': run Download_Data/prepare.py for the saved-output route, or fine-tune/export new experts first.')
 
 
 def export_experts():
@@ -145,7 +145,7 @@ def main():
                 if path.exists() and torch.load(path, map_location='cpu', weights_only=True).get('training_device', 'cpu') != 'cpu':
                     raise RuntimeError('Existing GPU checkpoint: ' + str(path) + '. Use a clean checkout for CPU reproduction; existing outputs are preserved.')
     if args.stage != 'neural' and not (WORK / 'reference_cache').is_dir():
-        raise FileNotFoundError('Reference features are missing. Run --stage export first; use --stage neural --reference-inputs for CPU-only logit experiments.')
+        raise FileNotFoundError('Reference features are missing. Run Download_Data/prepare.py for saved outputs, or fine-tune/export and assemble new expert outputs first.')
     if args.check_inputs:
         from Train_PJCE.train import load_bundle
         for dataset in ['sentnob','BSC']:

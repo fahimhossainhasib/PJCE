@@ -20,6 +20,14 @@
     "sha256": "7602695487bff94d3d71c0d4d4f30418a6d56254e83c2087745f1c21b3ec3014"
   },
   {
+    "path": "Download_Data/package_outputs.py",
+    "sha256": "056edd0bd767f2441e66113cf46361a4a125e47c6e911263190c0eda02b6d5bd"
+  },
+  {
+    "path": "Download_Data/prepare.py",
+    "sha256": "eb7fa42b64606d36a67fdda04ec806c9c4f3f15017ab403b067b90843195d399"
+  },
+  {
     "path": "Environment/check.py",
     "sha256": "393560ea47d5c6bde33078c51f2dde8a00e59c4d538c57a195c897dd504abba7"
   },
@@ -73,7 +81,7 @@
   },
   {
     "path": "Evaluate/final_checks.py",
-    "sha256": "a1f5aeceb0a594539fef7a0190ac98520eeb2002193c6a7f77adc22ebb35f588"
+    "sha256": "f6f0dff390f5b271e41520a534d73f4b88e3baf8b9613e27f79bbe5b95084a6c"
   },
   {
     "path": "Evaluate/replay_reference.py",
@@ -85,7 +93,7 @@
   },
   {
     "path": "Evaluate/write_verification_report.py",
-    "sha256": "a1316aa94796b44e8b8d0415cb682ac950a1a224d3cfa77bedbe95fb4d16e1f1"
+    "sha256": "49e229942afa8dfca6c30e8b9a08f02698374399ec1f793776ea2c3469eef08a"
   },
   {
     "path": "Export_Experts/assemble.py",
@@ -97,15 +105,15 @@
   },
   {
     "path": "Fine_Tune_Experts/train.py",
-    "sha256": "d716376218972f3a1f9f449e1709222e22e9a56e83db2773b71313825c320d23"
+    "sha256": "27ec2ceb12bec6ba9c6d817c6526bc64c2a710a2e987805781b75999c1b666d3"
   },
   {
     "path": "IMPLEMENTATION.md",
-    "sha256": "7d4800d593a040863c8c5612d6faec3348463e4b9f9961cc534f96e802acd003"
+    "sha256": "712977121bb04bd282b8c8ebfaabe2db8345022f410e43781add2955900f41bd"
   },
   {
     "path": "README.md",
-    "sha256": "06c3d727adf8ade0a1965e00ae12fcce22d3c5fbbf4cfabdc9bce81e77402402"
+    "sha256": "836a7f45d1c4d5e93fb9317998a2c82396c4aef32b8cadc16cb26bb982923f8a"
   },
   {
     "path": "Reference_Results/Artifacts/BSC/1/binary_pairs.pt",
@@ -620,6 +628,10 @@
     "sha256": "e8bdcb6e89799fda7b64e22b06f5412340cc13623c5c78a2bcac0c785d282aeb"
   },
   {
+    "path": "configs/expert_outputs.json",
+    "sha256": "b32e9b6e016fbdd5275648f52017cfcf0f947c2ac026a8afea67119ecf13ea94"
+  },
+  {
     "path": "configs/experts.json",
     "sha256": "fd793f6c330b18f7d5fd435f17e80162dc91001570370101bd9fa0d32c762a76"
   },
@@ -729,7 +741,7 @@
   },
   {
     "path": "run.py",
-    "sha256": "b725da12e4798e5c5fdfcb42c779e7cb5a1a9c03ec412b46ab956189bbd8b635"
+    "sha256": "0dadac695e5cc3f10769280395c8fa18d6d0cbc80e50698763a82aab1a4189aa"
   },
   {
     "path": "src/pjce_thesis/__init__.py",
@@ -818,6 +830,10 @@
   {
     "path": "tests/test_readable_workflows.py",
     "sha256": "4c3782fb2fadb27801c385b7a31b9587c5614d618b7049221202057a5e7deed6"
+  },
+  {
+    "path": "tests/test_saved_outputs.py",
+    "sha256": "2f5fb180df30af8459e20a2385a99e66fcb018296c3c51a95f1fc5a3a374e335"
   },
   {
     "path": "tests/test_timing_memory.py",

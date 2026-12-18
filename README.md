@@ -6,7 +6,7 @@ Code, configurations, datasets and reference results for Pairwise Joint-Correctn
 
 ## 1. Install
 
-Use Linux and Python 3.12 (the verified interpreter was 3.12.3). From this directory:
+Use Linux and Python 3.12; the recorded environment uses Python 3.12.3. From this directory:
 
 ```bash
 bash Environment/setup.sh cpu
@@ -20,7 +20,7 @@ bash Environment/setup.sh cuda
 .venv/bin/python Environment/check.py --require-gpu
 ```
 
-The setup script installs dependencies without keeping a pip download cache. `requirements.txt` includes the experiment dependencies; `Environment/requirements-lock.txt` records the complete original verification environment. CPU and CUDA PyTorch builds differ. Internet access is required for installation and downloading pretrained models. Do not copy another machine's `.venv`; create it locally.
+The setup script installs dependencies without keeping a pip download cache. `requirements.txt` includes the experiment dependencies; `Environment/requirements-lock.txt` records the recorded experiment environment. CPU and CUDA PyTorch builds differ. Internet access is required for installation and downloading pretrained models. Do not copy another machine's `.venv`; create it locally.
 
 ## 2. CPU-only neural reproduction
 
@@ -33,7 +33,7 @@ This route needs no Transformer checkpoints or GPU. It uses the supplied frozen 
 
 New checkpoints and predictions are written under `Outputs/neural`. Scores and comparisons with the thesis are saved as `Outputs/reports/cpu_neural_comparison.csv` and `cpu_neural_means.csv`. This route verifies the ensemble calculations from saved logits; it does not regenerate Transformer outputs or run reference-based baselines, which additionally need mean-pooled features.
 
-The verified CPU rerun of PJCE and stacking reproduced all twelve thesis checkpoints bit for bit and all development/test labels exactly. Other machines or dependency builds are not guaranteed to produce identical training results. The separate GPU rerun changed some neural scores. Transformer fine-tuning was not rerun in that verification.
+The supplied logits allow the neural experiments to run without fine-tuning the experts first. To train the experts from pretrained models, use the Transformer fine-tuning task below. Recorded test results and their scope are in `Verification/README.md`.
 
 ## 3. Regenerate outputs from saved experts (GPU)
 
@@ -85,9 +85,9 @@ After classification, architecture selection and ablation tests:
 .venv/bin/python Computational_Analysis/complete_timing.py
 ```
 
-This optional benchmark requires Linux, a working user systemd session/cgroup resource controls, and adequate RAM/disk space. It launches isolated one-thread CPU workers, limits memory and stops under excessive memory pressure. It saves raw measurements, session medians, per-seed summaries, environment details and prediction checks under `Outputs/timing`. Transformer execution, model loading and training are excluded from timing. Timing is hardware/load dependent and is not expected to equal the thesis exactly. This is a substantial benchmark, not a quick installation check.
+The timing benchmark requires Linux, a working user systemd session/cgroup resource controls, and adequate RAM/disk space. It launches isolated one-thread CPU workers, limits memory and stops under excessive memory pressure. It saves raw measurements, session medians, per-seed summaries, environment details and prediction checks under `Outputs/timing`. Transformer execution, model loading and training are excluded from timing. Timing is hardware/load dependent and is not expected to equal the thesis exactly. This is a substantial benchmark, not a quick installation check.
 
-## 6. Optional Transformer fine-tuning (GPU)
+## 6. Transformer expert fine-tuning (GPU)
 
 To fit one expert from its pinned pretrained model and export its outputs:
 
@@ -95,7 +95,7 @@ To fit one expert from its pinned pretrained model and export its outputs:
 .venv/bin/python Fine_Tune_Experts/train.py --dataset sentnob --seed 1 --expert banglabert --fold 0 --device cuda
 ```
 
-Repeat for all dataset/seed/expert/fold combinations, then run `Export_Experts/assemble.py`. This route needs Hugging Face access to the model identifiers in `configs/experts.json`. The pretrained revisions are pinned for this release but were not independently established as the exact revisions used by every historical Kaggle fit. Fine-tuning is supplied as code and has not been verified by a full fresh training run. Do not mix newly fine-tuned outputs with the saved-expert reproduction in one `Outputs` directory.
+Repeat for all dataset/seed/expert/fold combinations, then run `Export_Experts/assemble.py`. This route needs Hugging Face access to the model identifiers in `configs/experts.json`. The pretrained revisions are pinned for this release but were not independently established as the exact revisions used by every historical Kaggle fit. Do not mix newly fine-tuned outputs with the saved-expert reproduction in one `Outputs` directory.
 
 ## Tests and task folders
 
@@ -107,7 +107,7 @@ CPU tests run without a GPU; the explicit CUDA fitting test is skipped when CUDA
 
 | Folder | Purpose |
 |---|---|
-| `Fine_Tune_Experts` | Optional Transformer fitting and export |
+| `Fine_Tune_Experts` | Transformer fitting and export |
 | `Export_Experts` | Read saved archives, calculate logits/features and assemble inputs |
 | `Train_PJCE` | PJCE and shared neural training/prediction calculations |
 | `Train_Baselines` | Neural stacking, fusion, PA/PP, CHADE/E-CHADE, META-DES and FH-DES |
@@ -122,4 +122,4 @@ CPU tests run without a GPU; the explicit CUDA fitting test is skipped when CUDA
 | `third_party` | Source implementations with notices retained |
 | `Outputs`, `Logs`, `Temporary` | Generated data, logs and temporary extraction; excluded from Git |
 
-`progress.json` records workflow progress. The submitted numerical verification records are in `Verification/`. The local full verification report is `Outputs/VERIFICATION_REPORT.md`. Historical verification records describe their actual CPU/GPU devices; changing a default does not change an existing checkpoint's provenance.
+`progress.json` records workflow progress. `Verification/` contains recorded reproducibility checks and their scope. Each fitted checkpoint records its training device.

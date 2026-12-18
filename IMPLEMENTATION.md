@@ -5,9 +5,9 @@ The inventory distinguishes study-specific implementation, adaptations of publis
 | Component | Main files | Category |
 |---|---|---|
 | PJCE networks, four correctness targets, masking, marginal averaging and fusion | `Train_PJCE/train.py` | Study-specific method implementation |
-| CPU fitting (optional CUDA), early stopping and prediction exports | `Train_PJCE/train.py` | Study-specific experimental infrastructure using PyTorch |
+| CPU training, early stopping and prediction exports | `Train_PJCE/train.py` | Study-specific experimental infrastructure using PyTorch |
 | Expert archive inference and row alignment | `Export_Experts/export.py`, `Export_Experts/assemble.py` | Study-specific integration using Transformers/tokenizers |
-| Optional expert fine-tuning | `Fine_Tune_Experts/train.py` | Training integration using pretrained Transformer libraries; not executed in this verification |
+| Transformer expert fine-tuning | `Fine_Tune_Experts/train.py` | Fine-tuning and feature-export pipeline using pretrained Transformer libraries |
 | Stacking and global/binary controls | `Train_Baselines/train.py`, `Train_Ablations/train.py` | Study-specific implementations of conventional neural comparisons |
 | META-DES | `src/pjce_thesis/baselines/meta.py`, `reference.py` | Adapted published method: K7, output-profile K5, 21 features, 21–10–1 competence network; maximum posterior replaces decision-boundary distance |
 | FH-DES-M/C | `src/pjce_thesis/baselines/geometry.py`, `reference.py` | Adapted author construction/membership rules, accelerated calculations, internal-validation parameter selection |
@@ -20,6 +20,6 @@ The inventory distinguishes study-specific implementation, adaptations of publis
 
 Selected FH-DES source: https://github.com/redavtalab/FH-DES at commit `cfe3c9e575544c8dc53473acbd82eaf5f9df72cb`. Original source notices are retained in `third_party/`. PA/PP source publication: DOI 10.1145/2695664.2695754.
 
-Configurations are in `configs/`. Raw datasets and recorded grouped partitions are in `datasets/`. `Reference_Results/` preserves comparison artifacts; `Outputs/` holds new calculations. The checkpoint-replay check, fresh GPU training and CPU retraining checks are reported separately. Ensemble fitting defaults to CPU.
+Configurations are in `configs/`. Raw datasets and recorded grouped partitions are in `datasets/`. `Reference_Results/` preserves comparison artifacts; `Outputs/` holds new calculations. Ensemble fitting defaults to CPU. Test descriptions and recorded results are in `Verification/`.
 
 The timing preparation uses disk-backed feature arrays and compact copies of constructed box boundaries. Ordinary-page allocation and isolated workers prevent desktop memory-compaction stalls. Numerical checks in `tests/test_timing_memory.py` compare the memory-saving preparations with the original operations; completed reference workers also verify saved predictions and hyperbox hashes.

@@ -101,11 +101,11 @@
   },
   {
     "path": "IMPLEMENTATION.md",
-    "sha256": "19b56cb9683db9da86261924b3895ac5beec8b16ee1b1e273fa37104bf58bec1"
+    "sha256": "c76fb101a4f19dd57c51542f587bf853c47b17c2dfd50a1d57444e6b771a2d0f"
   },
   {
     "path": "README.md",
-    "sha256": "70803c78718d747d504636ebafd0697897ed997a2093e76535c0d3cc0f334e50"
+    "sha256": "55374bbdddfd1278aba84d8727cd03daa2eadb1f4b969e6fea35db27abe5ddd7"
   },
   {
     "path": "Reference_Results/Artifacts/BSC/1/binary_pairs.pt",
@@ -621,7 +621,7 @@
   },
   {
     "path": "Verification/README.md",
-    "sha256": "fbed5603511b430d18129846a5c8c7964420c817f49dc35abd9608570f4e52d6"
+    "sha256": "b7ae71cb7d54f04954ae2fb3e1ee3214c10f59dbee61ba3518b48589c039b78e"
   },
   {
     "path": "Verification/cpu_retraining_comparison.csv",
@@ -638,10 +638,6 @@
   {
     "path": "Verification/cpu_retraining_verification.json",
     "sha256": "c1a4678560be99e332603388f83358c72fda05f46cec3581aa6373bae230705d"
-  },
-  {
-    "path": "Verification/final_audit.json",
-    "sha256": "d8e14fa50beae7bb86465a250f92b022a5527d45a93d00c83195eb140420c290"
   },
   {
     "path": "Verification/portability_checks.json",

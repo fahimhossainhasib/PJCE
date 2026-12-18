@@ -20,7 +20,7 @@ bash Environment/setup.sh cuda
 .venv/bin/python Environment/check.py --require-gpu
 ```
 
-The setup script installs dependencies without keeping a pip download cache. `requirements.txt` includes the experiment dependencies; `Environment/requirements-lock.txt` records the recorded experiment environment. CPU and CUDA PyTorch builds differ. Internet access is required for installation and downloading pretrained models.
+The setup script installs dependencies without keeping a pip download cache. `requirements.txt` includes the experiment dependencies; `Environment/requirements-lock.txt` records the recorded experiment environment. CPU and CUDA PyTorch builds differ.
 
 ## 2. CPU-only neural reproduction
 

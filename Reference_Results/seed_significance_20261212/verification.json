@@ -1,0 +1,46 @@
+{
+  "complete": true,
+  "tests": 78,
+  "checks": [
+    {
+      "dataset": "sentnob",
+      "seed": 1,
+      "all14macro_f1_values_reproduced": true,
+      "test_group_rows_match": true
+    },
+    {
+      "dataset": "sentnob",
+      "seed": 42,
+      "all14macro_f1_values_reproduced": true,
+      "test_group_rows_match": true
+    },
+    {
+      "dataset": "sentnob",
+      "seed": 2026,
+      "all14macro_f1_values_reproduced": true,
+      "test_group_rows_match": true
+    },
+    {
+      "dataset": "BSC",
+      "seed": 1,
+      "all14macro_f1_values_reproduced": true,
+      "test_group_rows_match": true
+    },
+    {
+      "dataset": "BSC",
+      "seed": 42,
+      "all14macro_f1_values_reproduced": true,
+      "test_group_rows_match": true
+    },
+    {
+      "dataset": "BSC",
+      "seed": 2026,
+      "all14macro_f1_values_reproduced": true,
+      "test_group_rows_match": true
+    }
+  ],
+  "method": "two-sided paired randomization of method predictions;each normalized-text group swapped as a whole;10000samples;plus-one p;no multiple-comparison adjustment",
+  "arrow": "PJCE minus baseline >0 and individual p<0.05;exploratory per-seed comparisons",
+  "models_retrained": false,
+  "independent_swapped_prediction_f1_checks": 78
+}

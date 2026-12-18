@@ -1,0 +1,9 @@
+{
+  "randomizations": 10000,
+  "bootstrap_samples": 5000,
+  "significance_level": 0.05,
+  "two_sided": true,
+  "grouping": "NFKC and collapsed whitespace",
+  "mean_tests": "same group exchange/resampling in all three seeds",
+  "multiple_comparison_adjustment": null
+}

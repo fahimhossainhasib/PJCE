@@ -1,0 +1,8 @@
+{
+  "completed_models": 12,
+  "prediction_checks": 24,
+  "changed_labels": 0,
+  "all_weights_bitwise_equal": true,
+  "training_device": "cpu",
+  "threads": 1
+}

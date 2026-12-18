@@ -1,0 +1,25 @@
+{
+  "complete": true,
+  "seed_tests": 24,
+  "mean_tests": 8,
+  "checks": [
+    {
+      "dataset": "sentnob",
+      "all15macro_f1_scores_reproduced": true,
+      "paired_swaps_match_direct_metrics": true,
+      "normalized_groups": 1569,
+      "test_texts": 1586
+    },
+    {
+      "dataset": "BSC",
+      "all15macro_f1_scores_reproduced": true,
+      "paired_swaps_match_direct_metrics": true,
+      "normalized_groups": 3344,
+      "test_texts": 3741
+    }
+  ],
+  "method": "two-sided normalized-text-group paired randomization10000;unadjusted p<0.05;plus-one p;mean tests synchronize group exchanges across seeds",
+  "intervals": "5000paired normalized-text-group bootstrap samples,averaged3seedmetrics",
+  "no_retraining": true,
+  "historical_metric_rows_matched": 30
+}

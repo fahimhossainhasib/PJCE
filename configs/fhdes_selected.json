@@ -1,0 +1,66 @@
+[
+  {
+    "dataset": "sentnob",
+    "representation": "tfidf",
+    "variant": "M",
+    "theta": 0.5,
+    "mu": 0.8,
+    "validation_macro_f1": 0.672834783418529
+  },
+  {
+    "dataset": "sentnob",
+    "representation": "tfidf",
+    "variant": "C",
+    "theta": 1.0,
+    "mu": 0.8,
+    "validation_macro_f1": 0.6723254257757771
+  },
+  {
+    "dataset": "sentnob",
+    "representation": "meanpool",
+    "variant": "M",
+    "theta": 1.0,
+    "mu": 0.8,
+    "validation_macro_f1": 0.6761138588902051
+  },
+  {
+    "dataset": "sentnob",
+    "representation": "meanpool",
+    "variant": "C",
+    "theta": 1.0,
+    "mu": 0.8,
+    "validation_macro_f1": 0.6766349186675717
+  },
+  {
+    "dataset": "BSC",
+    "representation": "tfidf",
+    "variant": "M",
+    "theta": 0.5,
+    "mu": 0.8,
+    "validation_macro_f1": 0.7701305348278445
+  },
+  {
+    "dataset": "BSC",
+    "representation": "tfidf",
+    "variant": "C",
+    "theta": 0.5,
+    "mu": 0.95,
+    "validation_macro_f1": 0.7729416485248112
+  },
+  {
+    "dataset": "BSC",
+    "representation": "meanpool",
+    "variant": "M",
+    "theta": 1.0,
+    "mu": 0.8,
+    "validation_macro_f1": 0.7759707370919712
+  },
+  {
+    "dataset": "BSC",
+    "representation": "meanpool",
+    "variant": "C",
+    "theta": 1.0,
+    "mu": 0.99,
+    "validation_macro_f1": 0.7765049868422742
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "models": {
+    "banglabert": {
+      "id": "csebuetnlp/banglabert",
+      "revision": "9ce791f330578f50da6bc52b54205166fb5d1c8c"
+    },
+    "indicbertv2": {
+      "id": "ai4bharat/IndicBERTv2-MLM-only",
+      "revision": "8598f13fe52443bc3fc054fcd665944560145b5c"
+    },
+    "xlmr": {
+      "id": "FacebookAI/xlm-roberta-base",
+      "revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089"
+    },
+    "mbert": {
+      "id": "bert-base-multilingual-cased",
+      "revision": "3f076fdb1ab68d5b2880cb87a0886f315b8146f8"
+    }
+  },
+  "revision_provenance": "Hashes read from local Hugging Face refs for the new rebuild. They are pinned for this release; not independently established as the exact pretrained revisions used by every historical Kaggle fit.",
+  "max_length": 128,
+  "epochs": 5,
+  "batch_size": 8,
+  "learning_rate": 2e-05,
+  "weight_decay": 0.01,
+  "gradient_accumulation_steps": 1,
+  "scheduler": "linear",
+  "warmup_steps": 0,
+  "optimizer": "adamw_torch_fused",
+  "fp16": true,
+  "checkpoint_selection": "final fixed epoch5; no development/test checkpoint selection",
+  "attention_export": "eager",
+  "export_precision": "float32",
+  "export_batch": 8
+}

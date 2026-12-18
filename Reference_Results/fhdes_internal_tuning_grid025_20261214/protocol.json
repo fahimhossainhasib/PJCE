@@ -1,0 +1,22 @@
+{
+  "theta_grid": [
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "mu_grid": [
+    0.8,
+    0.9,
+    0.95,
+    0.99,
+    1.0
+  ],
+  "training_budget": 90,
+  "selection": "For each dataset, representation, and variant: highest mean internal-validation sentiment macro-F1 across expert seeds 1,42,2026. Exact ties: smallest theta, then smallest mu.",
+  "hyperbox_construction": "fit90 only; same fold-specific OOF banks; original reference order seed42; same scaling and geometry as common-budget experiment",
+  "evaluation": "After all grid cells finish, freeze selection before evaluating official dev/test. No refit on validation.",
+  "resources": "one sequential CPU worker, single BLAS threads; no full hyperbox arrays retained",
+  "timing": "Previous timing results retained unchanged; newly tuned timing not yet measured"
+}

@@ -1,0 +1,433 @@
+dataset,seed,session,batch_size,model,median_ms
+BSC,1,0,1,Global correctness625,0.34132799999999996
+BSC,1,0,1,Neural stacking625,0.3439315
+BSC,1,0,1,PJCE,0.7083985
+BSC,1,0,2,Global correctness625,0.4108535
+BSC,1,0,2,Neural stacking625,0.417652
+BSC,1,0,2,PJCE,0.8260865
+BSC,1,0,4,Global correctness625,0.46664249999999996
+BSC,1,0,4,Neural stacking625,0.4596085
+BSC,1,0,4,PJCE,0.9231485
+BSC,1,0,8,Global correctness625,0.6187644999999999
+BSC,1,0,8,Neural stacking625,0.6023905
+BSC,1,0,8,PJCE,1.0883055
+BSC,1,0,16,Global correctness625,0.864772
+BSC,1,0,16,Neural stacking625,0.8658315
+BSC,1,0,16,PJCE,1.456516
+BSC,1,0,32,Global correctness625,1.354865
+BSC,1,0,32,Neural stacking625,1.3432055
+BSC,1,0,32,PJCE,2.13354
+BSC,1,0,64,Global correctness625,2.3680725000000002
+BSC,1,0,64,Neural stacking625,2.330517
+BSC,1,0,64,PJCE,3.528057
+BSC,1,0,128,Global correctness625,4.6032595
+BSC,1,0,128,Neural stacking625,4.5372675000000005
+BSC,1,0,128,PJCE,6.486199
+BSC,1,1,1,Global correctness625,0.33755599999999997
+BSC,1,1,1,Neural stacking625,0.3393125
+BSC,1,1,1,PJCE,0.7100850000000001
+BSC,1,1,2,Global correctness625,0.398704
+BSC,1,1,2,Neural stacking625,0.402844
+BSC,1,1,2,PJCE,0.8081845000000001
+BSC,1,1,4,Global correctness625,0.47518550000000004
+BSC,1,1,4,Neural stacking625,0.47933349999999997
+BSC,1,1,4,PJCE,0.9515425
+BSC,1,1,8,Global correctness625,0.619139
+BSC,1,1,8,Neural stacking625,0.6102865
+BSC,1,1,8,PJCE,1.1061535
+BSC,1,1,16,Global correctness625,0.8530005
+BSC,1,1,16,Neural stacking625,0.8445315
+BSC,1,1,16,PJCE,1.4521205
+BSC,1,1,32,Global correctness625,1.3729749999999998
+BSC,1,1,32,Neural stacking625,1.3519515
+BSC,1,1,32,PJCE,2.1512965
+BSC,1,1,64,Global correctness625,2.3692995000000003
+BSC,1,1,64,Neural stacking625,2.3590675
+BSC,1,1,64,PJCE,3.5357564999999997
+BSC,1,1,128,Global correctness625,4.464344499999999
+BSC,1,1,128,Neural stacking625,4.400622
+BSC,1,1,128,PJCE,6.3719265
+BSC,1,2,1,Global correctness625,0.3315245
+BSC,1,2,1,Neural stacking625,0.33402
+BSC,1,2,1,PJCE,0.6931555
+BSC,1,2,2,Global correctness625,0.394356
+BSC,1,2,2,Neural stacking625,0.3891385
+BSC,1,2,2,PJCE,0.7722614999999999
+BSC,1,2,4,Global correctness625,0.465576
+BSC,1,2,4,Neural stacking625,0.4595925
+BSC,1,2,4,PJCE,0.9341035
+BSC,1,2,8,Global correctness625,0.6070885
+BSC,1,2,8,Neural stacking625,0.602033
+BSC,1,2,8,PJCE,1.091842
+BSC,1,2,16,Global correctness625,0.87956
+BSC,1,2,16,Neural stacking625,0.8681114999999999
+BSC,1,2,16,PJCE,1.4678235
+BSC,1,2,32,Global correctness625,1.381532
+BSC,1,2,32,Neural stacking625,1.368511
+BSC,1,2,32,PJCE,2.176711
+BSC,1,2,64,Global correctness625,2.5256745
+BSC,1,2,64,Neural stacking625,2.494094
+BSC,1,2,64,PJCE,3.737735
+BSC,1,2,128,Global correctness625,4.4940370000000005
+BSC,1,2,128,Neural stacking625,4.4279535
+BSC,1,2,128,PJCE,6.384118
+BSC,42,0,1,Global correctness625,0.3458315
+BSC,42,0,1,Neural stacking625,0.3431155
+BSC,42,0,1,PJCE,0.700063
+BSC,42,0,2,Global correctness625,0.3923645
+BSC,42,0,2,Neural stacking625,0.39279149999999996
+BSC,42,0,2,PJCE,0.7816505
+BSC,42,0,4,Global correctness625,0.48219650000000003
+BSC,42,0,4,Neural stacking625,0.468099
+BSC,42,0,4,PJCE,0.9334275
+BSC,42,0,8,Global correctness625,0.615056
+BSC,42,0,8,Neural stacking625,0.6114965
+BSC,42,0,8,PJCE,1.1032985
+BSC,42,0,16,Global correctness625,0.8643620000000001
+BSC,42,0,16,Neural stacking625,0.8672770000000001
+BSC,42,0,16,PJCE,1.4671745
+BSC,42,0,32,Global correctness625,1.3861015
+BSC,42,0,32,Neural stacking625,1.3943675
+BSC,42,0,32,PJCE,2.1545895
+BSC,42,0,64,Global correctness625,2.408841
+BSC,42,0,64,Neural stacking625,2.3847545
+BSC,42,0,64,PJCE,3.647548
+BSC,42,0,128,Global correctness625,4.6097625
+BSC,42,0,128,Neural stacking625,4.5560925
+BSC,42,0,128,PJCE,6.5211725
+BSC,42,1,1,Global correctness625,0.345082
+BSC,42,1,1,Neural stacking625,0.346746
+BSC,42,1,1,PJCE,0.7046939999999999
+BSC,42,1,2,Global correctness625,0.3974605
+BSC,42,1,2,Neural stacking625,0.401397
+BSC,42,1,2,PJCE,0.7887405000000001
+BSC,42,1,4,Global correctness625,0.4784575
+BSC,42,1,4,Neural stacking625,0.4813655
+BSC,42,1,4,PJCE,0.9424325
+BSC,42,1,8,Global correctness625,0.6212
+BSC,42,1,8,Neural stacking625,0.6140895
+BSC,42,1,8,PJCE,1.1035525000000002
+BSC,42,1,16,Global correctness625,0.8654055
+BSC,42,1,16,Neural stacking625,0.854351
+BSC,42,1,16,PJCE,1.4380755
+BSC,42,1,32,Global correctness625,1.3803855
+BSC,42,1,32,Neural stacking625,1.3732525
+BSC,42,1,32,PJCE,2.153724
+BSC,42,1,64,Global correctness625,2.3827735
+BSC,42,1,64,Neural stacking625,2.3721025
+BSC,42,1,64,PJCE,3.5927045
+BSC,42,1,128,Global correctness625,4.5736515
+BSC,42,1,128,Neural stacking625,4.546494
+BSC,42,1,128,PJCE,6.527309
+BSC,42,2,1,Global correctness625,0.3422115
+BSC,42,2,1,Neural stacking625,0.3471015
+BSC,42,2,1,PJCE,0.7095835
+BSC,42,2,2,Global correctness625,0.40130299999999997
+BSC,42,2,2,Neural stacking625,0.3948395
+BSC,42,2,2,PJCE,0.792935
+BSC,42,2,4,Global correctness625,0.481811
+BSC,42,2,4,Neural stacking625,0.479862
+BSC,42,2,4,PJCE,0.9315955
+BSC,42,2,8,Global correctness625,0.6152175
+BSC,42,2,8,Neural stacking625,0.6222105
+BSC,42,2,8,PJCE,1.098856
+BSC,42,2,16,Global correctness625,0.8694275
+BSC,42,2,16,Neural stacking625,0.8570765
+BSC,42,2,16,PJCE,1.4640605
+BSC,42,2,32,Global correctness625,1.394796
+BSC,42,2,32,Neural stacking625,1.3938774999999999
+BSC,42,2,32,PJCE,2.173922
+BSC,42,2,64,Global correctness625,2.392506
+BSC,42,2,64,Neural stacking625,2.3837995000000003
+BSC,42,2,64,PJCE,3.6458785000000002
+BSC,42,2,128,Global correctness625,4.6203145
+BSC,42,2,128,Neural stacking625,4.5698475
+BSC,42,2,128,PJCE,6.547435
+BSC,2026,0,1,Global correctness625,0.306535
+BSC,2026,0,1,Neural stacking625,0.30816750000000004
+BSC,2026,0,1,PJCE,0.649035
+BSC,2026,0,2,Global correctness625,0.3431835
+BSC,2026,0,2,Neural stacking625,0.3479645
+BSC,2026,0,2,PJCE,0.7144174999999999
+BSC,2026,0,4,Global correctness625,0.4239765
+BSC,2026,0,4,Neural stacking625,0.4228055
+BSC,2026,0,4,PJCE,0.860055
+BSC,2026,0,8,Global correctness625,0.5649029999999999
+BSC,2026,0,8,Neural stacking625,0.563118
+BSC,2026,0,8,PJCE,1.0210645
+BSC,2026,0,16,Global correctness625,0.7830105
+BSC,2026,0,16,Neural stacking625,0.787101
+BSC,2026,0,16,PJCE,1.3201055
+BSC,2026,0,32,Global correctness625,1.2607810000000002
+BSC,2026,0,32,Neural stacking625,1.2397559999999999
+BSC,2026,0,32,PJCE,1.9676785
+BSC,2026,0,64,Global correctness625,2.1417505
+BSC,2026,0,64,Neural stacking625,2.1114249999999997
+BSC,2026,0,64,PJCE,3.247464
+BSC,2026,0,128,Global correctness625,4.0877055
+BSC,2026,0,128,Neural stacking625,4.0464565
+BSC,2026,0,128,PJCE,5.725077
+BSC,2026,1,1,Global correctness625,0.30735049999999997
+BSC,2026,1,1,Neural stacking625,0.308002
+BSC,2026,1,1,PJCE,0.641357
+BSC,2026,1,2,Global correctness625,0.3479255
+BSC,2026,1,2,Neural stacking625,0.34719599999999995
+BSC,2026,1,2,PJCE,0.7158705000000001
+BSC,2026,1,4,Global correctness625,0.42507300000000003
+BSC,2026,1,4,Neural stacking625,0.4214515
+BSC,2026,1,4,PJCE,0.8583995
+BSC,2026,1,8,Global correctness625,0.574476
+BSC,2026,1,8,Neural stacking625,0.576034
+BSC,2026,1,8,PJCE,1.021547
+BSC,2026,1,16,Global correctness625,0.790368
+BSC,2026,1,16,Neural stacking625,0.777997
+BSC,2026,1,16,PJCE,1.3137005
+BSC,2026,1,32,Global correctness625,1.2496175
+BSC,2026,1,32,Neural stacking625,1.243572
+BSC,2026,1,32,PJCE,1.9748325
+BSC,2026,1,64,Global correctness625,2.1384295
+BSC,2026,1,64,Neural stacking625,2.1248810000000002
+BSC,2026,1,64,PJCE,3.2347275
+BSC,2026,1,128,Global correctness625,4.0534490000000005
+BSC,2026,1,128,Neural stacking625,4.052697
+BSC,2026,1,128,PJCE,5.736802
+BSC,2026,2,1,Global correctness625,0.3114635
+BSC,2026,2,1,Neural stacking625,0.3076945
+BSC,2026,2,1,PJCE,0.6458315
+BSC,2026,2,2,Global correctness625,0.3598835
+BSC,2026,2,2,Neural stacking625,0.3584625
+BSC,2026,2,2,PJCE,0.7349654999999999
+BSC,2026,2,4,Global correctness625,0.4447705
+BSC,2026,2,4,Neural stacking625,0.440149
+BSC,2026,2,4,PJCE,0.8904545
+BSC,2026,2,8,Global correctness625,0.566875
+BSC,2026,2,8,Neural stacking625,0.568338
+BSC,2026,2,8,PJCE,1.0095565
+BSC,2026,2,16,Global correctness625,0.7774425
+BSC,2026,2,16,Neural stacking625,0.777655
+BSC,2026,2,16,PJCE,1.311109
+BSC,2026,2,32,Global correctness625,1.24332
+BSC,2026,2,32,Neural stacking625,1.2347245
+BSC,2026,2,32,PJCE,1.9654639999999999
+BSC,2026,2,64,Global correctness625,2.197615
+BSC,2026,2,64,Neural stacking625,2.1902055
+BSC,2026,2,64,PJCE,3.312946
+BSC,2026,2,128,Global correctness625,4.122968
+BSC,2026,2,128,Neural stacking625,4.042917
+BSC,2026,2,128,PJCE,5.744085
+sentnob,1,0,1,Global correctness625,0.3067865
+sentnob,1,0,1,Neural stacking625,0.309267
+sentnob,1,0,1,PJCE,0.6566795
+sentnob,1,0,2,Global correctness625,0.3660035
+sentnob,1,0,2,Neural stacking625,0.3628905
+sentnob,1,0,2,PJCE,0.745136
+sentnob,1,0,4,Global correctness625,0.46827549999999996
+sentnob,1,0,4,Neural stacking625,0.464015
+sentnob,1,0,4,PJCE,0.9202305
+sentnob,1,0,8,Global correctness625,0.622007
+sentnob,1,0,8,Neural stacking625,0.615567
+sentnob,1,0,8,PJCE,1.1051975
+sentnob,1,0,16,Global correctness625,0.8752955
+sentnob,1,0,16,Neural stacking625,0.858785
+sentnob,1,0,16,PJCE,1.4664715
+sentnob,1,0,32,Global correctness625,1.30924
+sentnob,1,0,32,Neural stacking625,1.2926815
+sentnob,1,0,32,PJCE,2.0763625
+sentnob,1,0,64,Global correctness625,2.3884855
+sentnob,1,0,64,Neural stacking625,2.3332735
+sentnob,1,0,64,PJCE,3.494957
+sentnob,1,0,128,Global correctness625,4.406541000000001
+sentnob,1,0,128,Neural stacking625,4.3416225
+sentnob,1,0,128,PJCE,6.307741500000001
+sentnob,1,1,1,Global correctness625,0.33095050000000004
+sentnob,1,1,1,Neural stacking625,0.32781400000000005
+sentnob,1,1,1,PJCE,0.6896884999999999
+sentnob,1,1,2,Global correctness625,0.388027
+sentnob,1,1,2,Neural stacking625,0.384063
+sentnob,1,1,2,PJCE,0.778118
+sentnob,1,1,4,Global correctness625,0.475372
+sentnob,1,1,4,Neural stacking625,0.4785875
+sentnob,1,1,4,PJCE,0.9396720000000001
+sentnob,1,1,8,Global correctness625,0.6115809999999999
+sentnob,1,1,8,Neural stacking625,0.6021675
+sentnob,1,1,8,PJCE,1.0936430000000001
+sentnob,1,1,16,Global correctness625,0.8550635
+sentnob,1,1,16,Neural stacking625,0.8397315
+sentnob,1,1,16,PJCE,1.4238255
+sentnob,1,1,32,Global correctness625,1.3184155
+sentnob,1,1,32,Neural stacking625,1.292392
+sentnob,1,1,32,PJCE,2.097498
+sentnob,1,1,64,Global correctness625,2.3784715
+sentnob,1,1,64,Neural stacking625,2.347214
+sentnob,1,1,64,PJCE,3.4897945
+sentnob,1,1,128,Global correctness625,4.4585605
+sentnob,1,1,128,Neural stacking625,4.384416
+sentnob,1,1,128,PJCE,6.3821075
+sentnob,1,2,1,Global correctness625,0.3168215
+sentnob,1,2,1,Neural stacking625,0.3155675
+sentnob,1,2,1,PJCE,0.6720645
+sentnob,1,2,2,Global correctness625,0.3741325
+sentnob,1,2,2,Neural stacking625,0.3726505
+sentnob,1,2,2,PJCE,0.7611565
+sentnob,1,2,4,Global correctness625,0.467448
+sentnob,1,2,4,Neural stacking625,0.463366
+sentnob,1,2,4,PJCE,0.9222980000000001
+sentnob,1,2,8,Global correctness625,0.628821
+sentnob,1,2,8,Neural stacking625,0.609966
+sentnob,1,2,8,PJCE,1.1082865000000002
+sentnob,1,2,16,Global correctness625,0.8405564999999999
+sentnob,1,2,16,Neural stacking625,0.836497
+sentnob,1,2,16,PJCE,1.4271625000000001
+sentnob,1,2,32,Global correctness625,1.3260185
+sentnob,1,2,32,Neural stacking625,1.3140715
+sentnob,1,2,32,PJCE,2.0988315
+sentnob,1,2,64,Global correctness625,2.3604985
+sentnob,1,2,64,Neural stacking625,2.304889
+sentnob,1,2,64,PJCE,3.483396
+sentnob,1,2,128,Global correctness625,4.3843595
+sentnob,1,2,128,Neural stacking625,4.344348
+sentnob,1,2,128,PJCE,6.332098
+sentnob,42,0,1,Global correctness625,0.3339955
+sentnob,42,0,1,Neural stacking625,0.3279765
+sentnob,42,0,1,PJCE,0.6903159999999999
+sentnob,42,0,2,Global correctness625,0.342151
+sentnob,42,0,2,Neural stacking625,0.34798949999999995
+sentnob,42,0,2,PJCE,0.7168955
+sentnob,42,0,4,Global correctness625,0.4045215
+sentnob,42,0,4,Neural stacking625,0.40671250000000003
+sentnob,42,0,4,PJCE,0.8356285
+sentnob,42,0,8,Global correctness625,0.5369085
+sentnob,42,0,8,Neural stacking625,0.5294285
+sentnob,42,0,8,PJCE,0.97765
+sentnob,42,0,16,Global correctness625,0.7441005
+sentnob,42,0,16,Neural stacking625,0.7383905
+sentnob,42,0,16,PJCE,1.2602055
+sentnob,42,0,32,Global correctness625,1.1916069999999999
+sentnob,42,0,32,Neural stacking625,1.1750120000000002
+sentnob,42,0,32,PJCE,1.8835605
+sentnob,42,0,64,Global correctness625,2.147328
+sentnob,42,0,64,Neural stacking625,2.099056
+sentnob,42,0,64,PJCE,3.159189
+sentnob,42,0,128,Global correctness625,3.433191
+sentnob,42,0,128,Neural stacking625,3.3994005
+sentnob,42,0,128,PJCE,4.9745105
+sentnob,42,1,1,Global correctness625,0.291993
+sentnob,42,1,1,Neural stacking625,0.292011
+sentnob,42,1,1,PJCE,0.6095265
+sentnob,42,1,2,Global correctness625,0.3296305
+sentnob,42,1,2,Neural stacking625,0.324434
+sentnob,42,1,2,PJCE,0.6768240000000001
+sentnob,42,1,4,Global correctness625,0.39438300000000004
+sentnob,42,1,4,Neural stacking625,0.39240050000000004
+sentnob,42,1,4,PJCE,0.7974985
+sentnob,42,1,8,Global correctness625,0.5107685
+sentnob,42,1,8,Neural stacking625,0.5035345
+sentnob,42,1,8,PJCE,0.9126194999999999
+sentnob,42,1,16,Global correctness625,0.6853345
+sentnob,42,1,16,Neural stacking625,0.6824950000000001
+sentnob,42,1,16,PJCE,1.1598855000000001
+sentnob,42,1,32,Global correctness625,1.0659255
+sentnob,42,1,32,Neural stacking625,1.0542444999999998
+sentnob,42,1,32,PJCE,1.6929180000000001
+sentnob,42,1,64,Global correctness625,1.8616565
+sentnob,42,1,64,Neural stacking625,1.841397
+sentnob,42,1,64,PJCE,2.789751
+sentnob,42,1,128,Global correctness625,3.4428039999999998
+sentnob,42,1,128,Neural stacking625,3.4045535
+sentnob,42,1,128,PJCE,4.956044
+sentnob,42,2,1,Global correctness625,0.282634
+sentnob,42,2,1,Neural stacking625,0.28020100000000003
+sentnob,42,2,1,PJCE,0.598089
+sentnob,42,2,2,Global correctness625,0.3222005
+sentnob,42,2,2,Neural stacking625,0.322643
+sentnob,42,2,2,PJCE,0.6647974999999999
+sentnob,42,2,4,Global correctness625,0.38943
+sentnob,42,2,4,Neural stacking625,0.3862635
+sentnob,42,2,4,PJCE,0.786593
+sentnob,42,2,8,Global correctness625,0.5018944999999999
+sentnob,42,2,8,Neural stacking625,0.4999765
+sentnob,42,2,8,PJCE,0.9060455000000001
+sentnob,42,2,16,Global correctness625,0.7034615
+sentnob,42,2,16,Neural stacking625,0.6985775000000001
+sentnob,42,2,16,PJCE,1.1930610000000001
+sentnob,42,2,32,Global correctness625,1.06514
+sentnob,42,2,32,Neural stacking625,1.0602550000000002
+sentnob,42,2,32,PJCE,1.7025925
+sentnob,42,2,64,Global correctness625,1.848258
+sentnob,42,2,64,Neural stacking625,1.831212
+sentnob,42,2,64,PJCE,2.776084
+sentnob,42,2,128,Global correctness625,3.4869305
+sentnob,42,2,128,Neural stacking625,3.440616
+sentnob,42,2,128,PJCE,5.0166
+sentnob,2026,0,1,Global correctness625,0.3341955
+sentnob,2026,0,1,Neural stacking625,0.334096
+sentnob,2026,0,1,PJCE,0.7100095
+sentnob,2026,0,2,Global correctness625,0.37575749999999997
+sentnob,2026,0,2,Neural stacking625,0.3790965
+sentnob,2026,0,2,PJCE,0.7777555
+sentnob,2026,0,4,Global correctness625,0.472202
+sentnob,2026,0,4,Neural stacking625,0.468361
+sentnob,2026,0,4,PJCE,0.9500820000000001
+sentnob,2026,0,8,Global correctness625,0.602074
+sentnob,2026,0,8,Neural stacking625,0.6008765
+sentnob,2026,0,8,PJCE,1.0896145
+sentnob,2026,0,16,Global correctness625,0.8538125
+sentnob,2026,0,16,Neural stacking625,0.8391919999999999
+sentnob,2026,0,16,PJCE,1.4261055
+sentnob,2026,0,32,Global correctness625,1.32232
+sentnob,2026,0,32,Neural stacking625,1.3195199999999998
+sentnob,2026,0,32,PJCE,2.1318035
+sentnob,2026,0,64,Global correctness625,2.3515094999999997
+sentnob,2026,0,64,Neural stacking625,2.331998
+sentnob,2026,0,64,PJCE,3.53313
+sentnob,2026,0,128,Global correctness625,4.399374
+sentnob,2026,0,128,Neural stacking625,4.3516865
+sentnob,2026,0,128,PJCE,6.339258
+sentnob,2026,1,1,Global correctness625,0.322826
+sentnob,2026,1,1,Neural stacking625,0.32420899999999997
+sentnob,2026,1,1,PJCE,0.691846
+sentnob,2026,1,2,Global correctness625,0.385842
+sentnob,2026,1,2,Neural stacking625,0.380923
+sentnob,2026,1,2,PJCE,0.7790520000000001
+sentnob,2026,1,4,Global correctness625,0.4653625
+sentnob,2026,1,4,Neural stacking625,0.465877
+sentnob,2026,1,4,PJCE,0.923215
+sentnob,2026,1,8,Global correctness625,0.5976835
+sentnob,2026,1,8,Neural stacking625,0.5882475
+sentnob,2026,1,8,PJCE,1.0731155
+sentnob,2026,1,16,Global correctness625,0.8404845000000001
+sentnob,2026,1,16,Neural stacking625,0.829628
+sentnob,2026,1,16,PJCE,1.4220245
+sentnob,2026,1,32,Global correctness625,1.3374450000000002
+sentnob,2026,1,32,Neural stacking625,1.3233595
+sentnob,2026,1,32,PJCE,2.1458795
+sentnob,2026,1,64,Global correctness625,2.3593135
+sentnob,2026,1,64,Neural stacking625,2.3359815
+sentnob,2026,1,64,PJCE,3.5208035
+sentnob,2026,1,128,Global correctness625,4.431398
+sentnob,2026,1,128,Neural stacking625,4.411299
+sentnob,2026,1,128,PJCE,6.436319
+sentnob,2026,2,1,Global correctness625,0.3224805
+sentnob,2026,2,1,Neural stacking625,0.3236245
+sentnob,2026,2,1,PJCE,0.6859580000000001
+sentnob,2026,2,2,Global correctness625,0.383304
+sentnob,2026,2,2,Neural stacking625,0.3837365
+sentnob,2026,2,2,PJCE,0.792851
+sentnob,2026,2,4,Global correctness625,0.47283600000000003
+sentnob,2026,2,4,Neural stacking625,0.4789945
+sentnob,2026,2,4,PJCE,0.9464984999999999
+sentnob,2026,2,8,Global correctness625,0.6034915
+sentnob,2026,2,8,Neural stacking625,0.5941045
+sentnob,2026,2,8,PJCE,1.075388
+sentnob,2026,2,16,Global correctness625,0.8617375
+sentnob,2026,2,16,Neural stacking625,0.8514900000000001
+sentnob,2026,2,16,PJCE,1.471249
+sentnob,2026,2,32,Global correctness625,1.3388550000000001
+sentnob,2026,2,32,Neural stacking625,1.3292265
+sentnob,2026,2,32,PJCE,2.119671
+sentnob,2026,2,64,Global correctness625,2.389395
+sentnob,2026,2,64,Neural stacking625,2.3696200000000003
+sentnob,2026,2,64,PJCE,3.5389809999999997
+sentnob,2026,2,128,Global correctness625,4.404221
+sentnob,2026,2,128,Neural stacking625,4.359413999999999
+sentnob,2026,2,128,PJCE,6.4079265

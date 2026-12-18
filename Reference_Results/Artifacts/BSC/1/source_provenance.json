@@ -1,0 +1,482 @@
+[
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/banglabert/fold0_manifest.json",
+    "sha256": "35ad77719998e497d3f7a250c96234bd8e65d9bbc2df8bf6f49795ca3e546a4c"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/banglabert/fold0_oof_rows.csv",
+    "sha256": "27704541331588b919cefcb96b75a2aa2310d9ee8e2a0836d0cbd83e9e42c605"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/banglabert/fold0_oof_regenerated_logits.npy",
+    "sha256": "975f70fcc63cb69faf8cddfa223ae452384e0bd91def77f7eb367b7b0be60a7d"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/banglabert/fold0_oof_mean.npy",
+    "sha256": "e23fc62644185fdf0f9b01e99cc652bdc30558b7e8604fee08a7ee4979c62321"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/banglabert/fold0_dev_rows.csv",
+    "sha256": "acf90f59bcbe6cb116f8343967604e2c2a7418b0cfe4af94daa835ac5008b62a"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/banglabert/fold0_dev_regenerated_logits.npy",
+    "sha256": "b1ecc6760c76ee4e08e784260c65518c20d6232d0421d1406a98072d89deecc4"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/banglabert/fold0_dev_mean.npy",
+    "sha256": "f53440de9d7f3ec3791dabe55a80e60e767e9020bf202d4d7e59835551c20907"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/banglabert/fold0_test_rows.csv",
+    "sha256": "be0cdf6419a1266a75f1030c15dffb9b82ea43aa1644f46b7f48e606964e3da9"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/banglabert/fold0_test_regenerated_logits.npy",
+    "sha256": "27cb7357e9f64d379be0a15f1caee2e722447a72ba39e76a2e100b370b76d299"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/banglabert/fold0_test_mean.npy",
+    "sha256": "9e138e3c86bdb77b954751e4e30e738027a3021e3a06a831ca1083c6cf8e1acc"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/banglabert/fold1_manifest.json",
+    "sha256": "d16fbb67b38405cc9132b8df3087067da6288bcf503f458d274c729cf13d94ec"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/banglabert/fold1_oof_rows.csv",
+    "sha256": "0a8747646ca43a8563ea02fdc2bfd7c8ca597d8f257d49d3c9930c2ec2ad192e"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/banglabert/fold1_oof_regenerated_logits.npy",
+    "sha256": "03c5d9fc89a88dbf40ddfd2dd303daa88def4b74f1939950c76eccb793ae5ae3"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/banglabert/fold1_oof_mean.npy",
+    "sha256": "3cdaccc1bf76fb26be4d387c3a47394a32612f188a104451e3fb54dd6c3d08af"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/banglabert/fold1_dev_rows.csv",
+    "sha256": "acf90f59bcbe6cb116f8343967604e2c2a7418b0cfe4af94daa835ac5008b62a"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/banglabert/fold1_dev_regenerated_logits.npy",
+    "sha256": "894a749d287dff8b29dfb7fb15fb5704e3a09a489e75741b966a1a79099de016"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/banglabert/fold1_dev_mean.npy",
+    "sha256": "aadf7d4bd9c3dc211c160c7727c84eb0c90ba091f81e2d237fc685b4ac1be4e9"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/banglabert/fold1_test_rows.csv",
+    "sha256": "be0cdf6419a1266a75f1030c15dffb9b82ea43aa1644f46b7f48e606964e3da9"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/banglabert/fold1_test_regenerated_logits.npy",
+    "sha256": "e86deda26dfd5c109d6672fbb76179fec6ba16edd4129f1d13525b3784a90a55"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/banglabert/fold1_test_mean.npy",
+    "sha256": "86b1d6ba53f61461f4f6a0e0f5fc14197c1f2bb2a5db6fdd57f18c16e5690e90"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/banglabert/fold2_manifest.json",
+    "sha256": "60df2dd60bc1c2112a6d197fba1531067ee96d19c765749d387327dde8605577"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/banglabert/fold2_oof_rows.csv",
+    "sha256": "e1037b2dba7d1e2c2bb750eb71ea4503c0ab1d3d7f9c7fa461a8ed271424cb42"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/banglabert/fold2_oof_regenerated_logits.npy",
+    "sha256": "fc3bf152ff86efa7db9a3ec144196aec3c578b84a8c52d8c15c11554d940d8d1"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/banglabert/fold2_oof_mean.npy",
+    "sha256": "58000fa7068551ec5e0f86a97f5874207a02f94e32e4925641bc8cdff69c8b0a"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/banglabert/fold2_dev_rows.csv",
+    "sha256": "acf90f59bcbe6cb116f8343967604e2c2a7418b0cfe4af94daa835ac5008b62a"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/banglabert/fold2_dev_regenerated_logits.npy",
+    "sha256": "5cda2bc0e6029fdbca61f55f9df0548e9e8b4f8d5bd7d5830829d75e53f14fba"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/banglabert/fold2_dev_mean.npy",
+    "sha256": "140698ddd841e0902aecbd4c0db7dd5479fa45ad429a870b6ea0a30c3beb7b60"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/banglabert/fold2_test_rows.csv",
+    "sha256": "be0cdf6419a1266a75f1030c15dffb9b82ea43aa1644f46b7f48e606964e3da9"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/banglabert/fold2_test_regenerated_logits.npy",
+    "sha256": "fd84d0b031886921a1a8f1894a6533fc97b7e78814487c0ac393b6d89b96d1bb"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/banglabert/fold2_test_mean.npy",
+    "sha256": "7a5c17f81b13a9d40db052aef986d3afae2910928502fd95fc005b5bf6eb24b3"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/indicbertv2/fold0_manifest.json",
+    "sha256": "9c7a6224bd27e2dd049488ed4e8cc3a40d4f553bf46586258472d4dd986d1ce3"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/indicbertv2/fold0_oof_rows.csv",
+    "sha256": "27704541331588b919cefcb96b75a2aa2310d9ee8e2a0836d0cbd83e9e42c605"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/indicbertv2/fold0_oof_regenerated_logits.npy",
+    "sha256": "f082c24b04f471fbd505cbee660d6a65663a92da119517e6e595197eeee81642"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/indicbertv2/fold0_oof_mean.npy",
+    "sha256": "58f5b674f0572fe5f7ec753b650e704eb79040780bd92c4dc2cb9fefc300a0c0"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/indicbertv2/fold0_dev_rows.csv",
+    "sha256": "acf90f59bcbe6cb116f8343967604e2c2a7418b0cfe4af94daa835ac5008b62a"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/indicbertv2/fold0_dev_regenerated_logits.npy",
+    "sha256": "e49697ae61d6f2927c2216fb7762bf3e170b580057488ba8c80620dad65dd476"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/indicbertv2/fold0_dev_mean.npy",
+    "sha256": "5eacd9aad5d915356ac29f8e207abff2b0e7b6e7138a6e2b62ac1738f5d53f4d"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/indicbertv2/fold0_test_rows.csv",
+    "sha256": "be0cdf6419a1266a75f1030c15dffb9b82ea43aa1644f46b7f48e606964e3da9"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/indicbertv2/fold0_test_regenerated_logits.npy",
+    "sha256": "a4b8f9b4b1fdbbdfe9a49d662c8d709a10c0aae81e8589124732136d68100e4e"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/indicbertv2/fold0_test_mean.npy",
+    "sha256": "6f4f05209bcf8a352691a5da0c0e096145582e511739955ba41e0359c6eb7c2f"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/indicbertv2/fold1_manifest.json",
+    "sha256": "9326ca429b4907c1734b39602235d3f55f94734a13f15ddabfdc8add583b92e3"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/indicbertv2/fold1_oof_rows.csv",
+    "sha256": "0a8747646ca43a8563ea02fdc2bfd7c8ca597d8f257d49d3c9930c2ec2ad192e"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/indicbertv2/fold1_oof_regenerated_logits.npy",
+    "sha256": "b3bbf93e539ed39e5860a356717b1fd54d9e275be89374d037f884002614945b"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/indicbertv2/fold1_oof_mean.npy",
+    "sha256": "14ee7c8d0e26ecdab1e9ac1d867ae3673b85b1b79f9dcc0b3ffd7d4ef9421050"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/indicbertv2/fold1_dev_rows.csv",
+    "sha256": "acf90f59bcbe6cb116f8343967604e2c2a7418b0cfe4af94daa835ac5008b62a"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/indicbertv2/fold1_dev_regenerated_logits.npy",
+    "sha256": "9ca0cea288a2fa996457860519413ca804ef49c1d0337baca4cb6e8c77e8f5f7"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/indicbertv2/fold1_dev_mean.npy",
+    "sha256": "1e58eea6823cfae4917a5e8327c0a39f05760026924ab7f5afba9661969b0d34"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/indicbertv2/fold1_test_rows.csv",
+    "sha256": "be0cdf6419a1266a75f1030c15dffb9b82ea43aa1644f46b7f48e606964e3da9"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/indicbertv2/fold1_test_regenerated_logits.npy",
+    "sha256": "dd803975c45342a9badbc47c79c549f11e05a667cb91b0b0210fbe51a22e4090"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/indicbertv2/fold1_test_mean.npy",
+    "sha256": "c3bc0a4bef24fc2b64ddd083b1cb4e563df03db9d3a53f881a1e43e4c041f89e"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/indicbertv2/fold2_manifest.json",
+    "sha256": "b3afaa627d05decf7c648fd7b7c125badaee8f84a46a06b03d0570f23fe04c3e"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/indicbertv2/fold2_oof_rows.csv",
+    "sha256": "e1037b2dba7d1e2c2bb750eb71ea4503c0ab1d3d7f9c7fa461a8ed271424cb42"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/indicbertv2/fold2_oof_regenerated_logits.npy",
+    "sha256": "57363ee102134e5eb5fc0a7dc6d9f6f9fab2c00a67af3146ad6bf688e10d39e0"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/indicbertv2/fold2_oof_mean.npy",
+    "sha256": "7c0f739cdc3d0d568af2b5fdf676202a95b3ece561de7722877de85872628932"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/indicbertv2/fold2_dev_rows.csv",
+    "sha256": "acf90f59bcbe6cb116f8343967604e2c2a7418b0cfe4af94daa835ac5008b62a"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/indicbertv2/fold2_dev_regenerated_logits.npy",
+    "sha256": "ccdc82511021f726ff985342da648836667c263dfe2eb44924d998979040e32e"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/indicbertv2/fold2_dev_mean.npy",
+    "sha256": "c57d11853a044d0c49a77c83d4bd166892c9d8ea6c8e1da267910f2169ee70bd"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/indicbertv2/fold2_test_rows.csv",
+    "sha256": "be0cdf6419a1266a75f1030c15dffb9b82ea43aa1644f46b7f48e606964e3da9"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/indicbertv2/fold2_test_regenerated_logits.npy",
+    "sha256": "90df9b64e9b4bdbe87271fa8a40aff1721de8cef0bd27474e2efd5c0a2a84abb"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/indicbertv2/fold2_test_mean.npy",
+    "sha256": "841ea7e9201314657b915404cbe7f08358d98e4a0cd6f74626e72816f9c39400"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/xlmr/fold0_manifest.json",
+    "sha256": "e060e0aa2e027f6d3863025ffbfb6b9eaee96db4e3088193abe758c7c821c884"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/xlmr/fold0_oof_rows.csv",
+    "sha256": "27704541331588b919cefcb96b75a2aa2310d9ee8e2a0836d0cbd83e9e42c605"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/xlmr/fold0_oof_regenerated_logits.npy",
+    "sha256": "07735626983786a8c5b7489bfe6f645f7036e62585f32b0d92388337c0e5d1e6"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/xlmr/fold0_oof_mean.npy",
+    "sha256": "890339b94dd1ce3fd5ff26ff1127913324527b53884f0d1a74713202f6adf4e6"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/xlmr/fold0_dev_rows.csv",
+    "sha256": "acf90f59bcbe6cb116f8343967604e2c2a7418b0cfe4af94daa835ac5008b62a"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/xlmr/fold0_dev_regenerated_logits.npy",
+    "sha256": "2d71073fc533bb1d5cba3e37638301ec4e6ea4e69909130094310a7ad8a630f7"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/xlmr/fold0_dev_mean.npy",
+    "sha256": "d1e053abc191f5230eb057a7cb8872803b211ad587f61c5ed5c335863f6a9f92"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/xlmr/fold0_test_rows.csv",
+    "sha256": "be0cdf6419a1266a75f1030c15dffb9b82ea43aa1644f46b7f48e606964e3da9"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/xlmr/fold0_test_regenerated_logits.npy",
+    "sha256": "ee8efabb90043b382cef3df3ecb69af08ccfe6442530f38e68fa07b59347a025"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/xlmr/fold0_test_mean.npy",
+    "sha256": "84c8b862c94b6e958ead33314930363cb9ddb45edd02827decd881a32470e175"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/xlmr/fold1_manifest.json",
+    "sha256": "685d95d0ac8caca534bb74ea643e8e5902419cff6ff8fee88051f63c391f0018"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/xlmr/fold1_oof_rows.csv",
+    "sha256": "0a8747646ca43a8563ea02fdc2bfd7c8ca597d8f257d49d3c9930c2ec2ad192e"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/xlmr/fold1_oof_regenerated_logits.npy",
+    "sha256": "99514ad14c3534aac5a46a720f96d061124f14fec74eec771ad07bf207e15231"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/xlmr/fold1_oof_mean.npy",
+    "sha256": "73432e29060d64fb4af99d0619f99a432a0369d547192fd422b321dc1f660106"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/xlmr/fold1_dev_rows.csv",
+    "sha256": "acf90f59bcbe6cb116f8343967604e2c2a7418b0cfe4af94daa835ac5008b62a"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/xlmr/fold1_dev_regenerated_logits.npy",
+    "sha256": "00811d9d3f2cfe73558271204da978224fe60badb3a6fae0c8a5ab7bc301ffad"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/xlmr/fold1_dev_mean.npy",
+    "sha256": "ab29324767996fc6502ba09eee63125e95b2bbdd4607fda901b763aaceaa3c49"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/xlmr/fold1_test_rows.csv",
+    "sha256": "be0cdf6419a1266a75f1030c15dffb9b82ea43aa1644f46b7f48e606964e3da9"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/xlmr/fold1_test_regenerated_logits.npy",
+    "sha256": "aff400567ac80bbecdee986c1c6267fccdcf92d48dc3a757aeca8d9bd5fc1c3d"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/xlmr/fold1_test_mean.npy",
+    "sha256": "28feb9e0ba64ffb064df72c719e24c7bfa975d4e5af847693c3301346a953e04"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/xlmr/fold2_manifest.json",
+    "sha256": "8acee90ee1284d810b3c9d743296a469935e5a68147d1202c8ce319e02bb6029"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/xlmr/fold2_oof_rows.csv",
+    "sha256": "e1037b2dba7d1e2c2bb750eb71ea4503c0ab1d3d7f9c7fa461a8ed271424cb42"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/xlmr/fold2_oof_regenerated_logits.npy",
+    "sha256": "10316867b3a4ac580c5ce17439e729b535bbe33197a9e0bff03812cd5da81a01"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/xlmr/fold2_oof_mean.npy",
+    "sha256": "3ef230038148d4232840b08c8396e85504a2cc58b5c9822de875c65e644a7a30"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/xlmr/fold2_dev_rows.csv",
+    "sha256": "acf90f59bcbe6cb116f8343967604e2c2a7418b0cfe4af94daa835ac5008b62a"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/xlmr/fold2_dev_regenerated_logits.npy",
+    "sha256": "be0ebe086ea9abd6efb5bbe350802502f957b8015b55b306e4d7b80176c6bafb"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/xlmr/fold2_dev_mean.npy",
+    "sha256": "c239c200cdae11e991b6c92ea380a17d675cb4678ab4233761aab436383d67aa"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/xlmr/fold2_test_rows.csv",
+    "sha256": "be0cdf6419a1266a75f1030c15dffb9b82ea43aa1644f46b7f48e606964e3da9"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/xlmr/fold2_test_regenerated_logits.npy",
+    "sha256": "a51385a6c7bb60026221db975d86393081bcb1d3b7192fb40a5b13972b71061d"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/xlmr/fold2_test_mean.npy",
+    "sha256": "3cbcca335c88aed7190bf259fd30c5fc29463ae94ed61a46c5fd422bf8c7a7ef"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/mbert/fold0_manifest.json",
+    "sha256": "38d86ca21207ef67da8cb3fa37fc880f663efd685de66ce0f61682a94e618d86"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/mbert/fold0_oof_rows.csv",
+    "sha256": "27704541331588b919cefcb96b75a2aa2310d9ee8e2a0836d0cbd83e9e42c605"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/mbert/fold0_oof_regenerated_logits.npy",
+    "sha256": "7cc37781d93c7e0c02fc553c228e7d623e75ec305e6eb802dd3a2c7db3f96696"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/mbert/fold0_oof_mean.npy",
+    "sha256": "adee90010e4164f3aadb295c972ef289b8e332549ce19564d4f8b14844bad61b"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/mbert/fold0_dev_rows.csv",
+    "sha256": "acf90f59bcbe6cb116f8343967604e2c2a7418b0cfe4af94daa835ac5008b62a"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/mbert/fold0_dev_regenerated_logits.npy",
+    "sha256": "0b967dbdcc3b13f621fc789045a5665e433a688e00ec637531fd32be374df982"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/mbert/fold0_dev_mean.npy",
+    "sha256": "f25f79551bbc6d7a5c87e859030074dcde429225057d29cf53619980fc9580f6"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/mbert/fold0_test_rows.csv",
+    "sha256": "be0cdf6419a1266a75f1030c15dffb9b82ea43aa1644f46b7f48e606964e3da9"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/mbert/fold0_test_regenerated_logits.npy",
+    "sha256": "5bccfb5d627e541dfca3f32addaf5ac8622916a6ebc7100719e0c9ceda30d48c"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/mbert/fold0_test_mean.npy",
+    "sha256": "d4e888376048d27d6827249c6b6faa846c4d2e989f981b2bb238d424e78bcf34"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/mbert/fold1_manifest.json",
+    "sha256": "3995a6acd1127a62f193db2fa4d231f838312ee97b0d4ee2e1f47333a8be94b4"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/mbert/fold1_oof_rows.csv",
+    "sha256": "0a8747646ca43a8563ea02fdc2bfd7c8ca597d8f257d49d3c9930c2ec2ad192e"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/mbert/fold1_oof_regenerated_logits.npy",
+    "sha256": "383bd3e8244d3620e018d88eaf2880bd7acb197343a0c1b013b4e3db8538b517"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/mbert/fold1_oof_mean.npy",
+    "sha256": "d64bf8849f565bfb8e48a242e32b231da35a16d12889a84badfef01a3743a355"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/mbert/fold1_dev_rows.csv",
+    "sha256": "acf90f59bcbe6cb116f8343967604e2c2a7418b0cfe4af94daa835ac5008b62a"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/mbert/fold1_dev_regenerated_logits.npy",
+    "sha256": "53b4464fd8ce353a7e2b73f48da5c936508a2164d5b3c451d4c9b1b73d7e551a"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/mbert/fold1_dev_mean.npy",
+    "sha256": "bc6564ff15470a9923d53e591145c9be0cceff5899bd2536330bc036dad0ed27"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/mbert/fold1_test_rows.csv",
+    "sha256": "be0cdf6419a1266a75f1030c15dffb9b82ea43aa1644f46b7f48e606964e3da9"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/mbert/fold1_test_regenerated_logits.npy",
+    "sha256": "4fd7ff2c49b9b6bf752f652e219f57d153b5100a935c9a3f9395a1e2cf720435"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/mbert/fold1_test_mean.npy",
+    "sha256": "ce90707283c09101ce59e35fda597d95314e14cda25871126d79fef1d000a6ff"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/mbert/fold2_manifest.json",
+    "sha256": "d85af6c4c6943b9a431d5e4f416ee26cc5c297dff67d11790df8027563cf411a"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/mbert/fold2_oof_rows.csv",
+    "sha256": "e1037b2dba7d1e2c2bb750eb71ea4503c0ab1d3d7f9c7fa461a8ed271424cb42"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/mbert/fold2_oof_regenerated_logits.npy",
+    "sha256": "227fa980b0848020cdbae4862d3eb4b19e2a91d2122b6157c05be937a6a61d26"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/mbert/fold2_oof_mean.npy",
+    "sha256": "6e9ce4b46407788b79b45d4d8ec02ba52bdb977426434c1a1e7550181082cd7a"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/mbert/fold2_dev_rows.csv",
+    "sha256": "acf90f59bcbe6cb116f8343967604e2c2a7418b0cfe4af94daa835ac5008b62a"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/mbert/fold2_dev_regenerated_logits.npy",
+    "sha256": "28f0f7b26a3bf24dd8c2867c8276eee3ee145e3404c21482bfd9adee136a8c2d"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/mbert/fold2_dev_mean.npy",
+    "sha256": "797394cd4615b59a90a195fc0382eba8d485fd5a562e0aa5ac79fa97e7765c1b"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/mbert/fold2_test_rows.csv",
+    "sha256": "be0cdf6419a1266a75f1030c15dffb9b82ea43aa1644f46b7f48e606964e3da9"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/mbert/fold2_test_regenerated_logits.npy",
+    "sha256": "6406b6eb4c609de9c29fef4e6170178a31fa7b043370cf0dcb3b91dda1dad3b9"
+  },
+  {
+    "path": "/home/fahim/Projects/oof/1/BSC/hidden_vector_ablation/mbert/fold2_test_mean.npy",
+    "sha256": "39e76d98594af6dc0b7334e62e2768033f8e7eadf749c13b75f78cf636c05f79"
+  }
+]

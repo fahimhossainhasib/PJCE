@@ -22,80 +22,83 @@ bash Environment/setup.sh cuda
 
 The setup script installs dependencies without keeping a pip download cache. `requirements.txt` includes the experiment dependencies; `Environment/requirements-lock.txt` records the recorded experiment environment. CPU and CUDA PyTorch builds differ.
 
-## 2. CPU-only neural reproduction
+## Choose a route
 
-This route needs no Transformer checkpoints or GPU. It uses the supplied frozen expert logits and recorded partitions from `Reference_Results/Artifacts`, then trains PJCE, capacity-matched stacking and the three trained ablation controls on CPU.
+| Route | Starting point | GPU needed? | Experiments available afterward |
+|---|---|---|---|
+| 1. Train new experts | Raw datasets and pretrained Transformer models | Yes, for expert training/export | All downstream experiments |
+| 2. Use saved expert outputs | Downloadable logits, hidden vectors and row metadata | No | All downstream experiments |
 
-```bash
-.venv/bin/python run.py --stage neural --reference-inputs --check-inputs
-.venv/bin/python run.py --stage neural --reference-inputs
-```
+Choose one route in a clean checkout. Both routes produce the same input structure under `Outputs`; do not combine outputs from different expert runs. Route 1 produces newly fitted experts, so its scores need not match those from the thesis experts. Route 2 uses the recorded outputs of the thesis experts.
 
-New checkpoints and predictions are written under `Outputs/neural`. Scores and comparisons with the thesis are saved as `Outputs/reports/cpu_neural_comparison.csv` and `cpu_neural_means.csv`. This route verifies the ensemble calculations from saved logits; it does not regenerate Transformer outputs or run reference-based baselines, which additionally need mean-pooled features.
+## Route 1: Train new experts
 
-The supplied logits allow the neural experiments to run without fine-tuning the experts first. To train the experts from pretrained models, use the Transformer fine-tuning task below.
-
-## 3. Regenerate outputs from saved experts (GPU)
-
-The large fine-tuned expert archives are external. Set their root using an environment variable; no source edit is needed:
+Install the CUDA environment from Section 1, then train and export all 72 experts:
 
 ```bash
-export PJCE_EXPERT_ROOT=/absolute/path/to/Expert_Archives
-.venv/bin/python run.py --stage export --check-inputs
-.venv/bin/python run.py --stage export
-```
-
-Required archive layout:
-
-```text
-Expert_Archives/
-  1/sentnob/banglabert/banglabert_seed1_fold0_model.zip
-  1/sentnob/banglabert/banglabert_seed1_fold0_predictions.zip
-  ...
-```
-
-There are 72 model archives and 72 matching prediction archives: datasets `sentnob`, `BSC`; seeds `1`, `42`, `2026`; experts `banglabert`, `indicbertv2`, `xlmr`, `mbert`; folds `0`, `1`, `2`. Prediction archives supply CSV row identities/labels, not new prediction values. Models and row metadata are checked against the bundled datasets and partitions. The export task calculates new logits and mean-pooled vectors. Historical feature caches are optional comparisons and are never used as new model inputs.
-
-If `PJCE_EXPERT_ROOT` is unset, the default is `Expert_Archives/` inside this project. Archives are read only; one is temporarily extracted at a time. The task needs disk space for the exported mean vectors and sufficient GPU memory. Exact requirements depend on the machine. After moving exported outputs between machines, run the assembly command below to rebuild cache links.
-
-```bash
-.venv/bin/python Export_Experts/assemble.py
-```
-
-## 4. Full CPU ensemble experiments
-
-After expert export/assembly, run:
-
-```bash
+.venv/bin/python Fine_Tune_Experts/train.py --all --device cuda
 .venv/bin/python run.py --check-inputs
-.venv/bin/python run.py
-.venv/bin/python Select_Architecture/search.py
-.venv/bin/python Evaluate/ablation_tests.py
 ```
 
-The default `run.py` stage is `ensemble`: it trains all five neural configurations, fusion/PA/PP/CHADE/E-CHADE baselines, META-DES and FH-DES, selects FH-DES parameters, calculates scores and paired uncertainty, and draws figures. Architecture selection is separate and uses development data only. `--stage all` explicitly combines GPU expert export and CPU ensemble fitting.
+The task covers both datasets, seeds `1`, `42`, `2026`, four expert architectures and three folds. It exports out-of-fold, development and test logits and mean-pooled hidden vectors, then assembles the ensemble inputs. Completed expert fits are reused on restart. This route requires Hugging Face access to the pinned models in `configs/experts.json` and enough GPU memory, storage and training time.
 
-Completed stages are reused. **Use a clean checkout for a new reproduction.** Existing GPU checkpoints are rejected by the CPU runner rather than silently reused or overwritten. Preserve previous outputs before starting a different experiment. A directory containing an incomplete fitting run must be inspected and moved aside before retrying; the code refuses to overwrite fitted models.
-
-## 5. CPU computational evaluation
-
-After classification, architecture selection and ablation tests:
-
-```bash
-.venv/bin/python Computational_Analysis/complete_timing.py
-```
-
-The timing benchmark requires Linux, a working user systemd session/cgroup resource controls, and adequate RAM/disk space. It launches isolated one-thread CPU workers, limits memory and stops under excessive memory pressure. It saves raw measurements, session medians, per-seed summaries, environment details and prediction checks under `Outputs/timing`. Transformer execution, model loading and training are excluded from timing. Timing is hardware/load dependent and is not expected to equal the thesis exactly. This is a substantial benchmark, not a quick installation check.
-
-## 6. Transformer expert fine-tuning (GPU)
-
-To fit one expert from its pinned pretrained model and export its outputs:
+To train just one expert instead:
 
 ```bash
 .venv/bin/python Fine_Tune_Experts/train.py --dataset sentnob --seed 1 --expert banglabert --fold 0 --device cuda
 ```
 
-Repeat for all dataset/seed/expert/fold combinations, then run `Export_Experts/assemble.py`. This route needs Hugging Face access to the model identifiers in `configs/experts.json`. The pretrained revisions are pinned for this release but were not independently established as the exact revisions used by every historical Kaggle fit. Do not mix newly fine-tuned outputs with the saved-expert reproduction in one `Outputs` directory.
+After training individual experts, run `Export_Experts/assemble.py` once all 72 exports exist. The pretrained revisions are pinned for this release but were not independently established as the exact revisions used by every historical Kaggle fit.
+
+Then continue with **Run all downstream experiments** below.
+
+## Route 2: Use saved expert outputs
+
+Install the CPU environment from Section 1, then run:
+
+```bash
+.venv/bin/python Download_Data/prepare.py
+.venv/bin/python run.py --check-inputs
+```
+
+The setup command downloads six archives from the [saved expert outputs release](https://github.com/fahimhossainhasib/PJCE/releases/tag/expert-outputs-v1), checks archive and individual-file SHA-256 hashes, installs the data and assembles all inputs. Downloads resume after interruption. The package is approximately 1.08 GB compressed and contains:
+
+- Sentiment logits from all 72 experts for out-of-fold, development and test examples.
+- Mean-pooled hidden vectors needed by META-DES and FH-DES.
+- Row metadata linking every output to its text and recorded fold.
+
+The 72 Transformer checkpoints are **not needed** for this route. TF-IDF features are constructed from the datasets already in the repository. Downloaded archives are cached in `Outputs/downloads`; installed files are in `Outputs/experts`. Allow approximately 3 GB of disk space for downloading, installing and extracting this package, plus space for experiment results.
+
+If the archives were downloaded through a browser, install them with:
+
+```bash
+.venv/bin/python Download_Data/prepare.py --archive-dir /path/to/archives
+```
+
+To check an existing installation or rebuild cache links after moving it:
+
+```bash
+.venv/bin/python Download_Data/prepare.py --check
+```
+
+Then continue with the same commands below.
+
+## Run all downstream experiments
+
+After completing either route:
+
+```bash
+.venv/bin/python run.py
+.venv/bin/python Select_Architecture/search.py
+.venv/bin/python Evaluate/ablation_tests.py
+.venv/bin/python Computational_Analysis/complete_timing.py
+```
+
+The first command trains PJCE, capacity-matched stacking and the trained ablation controls; runs fusion, PA/PP, CHADE/E-CHADE, META-DES and FH-DES; selects FH-DES settings using internal validation; calculates classification metrics, paired tests and confidence intervals; and draws the available figures. The second command performs development-only architecture selection. The third calculates the per-seed ablation tests. The fourth measures CPU processing times, writes timing summaries and completes the result checks.
+
+Ensemble models train on CPU by default. The timing benchmark requires Linux, a working user systemd session/cgroup resource controls, and sufficient memory. Its workers use one computational thread and stop under excessive memory pressure. Timings exclude Transformer execution, loading and training, and vary with hardware and system load.
+
+Completed stages are reused. Existing GPU-fitted ensemble checkpoints are rejected by the CPU runner rather than silently reused. For an incomplete fitting directory, inspect and move it aside before retrying; completed fitted models are never overwritten. Results, figures and statistical tables are written under `Outputs`, with task logs under `Logs`.
 
 ## Tests and task folders
 
@@ -107,8 +110,9 @@ CPU tests run without a GPU; the explicit CUDA fitting test is skipped when CUDA
 
 | Folder | Purpose |
 |---|---|
-| `Fine_Tune_Experts` | Transformer fitting and export |
-| `Export_Experts` | Read saved archives, calculate logits/features and assemble inputs |
+| `Fine_Tune_Experts` | Route 1: Transformer fitting and output export |
+| `Download_Data` | Route 2: download/install saved expert outputs |
+| `Export_Experts` | Read separately supplied model archives and assemble expert outputs |
 | `Train_PJCE` | PJCE and shared neural training/prediction calculations |
 | `Train_Baselines` | Neural stacking, fusion, PA/PP, CHADE/E-CHADE, META-DES and FH-DES |
 | `Train_Ablations` | Binary-pair and global-correctness controls |

@@ -223,6 +223,8 @@ def train_expert(
         run_directory / "experts" / dataset / str(seed) / expert / f"fold{fold}"
     )
     if (expert_directory / "complete.json").exists():
+        if not (expert_directory / 'training_manifest.json').exists() or not (expert_directory / 'model').is_dir():
+            raise RuntimeError('Saved expert outputs are already installed here. Use a clean checkout to fine-tune new experts: ' + str(expert_directory))
         print("Completed expert reused:", expert_directory)
         return
     device = (
@@ -535,12 +537,27 @@ def run_experts():
 
 if __name__ == "__main__":
     import argparse
-    parser = argparse.ArgumentParser(description="Fine-tune and export one Transformer expert (GPU task).")
-    parser.add_argument('--dataset', choices=DATASETS, required=True)
-    parser.add_argument('--seed', type=int, choices=SEEDS, required=True)
-    parser.add_argument('--expert', choices=['banglabert','indicbertv2','xlmr','mbert'], required=True)
-    parser.add_argument('--fold', type=int, choices=[0,1,2], required=True)
+    parser = argparse.ArgumentParser(description="Fine-tune and export Transformer experts (GPU task).")
+    parser.add_argument('--all', action='store_true', help='Train/export all 72 experts and assemble both datasets.')
+    parser.add_argument('--dataset', choices=DATASETS)
+    parser.add_argument('--seed', type=int, choices=SEEDS)
+    parser.add_argument('--expert', choices=['banglabert','indicbertv2','xlmr','mbert'])
+    parser.add_argument('--fold', type=int, choices=[0,1,2])
     parser.add_argument('--device', choices=['cuda','cpu'], default='cuda')
     args = parser.parse_args()
     (PROJECT / 'Temporary').mkdir(exist_ok=True)
-    train_expert(PROJECT, WORK, args.dataset, args.seed, args.expert, args.fold, device=args.device)
+    if args.all:
+        if any(value is not None for value in [args.dataset,args.seed,args.expert,args.fold]):
+            parser.error('--all cannot be combined with individual expert selectors.')
+        for dataset in DATASETS:
+            for seed in SEEDS:
+                for expert in ['banglabert','indicbertv2','xlmr','mbert']:
+                    for fold in [0,1,2]:
+                        print('Fine-tuning:',dataset,seed,expert,fold,flush=True)
+                        train_expert(PROJECT,WORK,dataset,seed,expert,fold,device=args.device)
+                assemble(PROJECT,WORK,dataset,seed)
+        (WORK / 'data_source.json').write_text(json.dumps({'origin':'newly_fine_tuned_experts','expert_count':72,'training_device':args.device},indent=2)+'\n')
+    else:
+        if any(value is None for value in [args.dataset,args.seed,args.expert,args.fold]):
+            parser.error('Use --all or supply --dataset, --seed, --expert and --fold.')
+        train_expert(PROJECT, WORK, args.dataset, args.seed, args.expert, args.fold, device=args.device)
